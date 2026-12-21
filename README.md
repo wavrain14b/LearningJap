@@ -1,6 +1,6 @@
-# LearningJap
+# Learning Japanese
 
-A hiragana and katakana quiz that looks like a Japanese practice notebook. Pick rows, type the reading in each square, and right answers get a red-pen circle.
+A hiragana, katakana and kanji quiz that looks like a Japanese practice notebook. Pick single characters or whole rows, type the reading in each square, and right answers get a red-pen circle.
 
 ## Change things yourself
 
@@ -33,8 +33,16 @@ Download the files and open `index.html`. There is nothing to install.
 | --- | --- |
 | `edit-me.js` | Your cards, colors and settings |
 | `kana.js` | The kana and their accepted readings |
+| `kanji.js` | The 1,000-kanji database: level, meaning and readings, one kanji per line |
 | `app.js` | How the quiz works |
 | `style.css` | How it looks |
 | `fonts/` | Klee One, under the SIL Open Font License |
 
-Your weak kana and selected rows are saved in your own browser only.
+## Kanji sources
+
+The 1,000 kanji are every kanji on the usual N5, N4, N3 and N2 lists, plus the 21 most common N1 kanji. The JLPT publishes no official lists.
+
+- Readings and meanings: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) and JMdict, property of the Electronic Dictionary Research and Development Group, used under its [CC BY-SA 4.0 license](https://www.edrdg.org/edrdg/licence.html). `kanji.js` is shared under the same license.
+- Levels: Jonathan Waller's [JLPT Resources](https://www.tanos.co.uk/jlpt/), CC BY.
+
+Your weak characters and selection are saved in your own browser only.

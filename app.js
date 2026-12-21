@@ -21,7 +21,7 @@
   if (!window.EDIT_ME) problems.push("edit-me.js has a typo, so your cards and settings are not loaded. Look for a missing comma or quote near your last change.");
   const autoAdvance = mine.autoAdvance !== false;
   const weakCount = Number(mine.weakCount) > 0 ? Number(mine.weakCount) : 10;
-  if (mine.title) { $("title").textContent = mine.title; document.title = mine.title + " kana quiz"; }
+  if (mine.title) { $("title").textContent = mine.title; document.title = mine.title; }
   for (const [name, value] of Object.entries(mine.colors || {})) {
     if (!value) continue;
     if (CSS.supports("color", value)) document.documentElement.style.setProperty(`--${name}-day`, value);
@@ -39,14 +39,44 @@
     }
     return { id: "mine-" + (deck.name || d), name: deck.name || "Deck " + (d + 1), cards };
   }).filter(deck => deck.cards.length);
+
+  // ── Read the kanji database ───────────────────────────────
+  const plain = reading => reading.replace(".", "");
+  const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
+  const kanji = Object.fromEntries(LEVELS.map(level => [level, []]));
+  for (const line of (window.KANJI_DB || "").split("\n")) {
+    if (!line.trim()) continue;
+    const [show, level, meaning, on = "", kun = ""] = line.split("|").map(part => part.trim());
+    const list = text => text.split(",").map(r => r.trim()).filter(Boolean);
+    const readings = [...list(on), ...list(kun)];
+    if (!kanji[level] || !readings.length) { problems.push(`This line in kanji.js was skipped: ${line}`); continue; }
+    kanji[level].push({
+      id: "k:" + show, show, meaning, kanji: true,
+      // The most useful on and kun reading go under the kanji; every reading counts as right,
+      // and so does just the part the kanji itself covers (ta for ta.beru).
+      under: [list(on)[0], list(kun)[0]].filter(Boolean).map(plain),
+      all: [...new Set(readings.map(plain))],
+      answers: [...new Set(readings.flatMap(r => [plain(r), r.split(".")[0]]))],
+    });
+  }
+  const kanjiRows = Object.fromEntries(LEVELS.map(level => {
+    const rows = [];
+    for (let i = 0; i < kanji[level].length; i += 6) rows.push({ id: `${level}-${i / 6}`, cards: kanji[level].slice(i, i + 6) });
+    return [level, rows];
+  }));
   if (problems.length) { $("problem").hidden = false; $("problem").append(...problems.map(p => el("p", { textContent: p }))); }
 
-  const groups = [...KANA.hiragana, ...KANA.katakana].flatMap(s => s.groups).concat(decks);
-  const cardById = new Map(groups.flatMap(g => g.cards).map(c => [c.id, c]));
+  const groups = [...KANA.hiragana, ...KANA.katakana].flatMap(s => s.groups).concat(LEVELS.flatMap(l => kanjiRows[l]), decks);
+  const allCards = groups.flatMap(g => g.cards);
+  const cardById = new Map(allCards.map(c => [c.id, c]));
 
   let tab = load("tab", "hiragana");
-  if (!["hiragana", "katakana", "mine"].includes(tab)) tab = "hiragana";
-  let picked = new Set(load("picked", ["hiragana-0-0", "hiragana-0-1"]).filter(id => groups.some(g => g.id === id)));
+  if (!["hiragana", "katakana", "kanji", "mine"].includes(tab)) tab = "hiragana";
+  let level = load("level", "N5");
+  if (!LEVELS.includes(level)) level = "N5";
+  // Earlier versions saved whole rows under "picked"; turn those into characters.
+  const oldRows = load("picked", ["hiragana-0-0", "hiragana-0-1"]);
+  let picked = new Set(load("chosen", groups.filter(g => oldRows.includes(g.id)).flatMap(g => g.cards.map(c => c.id))).filter(id => cardById.has(id)));
   let misses = load("misses", {});   // card id → how shaky it is
   let quiz = null;                   // [{ id, state: "" | "right" | "miss", typed }]
 
@@ -54,55 +84,98 @@
   const toggle = ids => {
     const allOn = ids.every(id => picked.has(id));
     ids.forEach(id => allOn ? picked.delete(id) : picked.add(id));
-    save("picked", [...picked]);
+    save("chosen", [...picked]);
     markPicked();
+  };
+
+  // One character: the glyph with its romaji underneath.
+  const charButton = card => {
+    const b = el("button", { className: "char", onclick: () => toggle([card.id]) },
+      el("span", { lang: "ja", textContent: card.show }),
+      ...(card.under || [card.answers[0]]).map(r => el("small", { textContent: r })));
+    if (card.kanji) b.title = `${card.meaning}: ${card.all.join(", ")}`;
+    b.dataset.card = card.id;
+    return b;
+  };
+
+  // A row: a box that takes the whole row, then each character on its own.
+  const drawRow = (group, kind = "") => {
+    const ids = group.cards.map(c => c.id);
+    const whole = el("button", { className: "whole", title: "Whole row", onclick: () => toggle(ids) });
+    whole.setAttribute("aria-label", `Whole row: ${group.cards.map(c => c.show).join(" ")}`);
+    whole.dataset.whole = ids.join("\n");
+    return el("div", { className: "row " + kind }, whole, el("div", { className: "chars" }, ...group.cards.map(charButton)));
+  };
+
+  const drawSection = (title, rows, kind) => {
+    const ids = rows.flatMap(g => g.cards.map(c => c.id));
+    const all = el("button", { className: "quiet", onclick: () => toggle(ids) });
+    all.dataset.all = ids.join("\n");
+    all.dataset.name = title;
+    return el("section", {},
+      el("div", { className: "section-head" }, el("h2", { textContent: title }), all),
+      el("div", { className: "rows " + kind }, ...rows.map(g => drawRow(g, kind))));
+  };
+
+  const drawKanji = () => {
+    const box = el("div");
+    const find = el("input", { type: "search", id: "find", placeholder: "Find a kanji, reading or meaning", autocomplete: "off", autocapitalize: "none", spellcheck: false });
+    find.setAttribute("aria-label", find.placeholder);
+    const levels = el("div", { className: "levels", role: "group" }, ...LEVELS.map(l => {
+      const b = el("button", { textContent: l, onclick: () => { level = l; save("level", l); find.value = ""; fill(); } });
+      b.dataset.level = l;
+      return b;
+    }));
+    levels.setAttribute("aria-label", "JLPT level");
+    const fill = () => {
+      const q = clean(find.value);
+      levels.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !q && b.dataset.level === level));
+      if (!q) {
+        box.replaceChildren(drawSection(`${level}: ${kanji[level].length} kanji`, kanjiRows[level], "kanji"));
+      } else {
+        const every = LEVELS.flatMap(l => kanji[l]);
+        const hits = every.filter(c => q.includes(c.show) || c.answers.some(a => a.startsWith(q)) || c.meaning.toLowerCase().split(/[^a-z]+/).some(w => w.startsWith(q)));
+        // Exact matches first, so "eat" leads with 食.
+        const exact = c => q.includes(c.show) || c.all.includes(q) || c.meaning.toLowerCase().split(/[^a-z]+/).includes(q);
+        const best = [...hits.filter(exact), ...hits.filter(c => !exact(c))].slice(0, 48);
+        box.replaceChildren(best.length ? el("div", { className: "chars found" }, ...best.map(charButton))
+          : el("p", { textContent: `None of the 1,000 kanji match "${find.value.trim()}". Try one English word, or a reading in romaji.` }));
+      }
+      markPicked();
+    };
+    find.oninput = fill;
+    $("groups").replaceChildren(el("div", { className: "tools" }, levels, find), box,
+      el("p", { className: "credit" }, "Kanji data: ", el("a", { href: "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project", textContent: "KANJIDIC2 and JMdict" }), " by EDRDG, CC BY-SA 4.0. Levels follow Jonathan Waller's JLPT lists."));
+    fill();
   };
 
   const drawPicker = () => {
     document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
+    if (tab === "kanji") return drawKanji();
     if (tab === "mine") {
       const link = el("a", { href: "https://github.com/wavrain14b/LearningJap/edit/main/edit-me.js", textContent: "edit-me.js on GitHub" });
-      $("groups").replaceChildren(
-        el("p", {}, "Add or change these cards in ", link, "."),
-        el("div", { className: "rows" }, ...decks.map(deck => {
-          const b = el("button", { className: "deck", onclick: () => toggle([deck.id]) },
-            el("b", { textContent: deck.name }), el("i", { lang: "ja", textContent: deck.cards.map(c => c.show).join("、") }));
-          b.dataset.group = deck.id;
-          return b;
-        })));
+      $("groups").replaceChildren(el("p", {}, "Add or change these cards in ", link, "."),
+        ...decks.map(deck => drawSection(deck.name, [deck], "deck")));
     } else {
-      $("groups").replaceChildren(...KANA[tab].map(section => {
-        const ids = section.groups.map(g => g.id);
-        const all = el("button", { className: "quiet", onclick: () => toggle(ids) });
-        all.dataset.all = ids.join(" ");
-        all.dataset.name = section.title.toLowerCase();
-        return el("section", {},
-          el("div", { className: "section-head" }, el("h2", { textContent: section.title }), all),
-          el("div", { className: "rows" }, ...section.groups.map(g => {
-            const b = el("button", { className: "row" + (section.title === "Combined" ? " wide" : ""), onclick: () => toggle([g.id]) },
-              ...g.cards.map(c => el("span", { lang: "ja", textContent: c.show })));
-            b.dataset.group = g.id;
-            b.setAttribute("aria-label", `${tab} row ${g.cards.map(c => c.answers[0]).join(", ")}`);
-            return b;
-          })));
-      }));
+      $("groups").replaceChildren(...KANA[tab].map(s => drawSection(s.title, s.groups, s.title === "Combined" ? "wide" : "")));
     }
     markPicked();
   };
 
-  const pickedCards = () => groups.filter(g => picked.has(g.id)).flatMap(g => g.cards);
+  const pickedCards = () => allCards.filter(c => picked.has(c.id));
   const weakCards = () => Object.keys(misses).filter(id => misses[id] > 0 && cardById.has(id))
     .sort((a, b) => misses[b] - misses[a]).slice(0, weakCount).map(id => cardById.get(id));
 
   const markPicked = () => {
-    document.querySelectorAll("[data-group]").forEach(b => b.setAttribute("aria-pressed", picked.has(b.dataset.group)));
+    const state = ids => { const on = ids.filter(id => picked.has(id)).length; return !on ? "false" : on === ids.length ? "true" : "mixed"; };
+    document.querySelectorAll("[data-card]").forEach(b => b.setAttribute("aria-pressed", picked.has(b.dataset.card)));
+    document.querySelectorAll("[data-whole]").forEach(b => b.setAttribute("aria-pressed", state(b.dataset.whole.split("\n"))));
     document.querySelectorAll("[data-all]").forEach(b => {
-      const on = b.dataset.all.split(" ").every(id => picked.has(id));
-      b.textContent = on ? "Unselect all" : "Select all";
-      b.setAttribute("aria-label", `${b.textContent} ${b.dataset.name}`);
+      b.textContent = state(b.dataset.all.split("\n")) === "true" ? "Unselect all" : "Select all";
+      b.setAttribute("aria-label", `${b.textContent}, ${b.dataset.name}`);
     });
     const n = pickedCards().length, weak = weakCards().length;
-    $("count").textContent = n ? `${n} selected` : "Pick at least one row";
+    $("count").textContent = n ? `${n} selected` : "Pick at least one character";
     $("start").disabled = !n;
     $("clear").hidden = !n;
     $("weak").hidden = !weak;
@@ -131,8 +204,11 @@
   })();
 
   const clean = s => s.toLowerCase().normalize("NFKC").trim().replace(/\s+/g, " ");
-  const isRight = (card, typed) => card.answers.some(a => clean(a) === typed);
-  const couldGrow = (card, typed) => card.answers.some(a => clean(a) !== typed && clean(a).startsWith(typed));
+  // For kanji, si and shi, tu and tsu, ō and ou all count as the same spelling.
+  const SAME = [["ō", "ou"], ["ū", "uu"], ["'", ""], ["shi", "si"], ["sh", "sy"], ["chi", "ti"], ["ch", "ty"], ["tsu", "tu"], ["fu", "hu"], ["ji", "zi"], ["jy", "zy"], ["j", "zy"]];
+  const spell = (card, text) => card.kanji ? SAME.reduce((t, [a, b]) => t.replaceAll(a, b), clean(text)) : clean(text);
+  const isRight = (card, typed) => card.answers.some(a => spell(card, a) === spell(card, typed));
+  const couldGrow = (card, typed) => card.answers.some(a => spell(card, a) !== spell(card, typed) && spell(card, a).startsWith(spell(card, typed)));
 
   const shuffle = list => {
     const out = [...list];
@@ -169,7 +245,7 @@
 
   const makeCell = q => {
     const card = cardById.get(q.id), size = [...card.show].length;
-    const cell = el("div", { className: "cell" + (size > 5 ? " w3" : size > 2 ? " w2" : "") },
+    const cell = el("div", { className: "cell" + (card.kanji ? " kan" : size > 5 ? " w3" : size > 2 ? " w2" : "") },
       el("div", { className: "glyph" + (size === 2 ? " two" : "") }, el("span", { lang: "ja", textContent: card.show })));
     if (q.state) { settle(cell, q, card); return cell; }
 
@@ -199,8 +275,9 @@
   const settle = (cell, q, card) => {
     cell.querySelector("input")?.remove();
     cell.classList.add(q.state);
-    const box = el("div", { className: "answer" }, el("span", { textContent: card.answers[0] }));
-    if (card.note) box.append(el("small", { textContent: card.note }));
+    const box = el("div", { className: "answer" }, el("span", { textContent: card.kanji ? card.all.join(", ") : card.answers[0] }));
+    const note = card.kanji ? card.meaning : card.note;
+    if (note) box.append(el("small", { textContent: note }));
     cell.append(box);
     if (q.state === "right") cell.append(pen(CIRCLE));
   };
@@ -256,7 +333,7 @@
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; save("tab", tab); drawPicker(); });
   $("start").onclick = () => begin(pickedCards());
   $("weak").onclick = () => begin(weakCards());
-  $("clear").onclick = () => { picked.clear(); save("picked", []); markPicked(); };
+  $("clear").onclick = () => { picked.clear(); save("chosen", []); markPicked(); };
   $("back").onclick = showPicker;
   $("finish").onclick = () => {
     // Squares you never reached count as missed here, but not against your weak list.

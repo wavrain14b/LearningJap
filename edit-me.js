@@ -10,7 +10,7 @@
 window.EDIT_ME = {
 
   // The name at the top of the app
-  title: "LearningJap",
+  title: "Learning Japanese",
 
   // true  = jump to the next square as soon as the answer is right
   // false = always wait for Enter

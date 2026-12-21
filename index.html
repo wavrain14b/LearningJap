@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LearningJap kana quiz</title>
-<meta name="claude:search" content="A hiragana and katakana typing quiz drawn as a Japanese practice notebook. Pick rows of kana or your own word cards, type the reading in each square, and right answers get a red-pen circle. Also a kana trainer, romaji quiz or Japanese flashcard game.">
+<title>Learning Japanese</title>
+<meta name="claude:search" content="A hiragana, katakana and kanji typing quiz drawn as a Japanese practice notebook, with 1,000 kanji sorted by JLPT level. Pick single characters, whole rows or your own word cards, type the reading in each square, and right answers get a red-pen circle. Also a kana trainer, romaji quiz or Japanese flashcard game.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1 id="title">LearningJap</h1>
-  <p id="lead">Pick the rows you want, then type the reading of each one.</p>
+  <h1 id="title">Learning Japanese</h1>
+  <p id="lead">Tap single characters, or the box beside a row to take the whole row. Then type each reading.</p>
 </header>
 
 <main id="pick">
@@ -18,6 +18,7 @@
   <div class="tabs" role="group" aria-label="What to practice">
     <button data-tab="hiragana"><span lang="ja">あ</span> Hiragana</button>
     <button data-tab="katakana"><span lang="ja">ア</span> Katakana</button>
+    <button data-tab="kanji"><span lang="ja">字</span> Kanji</button>
     <button data-tab="mine"><span lang="ja">ね</span> My cards</button>
   </div>
   <div id="groups"></div>
@@ -33,7 +34,7 @@
   <div class="bar top">
     <p id="progress" aria-live="polite"></p>
     <button id="finish" class="quiet">Finish now</button>
-    <button id="back" class="quiet">Change rows</button>
+    <button id="back" class="quiet">Change selection</button>
   </div>
   <section id="result" tabindex="-1" hidden></section>
   <p id="how">Type, then press Enter. Leave a square empty to come back to it.</p>
@@ -41,6 +42,7 @@
 </main>
 
 <script src="kana.js"></script>
+<script src="kanji.js"></script>
 <script src="edit-me.js"></script>
 <script src="app.js"></script>
 </body>
