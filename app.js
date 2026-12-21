@@ -7,7 +7,7 @@
     return node;
   };
 
-  // ── Saved on this device ──────────────────────────────────
+  // ── Saved on this device ─────────────────────────
   const load = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem("learningjap-" + key)) ?? fallback; } catch { return fallback; }
   };
