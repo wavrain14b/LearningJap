@@ -2,7 +2,7 @@
 //  EDIT THIS FILE to change the app. You don't need any other file.
 //
 //  Three rules that prevent almost every mistake:
-//    1. Keep the "quotes" around text.
+//    1. Keep the "quotes" around text
 //    2. Keep the comma at the end of each line.
 //    3. Copy a whole line and change the words inside it.
 // ─────────────────────────────────────────────────────────────
