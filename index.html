@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearningJap kana quiz</title>
+<meta name="claude:search" content="A hiragana and katakana typing quiz drawn as a Japanese practice notebook. Pick rows of kana or your own word cards, type the reading in each square, and right answers get a red-pen circle. Also a kana trainer, romaji quiz or Japanese flashcard game.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">LearningJap</h1>
+  <p id="lead">Pick the rows you want, then type the reading of each one.</p>
+</header>
+
+<main id="pick">
+  <div id="problem" role="alert" hidden></div>
+  <div class="tabs" role="group" aria-label="What to practice">
+    <button data-tab="hiragana"><span lang="ja">あ</span> Hiragana</button>
+    <button data-tab="katakana"><span lang="ja">ア</span> Katakana</button>
+    <button data-tab="mine"><span lang="ja">ね</span> My cards</button>
+  </div>
+  <div id="groups"></div>
+  <div class="bar">
+    <p id="count" aria-live="polite"></p>
+    <button id="clear" class="quiet">Clear</button>
+    <button id="weak" class="quiet"></button>
+    <button id="start" class="main">Start quiz</button>
+  </div>
+</main>
+
+<main id="quiz" hidden>
+  <div class="bar top">
+    <p id="progress" aria-live="polite"></p>
+    <button id="finish" class="quiet">Finish now</button>
+    <button id="back" class="quiet">Change rows</button>
+  </div>
+  <section id="result" tabindex="-1" hidden></section>
+  <p id="how">Type, then press Enter. Leave a square empty to come back to it.</p>
+  <div id="sheet"></div>
+</main>
+
+<script src="kana.js"></script>
+<script src="edit-me.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
