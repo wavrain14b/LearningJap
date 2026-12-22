@@ -178,3 +178,90 @@ select { font: inherit; color: inherit; background: var(--paper); min-height: 44
   #pick #start { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .maru path { animation: none; } }
+
+/* Lessons */
+.lessons h2, .lessons h3, .lessons h4 { margin: 0; line-height: 1.25; }
+.hint { color: var(--soft); font-size: 15px; }
+.next { background: var(--mark); padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.next h2 { font-size: 26px; }
+.tally { font-size: 21px; }
+.phase { border: 1.5px solid var(--lines); padding: 0 18px; }
+.phase + .phase { margin-top: -16px; }
+.phase summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 72px; align-items: center; gap: 8px 20px; padding: 14px 0; text-decoration: none; list-style: none; }
+.phase summary::-webkit-details-marker { display: none; }
+.phase-name b { display: block; font-weight: 600; color: var(--soft); font-size: 15px; }
+.phase-name span { font-size: 20px; line-height: 1.3; display: block; }
+.phase-tally { text-align: right; color: var(--soft); font-size: 15px; }
+.strip { display: grid; grid-template-columns: repeat(10, 13px); grid-auto-rows: 13px; }
+.strip span { border: 1px solid var(--lines); margin: 0 -1px -1px 0; }
+.strip .on { background: radial-gradient(circle, transparent 2.6px, var(--pen) 3px, var(--pen) 4.6px, transparent 5px); }
+.phase[open] summary { border-bottom: 1px solid var(--lines); }
+.phase > p { padding: 14px 0; max-width: 65ch; }
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 0 28px; padding-bottom: 18px; }
+.lesson { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 10px; padding: 4px 0; }
+.stamp { position: relative; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--lines); border-radius: 0; font-size: 19px; background: linear-gradient(var(--lines), var(--lines)) center / 1px 100% no-repeat, linear-gradient(var(--lines), var(--lines)) center / 100% 1px no-repeat; background-blend-mode: normal; }
+.stamp span { position: relative; z-index: 1; background: var(--paper); padding: 0 3px; }
+.stamp .maru { inset: 2px; width: 41px; height: 41px; stroke-width: 7; }
+.lesson-open { border: 0; text-align: left; padding: 6px 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; line-height: 1.3; }
+.lesson-open span { text-underline-offset: 4px; }
+.lesson-open small { color: var(--soft); font-size: 14px; flex: none; }
+@media (hover: hover) { .lesson-open:hover span { text-decoration: underline; } }
+.lesson.done .lesson-open span { text-decoration: line-through; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 0; color: var(--soft); }
+
+.lesson-head { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; }
+.lesson-head .stamp { width: 64px; height: 64px; font-size: 24px; }
+.lesson-head .stamp .maru { width: 57px; height: 57px; }
+.lesson-head h2 { font-size: clamp(25px, 4.5vw, 34px); }
+.lessons .tools { align-items: center; }
+.lessons .tools .quiet { padding-inline: 4px; }
+.lessons .loop { text-decoration: none; }
+.needs button { min-height: 0; padding: 0 2px; display: inline; text-align: left; }
+.step { display: grid; gap: 14px; justify-items: start; }
+.step > * { width: 100%; }
+.step > button { width: auto; }
+.step h3 { font-size: 23px; border-bottom: 1.5px solid var(--lines); padding-bottom: 6px; }
+.step > p { max-width: 68ch; font-size: 18px; }
+.examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0 28px; }
+.examples .turn { padding: 10px 0; border-bottom: 1px solid var(--lines); }
+.box { border: 1.5px solid var(--lines); padding: 18px; display: grid; gap: 14px; justify-items: start; }
+.box > *, .stage > * { width: 100%; }
+.box > button { width: auto; }
+.steps-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.steps { display: flex; flex-wrap: wrap; }
+.steps span { width: 20px; height: 20px; border: 1px solid var(--lines); margin: 0 -1px -1px 0; }
+.steps .now { background: var(--mark); outline: 2px solid var(--ink); outline-offset: -2px; }
+.steps .on { background: radial-gradient(circle, transparent 4.6px, var(--pen) 5px, var(--pen) 7px, transparent 7.4px); }
+.steps .off { background: var(--ink); }
+.stage { display: grid; gap: 14px; outline: none; scroll-margin-block: 24px; }
+.stage h4 { font-size: 17px; font-weight: 600; color: var(--soft); }
+.stage .turn b { font-size: 25px; }
+.prompt-en { font-size: 21px; line-height: 1.35; }
+.stage .options { padding: 0; }
+.stage .options .turn b { font-size: 21px; }
+.options button:disabled { opacity: 1; }
+.options .was-right { border-color: var(--pen); box-shadow: inset 0 0 0 1.5px var(--pen); }
+.options .was-wrong { background: var(--ink); color: var(--on-ink); }
+.options .was-wrong * { color: inherit; }
+.stage form { display: flex; flex-wrap: wrap; gap: 8px; }
+.type-in, .step textarea { font: inherit; color: inherit; background: none; border: 2px solid var(--lines); border-radius: 4px; padding: 8px 12px; min-height: 48px; }
+.type-in { flex: 1 1 240px; }
+.step textarea { font-size: 19px; line-height: 1.5; resize: vertical; }
+.feedback { background: var(--mark); padding: 14px 16px; display: grid; gap: 6px; }
+.feedback i { color: inherit; }
+.feedback.miss { background: var(--ink); color: var(--on-ink); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; scroll-margin-block: 24px; }
+.score { display: flex; align-items: center; gap: 18px; }
+.score .maru { position: static; width: 84px; height: 84px; flex: none; }
+.score h4 { font-size: 26px; color: inherit; }
+.end { border-top: 1.5px solid var(--lines); padding-top: 20px; }
+.no-romaji .turn i { display: none; }
+.no-romaji .feedback .turn i { display: block; }
+@media (max-width: 600px) {
+  .tabs { overflow-x: auto; scrollbar-width: none; }
+  .tabs button { flex: 0 0 auto; padding: 6px 9px; font-size: 15px; }
+  .phase { padding: 0 12px; }
+  .phase summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .phase-name { grid-column: 1 / -1; }
+  .phase-name span { font-size: 18px; }
+  .box { padding: 14px 12px; }
+}

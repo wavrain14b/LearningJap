@@ -2,6 +2,7 @@
 
 A quiz app that looks like a Japanese practice notebook. Right answers get a red-pen circle.
 
+- **Lessons:** 200 short lessons in ten phases, from counting to full conversations. Each has Learn, Understand, Practice, Apply and a Mastery test. Cross them off in any order.
 - **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading. **How to remember** shows a picture and a memory cue for each kana.
 - **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
 - **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
@@ -21,6 +22,16 @@ Turn on **Loop** to have any quiz reshuffle and start again by itself each time 
 
 If a typo breaks the file, the app still opens and tells you what to look for.
 
+## Add or change lessons
+
+Lessons are plain text in the `lessons` folder, one file per phase. The top of each file explains the format.
+
+- **Change a lesson:** edit its text.
+- **Add lesson 201:** copy a whole lesson, from its `##` line down, to the end of `lessons/phase-10.js` and give it the number 201. Practice and test questions are made from its examples automatically.
+- **Add a phase or a new category:** copy a phase file, change its first `#` line, and add a `<script>` line for it in `index.html`.
+
+Keep the numbers of existing lessons the same, because your crossed-off lessons are saved by number. The JLPT labels are estimates, since there is no official list.
+
 ## Put it online for free
 
 1. In this repository, open **Settings**, then **Pages**.
@@ -38,6 +49,8 @@ Download the files and open `index.html`. There is nothing to install.
 | File | What it does |
 | --- | --- |
 | `edit-me.js` | Your cards, colors and settings |
+| `lessons/` | The lessons, one file per phase |
+| `lessons.js` | How the Lessons tab works |
 | `kana.js` | The kana and their accepted readings |
 | `memory.js` | The picture and memory cue for each kana. Change any you like |
 | `kanji.js` | The 1,000-kanji database: level, meaning and readings, one kanji per line |
@@ -63,4 +76,4 @@ The 1,000 kanji are every kanji on the usual N5, N4, N3 and N2 lists, plus the 2
 - Readings and meanings: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) and JMdict, property of the Electronic Dictionary Research and Development Group, used under its [CC BY-SA 4.0 license](https://www.edrdg.org/edrdg/licence.html). `kanji.js` is shared under the same license.
 - Levels: Jonathan Waller's [JLPT Resources](https://www.tanos.co.uk/jlpt/), CC BY.
 
-Your weak characters and selection are saved in your own browser only.
+Your crossed-off lessons, notes, weak characters and selection are saved in your own browser only.

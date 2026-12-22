@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Japanese</title>
-<meta name="claude:search" content="A hiragana, katakana and kanji typing quiz drawn as a Japanese practice notebook, with 1,000 kanji and over 900 grammar points sorted by JLPT level, 750 phrases and 250 conversations. Pick single characters, whole rows or your own word cards, type the reading in each square, and right answers get a red-pen circle. Also a kana trainer, romaji quiz or Japanese flashcard game.">
+<meta name="claude:search" content="A Japanese course and quiz app drawn as a practice notebook. 200 short lessons in ten phases can be crossed off in any order, each with examples, practice and a test. Also has hiragana, katakana and kanji typing quizzes, with 1,000 kanji and over 900 grammar points sorted by JLPT level, 750 phrases and 250 conversations. Pick single characters, whole rows or your own word cards, type the reading in each square, and right answers get a red-pen circle. Also a kana trainer, romaji quiz or Japanese flashcard game.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,6 +16,7 @@
 <main id="pick">
   <div id="problem" role="alert" hidden></div>
   <div class="tabs" role="group" aria-label="What to practice">
+    <button data-tab="lessons"><span lang="ja">一</span> Lessons</button>
     <button data-tab="hiragana"><span lang="ja">あ</span> Hiragana</button>
     <button data-tab="katakana"><span lang="ja">ア</span> Katakana</button>
     <button data-tab="kanji"><span lang="ja">字</span> Kanji</button>
@@ -51,6 +52,18 @@
 <script src="phrases.js"></script>
 <script src="grammar.js"></script>
 <script src="edit-me.js"></script>
+<!-- The lessons, one file per phase. Add a line here when you add a phase. -->
+<script src="lessons/phase-01.js"></script>
+<script src="lessons/phase-02.js"></script>
+<script src="lessons/phase-03.js"></script>
+<script src="lessons/phase-04.js"></script>
+<script src="lessons/phase-05.js"></script>
+<script src="lessons/phase-06.js"></script>
+<script src="lessons/phase-07.js"></script>
+<script src="lessons/phase-08.js"></script>
+<script src="lessons/phase-09.js"></script>
+<script src="lessons/phase-10.js"></script>
+<script src="lessons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

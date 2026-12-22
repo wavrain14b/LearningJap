@@ -93,8 +93,8 @@
   const allCards = groups.flatMap(g => g.cards);
   const cardById = new Map(allCards.map(c => [c.id, c]));
 
-  let tab = load("tab", "hiragana");
-  if (!["hiragana", "katakana", "kanji", "grammar", "mine"].includes(tab)) tab = "hiragana";
+  let tab = load("open-tab", "lessons");
+  if (!["lessons", "hiragana", "katakana", "kanji", "grammar", "mine"].includes(tab)) tab = "lessons";
   let level = load("level", "N5");
   if (!LEVELS.includes(level)) level = "N5";
   let shelf = load("shelf", "phrases");       // which part of My cards is open
@@ -310,6 +310,12 @@
 
   const drawPicker = () => {
     document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
+    // The lessons have their own buttons, so the quiz bar steps aside.
+    const inLessons = tab === "lessons";
+    document.querySelector("#pick .bar").hidden = inLessons;
+    $("lead").textContent = inLessons ? "One small lesson at a time, from counting to full conversations." : "Tap anything you want to practice, then start the quiz. The box beside a row takes the whole row.";
+    $("groups").classList.remove("lessons", "no-romaji");
+    if (inLessons) return lessons.draw($("groups"));
     if (tab === "kanji") return drawKanji();
     if (tab === "grammar") return drawGrammar();
     if (tab === "mine") {
@@ -585,8 +591,20 @@
     box.focus({ preventScroll: true });
   };
 
+  // ── Lessons (see lessons.js) ──────────────────────────────
+  const letters = text => text.normalize("NFKC").replace(/[^\p{L}\p{N}ー]/gu, "").toLowerCase();
+  const lessons = makeLessons({
+    $, el, load, save, play, pen, CIRCLE, FLOWER, shuffle,
+    // A typed answer can be romaji or Japanese; spaces and punctuation don't matter.
+    sameSpelling: (typed, romaji, ja) => letters(typed) === letters(ja) || (/[a-z]/i.test(typed) && spell({ kind: "sentence" }, typed) === spell({ kind: "sentence" }, romaji)),
+    showTop: () => scrollTo(0, 0),
+  });
+  if (lessons.problems.length) { $("problem").hidden = false; $("problem").append(...lessons.problems.map(p => el("p", { textContent: p }))); }
+
   // ── Buttons ───────────────────────────────────────────────
-  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; save("tab", tab); drawPicker(); });
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+    if (tab === "lessons" && b.dataset.tab === "lessons" && lessons.isOpen()) return lessons.close();   // tapping Lessons again goes back to the list
+    tab = b.dataset.tab; save("open-tab", tab); drawPicker(); });
   $("start").onclick = () => begin(pickedCards());
   $("weak").onclick = () => begin(weakCards());
   $("clear").onclick = () => { picked.clear(); save("chosen", []); markPicked(); };
