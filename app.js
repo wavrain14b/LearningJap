@@ -338,7 +338,34 @@
     return shuffle(taken).map(c => c.id);
   };
 
-  const begin = cards => {
+  // ── Loop mode ─────────────────────────────────────────────
+  // With Loop on, a finished quiz pauses briefly, reshuffles and starts again.
+  const LOOP_PAUSE = 2500;   // milliseconds, long enough to see the last answer
+  let loop = load("loop", false) === true;
+  let round = Number(load("round", 1)) || 1;
+  let loopTimer = 0;
+  const stopTimer = () => { clearTimeout(loopTimer); loopTimer = 0; };
+  const markLoop = () => document.querySelectorAll("[data-loop]").forEach(b => b.setAttribute("aria-pressed", loop));
+  const setLoop = on => {
+    loop = on;
+    save("loop", loop);
+    markLoop();
+    if (!quiz) return;
+    if (!loop && loopTimer) { stopTimer(); updateProgress(); showResult(); }   // switched off between rounds
+    else if (!loopTimer) updateProgress();
+  };
+  const endRound = () => {
+    if (!loop) return showResult();
+    const right = quiz.filter(q => q.state === "right").length, cards = quiz.map(q => cardById.get(q.id));
+    $("progress").textContent = `Round ${round}: ${right} of ${quiz.length} right. Starting again…`;
+    stopTimer();
+    loopTimer = setTimeout(() => begin(cards, round + 1), LOOP_PAUSE);
+  };
+
+  const begin = (cards, nextRound = 1) => {
+    stopTimer();
+    round = nextRound;
+    save("round", round);
     quiz = shuffle([...new Map(cards.map(c => [c.id, c])).values()]).map(c => {
       const q = { id: c.id, state: "", typed: "" };
       if (c.kind === "grammar" || (c.kind === "sentence" && ask === "meaning")) q.options = optionsFor(c);
@@ -360,6 +387,7 @@
   };
 
   const showPicker = () => {
+    stopTimer();
     quiz = null;
     save("quiz", null);
     $("quiz").hidden = true;
@@ -453,7 +481,7 @@
     const at = [...$("sheet").children].indexOf(cell);
     focusNext(at);
     commit();
-    if (quiz.every(q => q.state)) showResult();
+    if (quiz.every(q => q.state)) endRound();
   };
 
   const focusNext = at => {
@@ -467,7 +495,7 @@
 
   const updateProgress = () => {
     const done = quiz.filter(q => q.state).length, missed = quiz.filter(q => q.state === "miss").length;
-    $("progress").textContent = `${done} of ${quiz.length} done` + (missed ? `, ${missed} missed` : "");
+    $("progress").textContent = (loop ? `Round ${round}: ` : "") + `${done} of ${quiz.length} done` + (missed ? `, ${missed} missed` : "");
     $("finish").hidden = $("how").hidden = done === quiz.length;
     const picks = quiz.filter(q => q.options).length;
     $("how").textContent = picks === quiz.length ? "Pick the right meaning. On a keyboard, press 1 to 4."
@@ -494,6 +522,8 @@
   $("weak").onclick = () => begin(weakCards());
   $("clear").onclick = () => { picked.clear(); save("chosen", []); markPicked(); };
   $("back").onclick = showPicker;
+  document.querySelectorAll("[data-loop]").forEach(b => b.onclick = () => setLoop(!loop));
+  markLoop();
   $("finish").onclick = () => {
     // Squares you never reached count as missed here, but not against your weak list.
     quiz.forEach(q => { if (!q.state) q.state = "miss"; });

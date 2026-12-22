@@ -6,6 +6,8 @@ A quiz app that looks like a Japanese practice notebook. Right answers get a red
 - **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
 - **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
 
+Turn on **Loop** to have any quiz reshuffle and start again by itself each time you finish.
+
 ## Change things yourself
 
 **Everything you'd normally edit is in [`edit-me.js`](https://github.com/wavrain14b/LearningJap/edit/main/edit-me.js):** your own cards and decks, the title, the colors and the settings.
