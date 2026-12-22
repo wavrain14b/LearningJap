@@ -44,7 +44,12 @@ Download the files and open `index.html`. There is nothing to install.
 | `grammar.js` | The grammar points, one per line |
 | `app.js` | How the quiz works |
 | `style.css` | How it looks |
+| `sounds/` | `right.mp3` and `wrong.mp3`. Replace either file, keeping its name, to change a sound |
 | `fonts/` | Klee One, under the SIL Open Font License |
+
+## Sounds
+
+Right answer by chrisiex1, wrong answer by lesiakower. Both were trimmed and evened out in volume.
 
 ## Grammar source
 

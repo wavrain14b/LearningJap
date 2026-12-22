@@ -154,7 +154,7 @@ select { font: inherit; color: inherit; background: var(--paper); min-height: 44
   header { padding-top: 20px; padding-bottom: 14px; }
   #pick #count { flex: 1 1 100%; }
   .bar.top { font-size: 15px; gap: 0; padding: 8px 0; }
-  .bar.top p { flex: 1 1 100%; }
+  .bar.top p { flex: 1 1 50%; }
   .bar.top button { padding-inline: 8px; }
   #pick #start { margin-left: auto; }
 }

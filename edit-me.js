@@ -16,6 +16,9 @@ window.EDIT_ME = {
   // false = always wait for Enter
   autoAdvance: true,
 
+  // How loud the right and wrong sounds are: 0 is silent, 1 is full volume
+  soundVolume: 0.5,
+
   // How many kana the "Practice weak ones" button gives you
   weakCount: 10,
 

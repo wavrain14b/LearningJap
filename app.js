@@ -466,8 +466,22 @@
     if (q.state === "right") cell.append(pen(CIRCLE));
   };
 
+  // ── Sounds ────────────────────────────────────────────────
+  let sound = load("sound", true) !== false;
+  const volume = Number.isFinite(mine.soundVolume) ? Math.min(1, Math.max(0, mine.soundVolume)) : 0.5;
+  const clip = file => Object.assign(new Audio(file), { preload: "auto", volume });
+  const clips = { right: clip("sounds/right.mp3"), miss: clip("sounds/wrong.mp3") };
+  const play = name => {
+    if (!sound || !volume) return;
+    Object.values(clips).forEach(c => c.pause());   // quick answers cut the last sound short instead of piling up
+    clips[name].currentTime = 0;
+    clips[name].play().catch(() => { /* blocked or missing: the quiz carries on silently */ });
+  };
+  const setSound = on => { sound = on; save("sound", on); $("sound").setAttribute("aria-pressed", on); };
+
   const answer = (cell, q, card, right) => {
     q.state = right ? "right" : "miss";
+    play(q.state);
     misses[q.id] = Math.max(0, (misses[q.id] || 0) + (right ? -1 : 2));
     if (!misses[q.id]) delete misses[q.id];
     save("misses", misses);
@@ -524,6 +538,8 @@
   $("back").onclick = showPicker;
   document.querySelectorAll("[data-loop]").forEach(b => b.onclick = () => setLoop(!loop));
   markLoop();
+  $("sound").onclick = () => setSound(!sound);
+  setSound(sound);
   $("finish").onclick = () => {
     // Squares you never reached count as missed here, but not against your weak list.
     quiz.forEach(q => { if (!q.state) q.state = "miss"; });
