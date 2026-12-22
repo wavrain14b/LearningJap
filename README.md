@@ -1,6 +1,10 @@
 # Learning Japanese
 
-A hiragana, katakana and kanji quiz that looks like a Japanese practice notebook. Pick single characters or whole rows, type the reading in each square, and right answers get a red-pen circle.
+A quiz app that looks like a Japanese practice notebook. Right answers get a red-pen circle.
+
+- **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading.
+- **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
+- **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
 
 ## Change things yourself
 
@@ -34,9 +38,15 @@ Download the files and open `index.html`. There is nothing to install.
 | `edit-me.js` | Your cards, colors and settings |
 | `kana.js` | The kana and their accepted readings |
 | `kanji.js` | The 1,000-kanji database: level, meaning and readings, one kanji per line |
+| `phrases.js` | The 750 phrases and 250 conversations, one per line |
+| `grammar.js` | The grammar points, one per line |
 | `app.js` | How the quiz works |
 | `style.css` | How it looks |
 | `fonts/` | Klee One, under the SIL Open Font License |
+
+## Grammar source
+
+Most grammar points are adapted from [Hanabira](https://hanabira.org), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Meanings were shortened or rewritten, romaji was regenerated, many examples were replaced, and about 90 points were added.
 
 ## Kanji sources
 

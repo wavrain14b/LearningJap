@@ -64,16 +64,43 @@
     for (let i = 0; i < kanji[level].length; i += 6) rows.push({ id: `${level}-${i / 6}`, cards: kanji[level].slice(i, i + 6) });
     return [level, rows];
   }));
+  // ── Read the phrases, conversations and grammar ───────────
+  // Two speakers in a conversation are separated by // in the file.
+  const turns = text => text.split("//");
+  const readTopics = (text, prefix, file) => {
+    const topics = [];
+    for (const line of (text || "").split("\n")) {
+      if (!line.trim()) continue;
+      if (line.startsWith("# ")) { topics.push({ id: prefix + topics.length, title: line.slice(2).trim(), cards: [] }); continue; }
+      const [show, romaji, meaning] = line.split("|").map(part => part.trim());
+      if (!show || !romaji || !meaning || !topics.length) { problems.push(`This line in ${file} was skipped: ${line}`); continue; }
+      topics.at(-1).cards.push({ id: prefix + show, kind: "sentence", show, romaji, meaning, answers: [romaji] });
+    }
+    return topics;
+  };
+  const phrases = readTopics(window.PHRASES, "p:", "phrases.js");
+  const talks = readTopics(window.CONVERSATIONS, "t:", "phrases.js");
+
+  const grammar = Object.fromEntries(LEVELS.map(l => [l, []]));
+  if (!window.GRAMMAR) problems.push("grammar.js has a typo, so the grammar is not loaded. Look for a missing comma or quote near your last change.");
+  for (const g of window.GRAMMAR || []) {
+    if (!grammar[g.level] || !g.pattern || !g.meaning) { problems.push(`A point in grammar.js was skipped: ${g.pattern || "no pattern"}`); continue; }
+    grammar[g.level].push({ ...g, id: `g:${g.level}:${g.pattern}`, kind: "grammar", show: g.pattern, answers: [g.romaji || ""], examples: g.examples || [] });
+  }
   if (problems.length) { $("problem").hidden = false; $("problem").append(...problems.map(p => el("p", { textContent: p }))); }
 
-  const groups = [...KANA.hiragana, ...KANA.katakana].flatMap(s => s.groups).concat(LEVELS.flatMap(l => kanjiRows[l]), decks);
+  const groups = [...KANA.hiragana, ...KANA.katakana].flatMap(s => s.groups).concat(LEVELS.flatMap(l => kanjiRows[l]), phrases, talks, LEVELS.map(l => ({ id: "grammar-" + l, cards: grammar[l] })), decks);
   const allCards = groups.flatMap(g => g.cards);
   const cardById = new Map(allCards.map(c => [c.id, c]));
 
   let tab = load("tab", "hiragana");
-  if (!["hiragana", "katakana", "kanji", "mine"].includes(tab)) tab = "hiragana";
+  if (!["hiragana", "katakana", "kanji", "grammar", "mine"].includes(tab)) tab = "hiragana";
   let level = load("level", "N5");
   if (!LEVELS.includes(level)) level = "N5";
+  let shelf = load("shelf", "phrases");       // which part of My cards is open
+  if (!["phrases", "talks", "own"].includes(shelf)) shelf = "phrases";
+  let topic = load("topic", {});              // open topic for phrases and for talks
+  let ask = load("ask", "meaning");           // quiz phrases by "meaning" or "reading"
   // Earlier versions saved whole rows under "picked"; turn those into characters.
   const oldRows = load("picked", ["hiragana-0-0", "hiragana-0-1"]);
   let picked = new Set(load("chosen", groups.filter(g => oldRows.includes(g.id)).flatMap(g => g.cards.map(c => c.id))).filter(id => cardById.has(id)));
@@ -117,10 +144,12 @@
       el("div", { className: "rows " + kind }, ...rows.map(g => drawRow(g, kind))));
   };
 
-  const drawKanji = () => {
+  // Level buttons and a search box, shared by kanji and grammar.
+  const words = text => text.toLowerCase().split(/[^a-z']+/);
+  const drawLevels = ({ all, noun, placeholder, show, hits, found, credit }) => {
     const box = el("div");
-    const find = el("input", { type: "search", id: "find", placeholder: "Find a kanji, reading or meaning", autocomplete: "off", autocapitalize: "none", spellcheck: false });
-    find.setAttribute("aria-label", find.placeholder);
+    const find = el("input", { type: "search", id: "find", placeholder, autocomplete: "off", autocapitalize: "none", spellcheck: false });
+    find.setAttribute("aria-label", placeholder);
     const levels = el("div", { className: "levels", role: "group" }, ...LEVELS.map(l => {
       const b = el("button", { textContent: l, onclick: () => { level = l; save("level", l); find.value = ""; fill(); } });
       b.dataset.level = l;
@@ -130,32 +159,106 @@
     const fill = () => {
       const q = clean(find.value);
       levels.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !q && b.dataset.level === level));
-      if (!q) {
-        box.replaceChildren(drawSection(`${level}: ${kanji[level].length} kanji`, kanjiRows[level], "kanji"));
-      } else {
-        const every = LEVELS.flatMap(l => kanji[l]);
-        const hits = every.filter(c => q.includes(c.show) || c.answers.some(a => a.startsWith(q)) || c.meaning.toLowerCase().split(/[^a-z]+/).some(w => w.startsWith(q)));
+      if (!q) box.replaceChildren(show(`${level}: ${all[level].length} ${noun}`, level));
+      else {
         // Exact matches first, so "eat" leads with 食.
-        const exact = c => q.includes(c.show) || c.all.includes(q) || c.meaning.toLowerCase().split(/[^a-z]+/).includes(q);
-        const best = [...hits.filter(exact), ...hits.filter(c => !exact(c))].slice(0, 48);
-        box.replaceChildren(best.length ? el("div", { className: "chars found" }, ...best.map(charButton))
-          : el("p", { textContent: `None of the 1,000 kanji match "${find.value.trim()}". Try one English word, or a reading in romaji.` }));
+        const ranked = LEVELS.flatMap(l => all[l]).map(c => [hits(c, q), c]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 48).map(x => x[1]);
+        box.replaceChildren(ranked.length ? found(ranked) : el("p", { textContent: `No ${noun} match "${find.value.trim()}". Try one English word, or the romaji.` }));
       }
       markPicked();
     };
     find.oninput = fill;
-    $("groups").replaceChildren(el("div", { className: "tools" }, levels, find), box,
-      el("p", { className: "credit" }, "Kanji data: ", el("a", { href: "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project", textContent: "KANJIDIC2 and JMdict" }), " by EDRDG, CC BY-SA 4.0. Levels follow Jonathan Waller's JLPT lists."));
+    $("groups").replaceChildren(el("div", { className: "tools" }, levels, find), box, el("p", { className: "credit" }, ...credit));
     fill();
+  };
+
+  const drawKanji = () => drawLevels({
+    all: kanji, noun: "kanji", placeholder: "Find a kanji, reading or meaning",
+    show: (title, l) => drawSection(title, kanjiRows[l], "kanji"),
+    hits: (c, q) => q.includes(c.show) || c.all.includes(q) || words(c.meaning).includes(q) ? 2
+      : c.answers.some(a => a.startsWith(q)) || words(c.meaning).some(w => w.startsWith(q)) ? 1 : 0,
+    found: list => el("div", { className: "chars found" }, ...list.map(charButton)),
+    credit: ["Kanji data: ", el("a", { href: "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project", textContent: "KANJIDIC2 and JMdict" }), " by EDRDG, CC BY-SA 4.0. Levels follow Jonathan Waller's JLPT lists."],
+  });
+
+  // Text in Japanese, romaji and English, one block per speaker.
+  const lines = (card, parts) => turns(card.show).map((ja, i) => el("span", { className: "turn" },
+    ...parts.map(part => part === "show" ? el("b", { lang: "ja", textContent: ja })
+      : el(part === "romaji" ? "i" : "span", { textContent: turns(card[part])[i] ?? "" }))));
+
+  // A phrase, conversation or grammar point: the button picks it.
+  const lineButton = card => {
+    const b = el("button", { className: "line", onclick: () => toggle([card.id]) }, ...lines(card, ["show", "romaji", "meaning"]));
+    b.dataset.card = card.id;
+    return b;
+  };
+  const grammarCard = card => {
+    const more = el("details", {}, el("summary", { textContent: "How to use it" }));
+    more.addEventListener("toggle", () => {
+      if (more.childElementCount > 1) return;
+      more.append(el("p", { textContent: card.how }), ...card.examples.map(([ja, romaji, en]) =>
+        el("p", { className: "turn" }, el("b", { lang: "ja", textContent: ja }), el("i", { textContent: romaji }), el("span", { textContent: en }))));
+    });
+    return el("div", { className: "point" }, lineButton(card), more);
+  };
+  const drawList = (title, cards, draw) => {
+    const all = el("button", { className: "quiet", onclick: () => toggle(cards.map(c => c.id)) });
+    all.dataset.all = cards.map(c => c.id).join("\n");
+    all.dataset.name = title;
+    return el("section", {}, el("div", { className: "section-head" }, el("h2", { textContent: title }), all),
+      el("div", { className: "lines" }, ...cards.map(draw)));
+  };
+
+  const drawGrammar = () => drawLevels({
+    all: grammar, noun: "grammar points", placeholder: "Find a pattern or meaning",
+    show: (title, l) => drawList(title, grammar[l], grammarCard),
+    hits: (c, q) => {
+      const flat = t => t.replace(/[\s~～〜]/g, "");
+      if (flat(c.show).includes(flat(q)) || flat(c.romaji) === flat(q)) return 3;
+      return words(c.meaning).includes(q) || c.meaning.toLowerCase().includes(q) ? 2 : flat(c.romaji).includes(flat(q)) ? 1 : 0;
+    },
+    found: list => el("div", { className: "lines" }, ...list.map(grammarCard)),
+    credit: ["Grammar adapted from ", el("a", { href: "https://hanabira.org", textContent: "Hanabira" }), ", CC BY 4.0, with corrections and additions."],
+  });
+
+  // A row of buttons where one is on.
+  const switcher = (label, options, now, pick) => {
+    const box = el("div", { className: "levels", role: "group" }, ...options.map(([value, text]) => {
+      const b = el("button", { textContent: text, onclick: () => pick(value) });
+      b.setAttribute("aria-pressed", value === now);
+      return b;
+    }));
+    box.setAttribute("aria-label", label);
+    return box;
+  };
+
+  const drawMine = () => {
+    const count = topics => topics.reduce((n, t) => n + t.cards.length, 0);
+    const shelves = switcher("Kind of card", [["phrases", `Phrases (${count(phrases)})`], ["talks", `Conversations (${count(talks)})`], ["own", "My own"]], shelf,
+      v => { shelf = v; save("shelf", v); drawPicker(); });
+    if (shelf === "own") {
+      const link = el("a", { href: "https://github.com/wavrain14b/LearningJap/edit/main/edit-me.js", textContent: "edit-me.js on GitHub" });
+      $("groups").replaceChildren(el("div", { className: "tools" }, shelves), el("p", {}, "Add or change these cards in ", link, "."),
+        ...decks.map(deck => drawSection(deck.name, [deck], "deck")));
+      return;
+    }
+    const topics = shelf === "phrases" ? phrases : talks;
+    const now = topics.find(t => t.id === topic[shelf]) || topics[0];
+    const menu = el("select", { id: "topic", onchange: () => { topic[shelf] = menu.value; save("topic", topic); drawPicker(); $("topic").focus(); } },
+      ...topics.map(t => el("option", { value: t.id, textContent: `${t.title} (${t.cards.length})`, selected: t === now })));
+    menu.setAttribute("aria-label", "Topic");
+    $("groups").replaceChildren(el("div", { className: "tools" }, shelves, menu),
+      el("div", { className: "tools ask" }, el("p", { textContent: "In the quiz, I want to" }),
+        switcher("How to quiz sentences", [["meaning", "Pick the meaning"], ["reading", "Type the romaji"]], ask, v => { ask = v; save("ask", v); drawPicker(); })),
+      drawList(now.title, now.cards, lineButton));
   };
 
   const drawPicker = () => {
     document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
     if (tab === "kanji") return drawKanji();
+    if (tab === "grammar") return drawGrammar();
     if (tab === "mine") {
-      const link = el("a", { href: "https://github.com/wavrain14b/LearningJap/edit/main/edit-me.js", textContent: "edit-me.js on GitHub" });
-      $("groups").replaceChildren(el("p", {}, "Add or change these cards in ", link, "."),
-        ...decks.map(deck => drawSection(deck.name, [deck], "deck")));
+      drawMine();
     } else {
       $("groups").replaceChildren(...KANA[tab].map(s => drawSection(s.title, s.groups, s.title === "Combined" ? "wide" : "")));
     }
@@ -175,7 +278,7 @@
       b.setAttribute("aria-label", `${b.textContent}, ${b.dataset.name}`);
     });
     const n = pickedCards().length, weak = weakCards().length;
-    $("count").textContent = n ? `${n} selected` : "Pick at least one character";
+    $("count").textContent = n ? `${n} selected` : "Pick at least one card";
     $("start").disabled = !n;
     $("clear").hidden = !n;
     $("weak").hidden = !weak;
@@ -206,7 +309,8 @@
   const clean = s => s.toLowerCase().normalize("NFKC").trim().replace(/\s+/g, " ");
   // For kanji, si and shi, tu and tsu, ō and ou all count as the same spelling.
   const SAME = [["ō", "ou"], ["ū", "uu"], ["'", ""], ["shi", "si"], ["sh", "sy"], ["chi", "ti"], ["ch", "ty"], ["tsu", "tu"], ["fu", "hu"], ["ji", "zi"], ["jy", "zy"], ["j", "zy"]];
-  const spell = (card, text) => card.kanji ? SAME.reduce((t, [a, b]) => t.replaceAll(a, b), clean(text)) : clean(text);
+  // For sentences, spaces and punctuation don't matter either, and を can be o or wo.
+  const spell = (card, text) => card.kind === "sentence" ? SAME.reduce((t, [a, b]) => t.replaceAll(a, b), clean(text)).replace(/[^a-z]/g, "").replaceAll("wo", "o") : card.kanji ? SAME.reduce((t, [a, b]) => t.replaceAll(a, b), clean(text)) : clean(text);
   const isRight = (card, typed) => card.answers.some(a => spell(card, a) === spell(card, typed));
   const couldGrow = (card, typed) => card.answers.some(a => spell(card, a) !== spell(card, typed) && spell(card, a).startsWith(spell(card, typed)));
 
@@ -216,8 +320,30 @@
     return out;
   };
 
+  // Three wrong meanings from the same kind of card. Anything that shares a main word with
+  // the right meaning is left out, so two options are never both right.
+  const LITTLE = new Set("that this with have from your what when will just than then they them does about there their here please even only not can't don't it's i'm".split(" "));
+  const key = text => new Set(words(text).filter(w => w.length > 3 && !LITTLE.has(w)));
+  const optionsFor = card => {
+    const pool = card.kind === "grammar" ? grammar[card.level] : (card.id.startsWith("t:") ? talks : phrases).flatMap(t => t.cards);
+    const taken = [card];
+    for (const strict of [true, false]) {
+      for (const other of shuffle(pool)) {
+        if (taken.length === 4) break;
+        if (taken.some(t => t.id === other.id || t.meaning === other.meaning)) continue;
+        if (strict && (Math.abs(other.meaning.length - card.meaning.length) > 25 || [...key(other.meaning)].some(w => key(card.meaning).has(w)))) continue;
+        taken.push(other);
+      }
+    }
+    return shuffle(taken).map(c => c.id);
+  };
+
   const begin = cards => {
-    quiz = shuffle([...new Map(cards.map(c => [c.id, c])).values()]).map(c => ({ id: c.id, state: "", typed: "" }));
+    quiz = shuffle([...new Map(cards.map(c => [c.id, c])).values()]).map(c => {
+      const q = { id: c.id, state: "", typed: "" };
+      if (c.kind === "grammar" || (c.kind === "sentence" && ask === "meaning")) q.options = optionsFor(c);
+      return q;
+    });
     save("quiz", quiz);
     showQuiz();
   };
@@ -245,11 +371,33 @@
 
   const makeCell = q => {
     const card = cardById.get(q.id), size = [...card.show].length;
-    const cell = el("div", { className: "cell" + (card.kanji ? " kan" : size > 5 ? " w3" : size > 2 ? " w2" : "") },
-      el("div", { className: "glyph" + (size === 2 ? " two" : "") }, el("span", { lang: "ja", textContent: card.show })));
+    let cell;
+    if (card.kind) {
+      const prompt = el("div", { className: "prompt" }, ...lines(card, q.options ? ["show", "romaji"] : ["show"]));
+      if (card.kind === "grammar" && card.examples[0]) prompt.append(el("span", { className: "turn example" },
+        el("span", { lang: "ja", textContent: card.examples[0][0] }), el("i", { textContent: card.examples[0][1] })));
+      cell = el("div", { className: "cell sentence" }, prompt);
+    } else {
+      cell = el("div", { className: "cell" + (card.kanji ? " kan" : size > 5 ? " w3" : size > 2 ? " w2" : "") },
+        el("div", { className: "glyph" + (size === 2 ? " two" : "") }, el("span", { lang: "ja", textContent: card.show })));
+    }
     if (q.state) { settle(cell, q, card); return cell; }
 
-    const input = el("input", { type: "text", value: q.typed, autocomplete: "off", autocapitalize: "none", spellcheck: false, enterKeyHint: "next" });
+    if (q.options) {
+      const choose = id => moveOn(cell, () => { q.chose = id; answer(cell, q, card, id === card.id); });
+      cell.append(el("div", { className: "options" }, ...q.options.map((id, n) => {
+        const b = el("button", { className: "entry", onclick: () => choose(id) }, el("small", { textContent: n + 1 }),
+          el("span", {}, ...turns(cardById.get(id).meaning).map(t => el("span", { className: "turn", textContent: t }))));
+        return b;
+      })));
+      cell.addEventListener("keydown", e => {
+        const id = q.options[Number(e.key) - 1];
+        if (id && !q.state && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); choose(id); }
+      });
+      return cell;
+    }
+
+    const input = el("input", { className: "entry", type: "text", value: q.typed, autocomplete: "off", autocapitalize: "none", spellcheck: false, enterKeyHint: "next" });
     input.setAttribute("autocorrect", "off");
     input.setAttribute("aria-label", `Answer for ${card.show}`);
     const commit = () => {
@@ -265,7 +413,7 @@
     });
     input.addEventListener("keydown", e => {
       if (e.isComposing) return;
-      const spaceSends = e.key === " " && !card.answers.some(a => a.trim().includes(" "));
+      const spaceSends = e.key === " " && !card.kind && !card.answers.some(a => a.trim().includes(" "));
       if (e.key === "Enter" || spaceSends) { e.preventDefault(); moveOn(cell, commit); }
     });
     cell.append(input);
@@ -273,8 +421,16 @@
   };
 
   const settle = (cell, q, card) => {
-    cell.querySelector("input")?.remove();
+    cell.querySelector("input, .options")?.remove();
     cell.classList.add(q.state);
+    if (card.kind) {
+      const box = el("div", { className: "answer" }, ...turns(card.meaning).map((t, i) => el("span", { className: "turn" },
+        ...(q.options ? [] : [el("i", { textContent: turns(card.romaji)[i] ?? "" })]), el("span", { textContent: t }))));
+      if (q.state === "miss" && q.chose && cardById.has(q.chose)) box.append(el("small", { textContent: `You picked: ${cardById.get(q.chose).meaning.replaceAll("//", " ")}` }));
+      cell.append(box);
+      if (q.state === "right") cell.append(pen(CIRCLE));
+      return;
+    }
     const box = el("div", { className: "answer" }, el("span", { textContent: card.kanji ? card.all.join(", ") : card.answers[0] }));
     const note = card.kanji ? card.meaning : card.note;
     if (note) box.append(el("small", { textContent: note }));
@@ -302,9 +458,9 @@
 
   const focusNext = at => {
     const cells = [...$("sheet").children];
-    const next = [...cells.slice(at + 1), ...cells.slice(0, Math.max(at, 0))].find(c => c.querySelector("input"));
+    const next = [...cells.slice(at + 1), ...cells.slice(0, Math.max(at, 0))].find(c => c.querySelector(".entry"));
     if (!next) return;
-    next.querySelector("input").focus({ preventScroll: true });
+    next.querySelector(".entry").focus({ preventScroll: true });
     const box = next.getBoundingClientRect(), room = visualViewport?.height ?? innerHeight;
     if (box.top < 90 || box.bottom > room - 20) scrollBy({ top: box.top - room / 3, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -313,6 +469,9 @@
     const done = quiz.filter(q => q.state).length, missed = quiz.filter(q => q.state === "miss").length;
     $("progress").textContent = `${done} of ${quiz.length} done` + (missed ? `, ${missed} missed` : "");
     $("finish").hidden = $("how").hidden = done === quiz.length;
+    const picks = quiz.filter(q => q.options).length;
+    $("how").textContent = picks === quiz.length ? "Pick the right meaning. On a keyboard, press 1 to 4."
+      : (picks ? "Pick the meaning, or type the reading and press Enter." : "Type, then press Enter. Leave a square empty to come back to it.");
   };
 
   const showResult = () => {
@@ -345,5 +504,5 @@
   // Pick up an unfinished quiz after a reload.
   drawPicker();
   const saved = load("quiz", null);
-  if (Array.isArray(saved) && saved.length && saved.some(q => !q.state) && saved.every(q => cardById.has(q.id))) { quiz = saved; showQuiz(); }
+  if (Array.isArray(saved) && saved.length && saved.some(q => !q.state) && saved.every(q => cardById.has(q.id) && (q.options || []).every(id => cardById.has(id)))) { quiz = saved; showQuiz(); }
 }
