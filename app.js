@@ -134,6 +134,61 @@
     return el("div", { className: "row " + kind }, whole, el("div", { className: "chars" }, ...group.cards.map(charButton)));
   };
 
+  // ── How to remember the kana ──────────────────────────────
+  const cues = new Map((window.MEMORY || "").split("\n").map(line => line.split("|").map(part => part.trim()))
+    .filter(parts => parts.length === 3).map(([kana, picture, cue]) => [kana, { picture, cue }]));
+  const readings = new Map([...KANA.hiragana, ...KANA.katakana].flatMap(s => s.groups).flatMap(g => g.cards).map(c => [c.show, c.answers[0]]));
+  const SMALL = { "ゃ": "や", "ゅ": "ゆ", "ょ": "よ", "ャ": "ヤ", "ュ": "ユ", "ョ": "ヨ" };
+  const RULES = {
+    "With marks": "You already know these. Two small marks make the sound heavier: k becomes g, s becomes z, t becomes d and h becomes b. A small circle turns h into p.",
+    "Combined": "Two kana squeezed into one sound. The second one is written small, and the first one drops its i.",
+  };
+  const cueFor = card => {
+    const [first, second] = card.show, sound = card.answers[0];
+    if (cues.has(card.show)) return cues.get(card.show);
+    const [base, mark] = first.normalize("NFD");
+    if (second) {
+      const y = SMALL[second];
+      return { picture: cues.get(base)?.picture, cue: `${first} + small ${second}: ${readings.get(first)} + ${readings.get(y)} becomes *${sound}*.` };
+    }
+    if (!mark) return { cue: "" };
+    const rare = "ぢヂづヅ".includes(first) ? ` It's rare: ${{ "ぢ": "じ", "ヂ": "ジ", "づ": "ず", "ヅ": "ズ" }[first]} is the usual way to write this sound.` : "";
+    return { picture: cues.get(base)?.picture, cue: `${base} with ${mark === "\u309A" ? "a small circle" : "two marks"}: ${readings.get(base)} becomes *${sound}*.${rare}` };
+  };
+  // Text between *stars* is highlighted.
+  const starred = text => text.split("*").map((part, i) => i % 2 ? el("mark", { textContent: part }) : part);
+  const tipCard = card => {
+    const { picture, cue } = cueFor(card);
+    const b = el("button", { className: "tip", onclick: () => toggle([card.id]) },
+      el("span", { className: "tip-kana", lang: "ja", textContent: card.show }),
+      el("span", { className: "tip-picture", textContent: picture || "" }),
+      el("span", { className: "tip-words" }, el("b", { textContent: card.answers[0] }), el("span", {}, ...starred(cue))));
+    b.querySelector(".tip-picture").setAttribute("aria-hidden", "true");
+    b.dataset.card = card.id;
+    return b;
+  };
+  const tipsOpen = new Set();   // sections showing their cues, such as "hiragana Basic"
+
+  const drawKanaSection = (section, kind) => {
+    const name = `${tab} ${section.title}`, node = drawSection(section.title, section.groups, kind);
+    const rows = node.querySelector(".rows"), all = node.querySelector(".section-head button");
+    const tips = el("div", { className: "tips" });
+    const button = el("button", { className: "quiet", onclick: () => { tipsOpen.has(name) ? tipsOpen.delete(name) : tipsOpen.add(name); show(); markPicked(); } });
+    const show = () => {
+      const open = tipsOpen.has(name);
+      if (open && !tips.childElementCount) tips.append(...(RULES[section.title] ? [el("p", { textContent: RULES[section.title] })] : []),
+        el("div", { className: "tip-grid" + (section.title === "Combined" ? " wide-kana" : "") }, ...section.groups.flatMap(g => g.cards).map(tipCard)));
+      button.textContent = open ? "Back to the chart" : "How to remember";
+      button.setAttribute("aria-label", `${button.textContent}, ${section.title}`);
+      tips.hidden = !open;
+      rows.hidden = open;
+    };
+    all.before(button);
+    rows.before(tips);
+    show();
+    return node;
+  };
+
   const drawSection = (title, rows, kind) => {
     const ids = rows.flatMap(g => g.cards.map(c => c.id));
     const all = el("button", { className: "quiet", onclick: () => toggle(ids) });
@@ -260,7 +315,7 @@
     if (tab === "mine") {
       drawMine();
     } else {
-      $("groups").replaceChildren(...KANA[tab].map(s => drawSection(s.title, s.groups, s.title === "Combined" ? "wide" : "")));
+      $("groups").replaceChildren(...KANA[tab].map(s => drawKanaSection(s, s.title === "Combined" ? "wide" : "")));
     }
     markPicked();
   };

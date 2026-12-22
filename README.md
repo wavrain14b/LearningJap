@@ -2,7 +2,7 @@
 
 A quiz app that looks like a Japanese practice notebook. Right answers get a red-pen circle.
 
-- **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading.
+- **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading. **How to remember** shows a picture and a memory cue for each kana.
 - **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
 - **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
 
@@ -39,6 +39,7 @@ Download the files and open `index.html`. There is nothing to install.
 | --- | --- |
 | `edit-me.js` | Your cards, colors and settings |
 | `kana.js` | The kana and their accepted readings |
+| `memory.js` | The picture and memory cue for each kana. Change any you like |
 | `kanji.js` | The 1,000-kanji database: level, meaning and readings, one kanji per line |
 | `phrases.js` | The 750 phrases and 250 conversations, one per line |
 | `grammar.js` | The grammar points, one per line |
