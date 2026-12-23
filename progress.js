@@ -3,7 +3,11 @@
 
 window.makeProgress = ({ load, save }) => {
   // ── Numbers you can change ────────────────────────────────
-  const REVIEW_DAYS = [1, 3, 7, 14, 30, 60];   // a missed question comes back after these many days
+  const REVIEW_DAYS = [1, 3, 7, 14, 30, 60];   // everything you answer comes back after these many days
+  const LATER_DAYS = 120;                      // and then this often, so old material never disappears
+  const EASY = 1.4, HARD = 0.6;                // waits get longer for cards you never miss, shorter for ones you often miss
+  const REVIEWS_A_DAY = 40;                    // most cards that come back in one day, not counting ones you missed
+  const RECALL_GAPS = [1, 7, 14, 30];          // the profile shows how much you remember after these many days
   const LESSON_DAYS = [7, 14, 30, 60];         // a finished lesson is due for a refresh after these
   const XP_PER_ANSWER = 2;                     // for each new right answer, before accuracy is counted
   const XP_PERFECT = 10;                       // extra for a perfect quiz of five or more new answers
@@ -22,7 +26,8 @@ window.makeProgress = ({ load, save }) => {
     pending: 0,    // new right answers in the quiz you are on
     days: {},      // date → { answers, xp, daily }
     areas: {},     // Grammar, Kanji… → [right, total]
-    cards: {},     // question → [right, total, right in a row]
+    cards: {},     // question → [right, total, right in a row, day of the last answer, 1 or 0: remembered after a day or more]
+    recall: {},    // days since you last saw it (1, 7, 14, 30) → [right, total]
     review: {},    // question → { step, due }
     lessons: {},   // lesson number → { right, total, last, step }
     lessonXp: {},  // lesson number → XP already given
@@ -30,6 +35,7 @@ window.makeProgress = ({ load, save }) => {
     levels: {},    // JLPT level → best assessment score
     daily: { day: "", picks: {}, done: {} }, seen: {},
     badges: {},    // achievement → date earned
+    version: 0,
   });
   const saved = load("progress", null);
   const p = { ...fresh(), ...(saved && typeof saved === "object" ? saved : {}) };
@@ -44,6 +50,13 @@ window.makeProgress = ({ load, save }) => {
     keep();
   }
 
+  // Version 2 brings back everything you've learned, not only misses. Spread the old cards over two weeks.
+  if (p.version < 2) {
+    p.version = 2;
+    Object.keys(p.cards).filter(id => p.cards[id][2] > 0 && !p.review[id]).forEach((id, i) => { p.review[id] = { step: 2, due: plus(today(), 1 + i % 14) }; });
+    keep();
+  }
+
   // ── Answers ───────────────────────────────────────────────
   const listeners = [], gains = [];
   const changed = () => listeners.forEach(f => f());
@@ -51,18 +64,35 @@ window.makeProgress = ({ load, save }) => {
   // Call when a quiz begins, so XP from an abandoned one doesn't carry over.
   const start = () => { p.pending = 0; };
 
+  // How long a card waits next, given how it has gone so far.
+  const wait = (step, [right, total]) => {
+    const days = REVIEW_DAYS[step] ?? LATER_DAYS;
+    return Math.max(1, Math.round(days * (total >= 3 && right === total ? EASY : total >= 4 && right / total < .6 ? HARD : 1)));
+  };
+
   // Records one answer and returns a function that turns a miss into a right answer.
-  const answer = ({ id, area, right, lesson }) => {
-    const before = JSON.stringify([p.areas[area], p.cards[id], p.review[id], lesson && p.lessons[lesson]]);
+  // `once` is for questions that make no sense on their own later, such as ones about a text.
+  const answer = ({ id, area, right, lesson, once }) => {
+    const before = JSON.stringify([p.areas[area], p.cards[id], p.review[id], lesson && p.lessons[lesson], p.recall]);
     const count = ok => {
       const a = p.areas[area] ??= [0, 0]; a[1]++; if (ok) a[0]++;
-      const c = p.cards[id] ??= [0, 0, 0]; c[1]++; if (ok) { c[0]++; c[2]++; } else c[2] = 0;
       if (lesson) { const l = p.lessons[lesson] ??= { right: 0, total: 0, last: "", step: 0 }; l.total++; if (ok) l.right++; }
-      const due = p.review[id];
-      if (!ok) p.review[id] = { step: 0, due: today() };
-      else if (due && due.due <= today()) {
-        if (due.step >= REVIEW_DAYS.length) delete p.review[id];   // remembered at every gap: done
-        else p.review[id] = { step: due.step + 1, due: plus(today(), REVIEW_DAYS[due.step]) };
+      if (!once) {
+        const c = p.cards[id] ??= [0, 0, 0, ""], gap = c[3] ? -until(c[3]) : 0;
+        if (gap >= 1) {
+          const r = p.recall[RECALL_GAPS.filter(g => g <= gap).at(-1)] ??= [0, 0];
+          r[1]++; if (ok) r[0]++;
+          c[4] = ok ? 1 : 0;
+        }
+        c[1]++; if (ok) { c[0]++; c[2]++; } else c[2] = 0;
+        c[3] = today();
+        const due = p.review[id];
+        if (!ok) p.review[id] = { step: 0, due: today() };
+        else if (!due) p.review[id] = { step: 1, due: plus(today(), wait(0, c)) };
+        else if (due.due <= today()) {
+          if (due.step) day().reviews = (day().reviews || 0) + 1;
+          p.review[id] = { step: Math.min(due.step + 1, REVIEW_DAYS.length), due: plus(today(), wait(due.step, c)) };
+        }
       }
       if (ok) {
         if (p.paid.day !== today()) p.paid = { day: today(), ids: {} };
@@ -74,11 +104,30 @@ window.makeProgress = ({ load, save }) => {
     keep();
     changed();
     return () => {
-      const [a, c, r, l] = JSON.parse(before);
+      const [a, c, r, l, recall] = JSON.parse(before);
       const put = (box, k, v) => { v ? box[k] = v : delete box[k]; };
       put(p.areas, area, a); put(p.cards, id, c); put(p.review, id, r); if (lesson) put(p.lessons, lesson, l);
+      p.recall = recall;
       count(true); keep(); changed();
     };
+  };
+
+  // Puts new material on the review schedule, about ten cards a day starting tomorrow.
+  const enroll = ids => {
+    ids.filter(id => !p.review[id]).forEach((id, i) => { p.review[id] = { step: 1, due: plus(today(), 1 + Math.floor(i / 10)) }; });
+    keep(); changed();
+  };
+
+  // What's due today: misses first, then the most overdue, up to the daily limit.
+  const due = () => {
+    const now = Object.keys(p.review).filter(id => p.review[id].due <= today()).sort((a, b) => p.review[a].due.localeCompare(p.review[b].due) || p.review[a].step - p.review[b].step);
+    return [...now.filter(id => !p.review[id].step), ...now.filter(id => p.review[id].step).slice(0, Math.max(0, REVIEWS_A_DAY - (p.days[today()]?.reviews || 0)))];
+  };
+
+  // Of the cards that came back after a day or more, how many you still knew the last time.
+  const retention = () => {
+    const back = Object.values(p.cards).filter(c => c[4] === 0 || c[4] === 1);
+    return [back.filter(c => c[4]).length, back.length];
   };
 
   const give = amount => {
@@ -135,7 +184,10 @@ window.makeProgress = ({ load, save }) => {
     REVIEW_DAYS, LEARNED_AFTER,
     learned: id => (p.cards[id]?.[2] || 0) >= LEARNED_AFTER,
     accuracy: ([right, total] = [0, 0]) => total ? Math.round(right / total * 100) : null,
-    due: () => Object.keys(p.review).filter(id => p.review[id].due <= today()).sort((a, b) => p.review[a].due.localeCompare(p.review[b].due) || p.review[a].step - p.review[b].step),
+    due, enroll, retention, RECALL_GAPS,
+    addMinutes: n => { day().minutes = (day().minutes || 0) + n; keep(); changed(); },
+    markToday: name => { (day().sessions ??= {})[name] = 1; keep(); },
+    seenToday: () => Object.keys(p.cards).filter(id => p.cards[id][3] === today()),
     onChange: f => listeners.push(f), onGain: f => gains.push(f),
   };
 };

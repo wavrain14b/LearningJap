@@ -94,8 +94,8 @@
   const cardById = new Map(allCards.map(c => [c.id, c]));
 
   let tab = load("open-tab", "lessons");
-  const CARD_TABS = ["hiragana", "katakana", "kanji", "grammar", "mine"], PAGES = ["daily", "review", "profile"];
-  if (!["lessons", "draw", ...CARD_TABS, ...PAGES].includes(tab)) tab = "lessons";
+  const CARD_TABS = ["hiragana", "katakana", "kanji", "grammar", "mine"], PAGES = ["daily", "review", "profile"], STUDY = ["study", "practice"];
+  if (!["lessons", "draw", ...CARD_TABS, ...PAGES, ...STUDY].includes(tab)) tab = "lessons";
   const progress = makeProgress({ load, save });
   let level = load("level", "N5");
   if (!LEVELS.includes(level)) level = "N5";
@@ -313,8 +313,10 @@
   const LEADS = {
     lessons: "One small lesson at a time, from counting to full conversations.",
     draw: "Draw with a finger, a pen or the mouse. Every stroke is checked as you go.",
+    study: "Pick a length and follow the steps. Each one is there for a reason.",
+    practice: "Put it to use: mix, read, listen, write and speak.",
     daily: "Five small things a day, about 5 to 10 minutes for all of them.",
-    review: "What you missed, brought back just before you'd forget it.",
+    review: "What you've learned, brought back just before you'd forget it.",
     profile: "How far you've come.",
   };
   const drawPicker = () => {
@@ -324,9 +326,10 @@
     // Only the card tabs use the quiz bar; the other pages have their own buttons.
     document.querySelector("#pick .bar").hidden = !CARD_TABS.includes(tab);
     $("lead").textContent = LEADS[tab] || "Tap anything you want to practice, then start the quiz. The box beside a row takes the whole row.";
-    $("groups").classList.remove("lessons", "no-romaji");
+    $("groups").classList.remove("lessons", "no-romaji", "no-english");
     if (tab === "lessons") return lessons.draw($("groups"));
     if (tab === "draw") { $("groups").classList.add("lessons"); return drawing.draw($("groups")); }
+    if (STUDY.includes(tab)) return study.draw(tab, $("groups"));
     if (PAGES.includes(tab)) return me.draw(tab, $("groups"));
     if (tab === "kanji") return drawKanji();
     if (tab === "grammar") return drawGrammar();
@@ -563,7 +566,7 @@
     misses[q.id] = Math.max(0, (misses[q.id] || 0) + (right ? -1 : 2));
     if (!misses[q.id]) delete misses[q.id];
     save("misses", misses);
-    progress.answer({ id: q.id, area: me.areaOf(card), right });
+    progress.answer({ id: q.id, area: questions.areaOf(card), right });
     save("quiz", quiz);
     settle(cell, q, card);
     updateProgress();
@@ -617,20 +620,26 @@
   const showTop = () => scrollTo(0, 0);
   const openTab = name => { tab = name; save("open-tab", tab); drawPicker(); };
   const drawing = makeDrawing({ el, load, save, play, pen, CIRCLE, shuffle, progress, kana: KANA, kanji, LEVELS, cueFor, starred, switcher });
-  const runner = makeRunner({ el, play, shuffle, sameSpelling, progress, drawing });
+  const speech = makeSpeech({ el });
+  const runner = makeRunner({ el, play, shuffle, sameSpelling, progress, drawing, speech });
   const lessons = makeLessons({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner });
+  const questions = makeQuestions({
+    shuffle, progress, lessons, speech, LEVELS, kana: KANA, kanji, grammar, phrases, talks, cardById, optionsFor, isRight,
+    similar: (a, b) => [...key(a)].some(w => key(b).has(w)), reading: window.READING, pairs: window.PAIRS,
+  });
+  const goTo = name => { quiz ? (tab = name, save("open-tab", tab), showPicker()) : openTab(name); showTop(); };
   const me = makeMe({
-    el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, lessons, drawing, LEVELS, kana: KANA, kanji, grammar, phrases, cardById, optionsFor, isRight,
-    similar: (a, b) => [...key(a)].some(w => key(b).has(w)),
-    go: name => { openTab(name); showTop(); },
+    el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, lessons, questions, LEVELS, kanji, grammar, cardById, go: goTo,
     headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; },
   });
+  const study = makeStudy({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, lessons, questions, speech, writing: window.WRITING, LEVELS, me: () => me, go: goTo });
   if (lessons.problems.length) { $("problem").hidden = false; $("problem").append(...lessons.problems.map(p => el("p", { textContent: p }))); }
 
   // ── Buttons ───────────────────────────────────────────────
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
     if (tab === "lessons" && b.dataset.tab === "lessons" && lessons.isOpen()) return lessons.close();   // tapping Lessons again goes back to the list
     drawing.close();
+    study.home();
     if (quiz) { tab = b.dataset.tab; save("open-tab", tab); return showPicker(); }                   // from inside a quiz
     openTab(b.dataset.tab);
   });

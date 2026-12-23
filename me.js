@@ -1,56 +1,11 @@
 // Your own pages: Daily, Review and Profile, plus the achievements.
 
-window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner: { run, line }, lessons, drawing, LEVELS, kana, kanji, grammar, phrases, cardById, optionsFor, isRight, similar, go, headerChanged }) => {
+window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged }) => {
   const p = progress.p;
+  const { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, pieces, words, sentences, using, family, question, share, weakest, mixed } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
   const count = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
   const head = (title, ...rest) => el("div", { className: "section-head" }, el("h2", { textContent: title }), ...rest);
-  const kanaCards = [...kana.hiragana, ...kana.katakana].flatMap(s => s.groups).flatMap(g => g.cards);
-  const PASS = 80;
-  const passed = l => (p.levels[l] || 0) >= PASS;
-  const currentLevel = () => LEVELS.find(l => !passed(l)) || "N1";
-
-  // ── Making questions ──────────────────────────────────────
-  // Three wrong options from `pool`, close in length and without sharing a main word.
-  const choose = (card, pool, field, as = text => ({ text })) => {
-    const taken = [card], near = shuffle(pool).sort((a, b) => Math.abs(a[field].length - card[field].length) - Math.abs(b[field].length - card[field].length));
-    for (const strict of [true, false]) for (const o of shuffle(near.slice(0, 24)).concat(near.slice(24))) {
-      if (taken.length === 4) break;
-      if (taken.some(t => t[field] === o[field]) || (strict && similar(o.meaning, card.meaning))) continue;
-      taken.push(o);
-    }
-    return taken.map((o, i) => ({ ...as(o[field], o), right: !i }));
-  };
-  const asItem = c => c.kanji ? { ja: c.show, romaji: c.all.join(", "), en: c.meaning } : c.kind ? { ja: c.show, romaji: c.romaji, en: c.meaning } : { ja: c.show, romaji: c.answers[0], en: c.note || "" };
-  const areaOf = c => c.kanji ? "Kanji" : c.kind === "grammar" ? "Grammar" : c.kind ? "Reading" : c.id.startsWith("mine:") ? "Vocabulary" : "Kana";
-  const readIt = c => ({ id: c.id, area: areaOf(c), item: asItem(c), typed: true, check: text => isRight(c, text), ja: c.show,
-    label: c.kanji ? "Type one reading of this kanji" : c.kind ? "Type how you read this" : "Type how you read this" });
-  const meanIt = c => ({ id: c.id, area: areaOf(c), item: asItem(c), ja: c.show, romaji: c.kanji ? "" : c.romaji, label: c.kind === "grammar" ? "What does this pattern mean?" : "What does this mean?",
-    options: c.kanji ? choose(c, kanji[levelOf(c)], "meaning") : optionsFor(c).map(id => ({ text: cardById.get(id).meaning, right: id === c.id })) });
-  const levelOf = c => LEVELS.find(l => kanji[l].includes(c));
-  const drawIt = (char, mode = "memory") => {
-    const c = cardById.get("k:" + char) || kanaCards.find(k => k.show === char);
-    if (!c) return null;
-    const script = c.kanji ? "" : kana.katakana.some(s => s.groups.some(g => g.cards.includes(c))) ? "katakana" : "hiragana";
-    return { id: "w:" + char, area: "Writing", draw: char, mode, item: asItem(c), label: mode === "trace" ? "Trace it, one stroke at a time" : c.kanji ? "Draw this kanji from memory" : `Draw this in ${script}`, prompt: mode === "trace" ? "" : c.kanji ? `${c.meaning} (${c.under.join(", ")})` : c.answers[0] };
-  };
-  // Any remembered question, made fresh. Null if the card was since edited away.
-  const question = id => {
-    if (id.startsWith("w:")) return drawIt(id.slice(2));
-    if (/^[li]:\d/.test(id)) return lessons.find(id)?.make() ?? null;
-    const c = cardById.get(id);
-    if (!c) return null;
-    if (c.kanji) return Math.random() < .5 ? readIt(c) : meanIt(c);
-    return c.kind ? meanIt(c) : readIt(c);
-  };
-  // What to show for it in a list.
-  const describe = id => {
-    if (id.startsWith("w:")) { const q = drawIt(id.slice(2)); return q && { ja: q.item.ja, en: q.item.en || q.item.romaji, from: "Drawing" }; }
-    const found = /^[li]:\d/.test(id) && lessons.find(id);
-    if (found) return { ja: found.item.ja || "", en: found.item.en || found.item.ask, lesson: found.lesson, from: `Lesson ${found.lesson.id}: ${found.lesson.title}` };
-    const c = cardById.get(id);
-    return c ? { ...asItem(c), en: asItem(c).en || c.answers[0], from: { Kana: "Kana", Kanji: "Kanji", Grammar: "Grammar", Reading: "Phrases", Vocabulary: "My cards" }[areaOf(c)] } : null;
-  };
 
   // The page a set of questions runs on. `done(stage, score, again)` fills in the ending.
   const session = (root, title, questions, back, done, options) => {
@@ -67,44 +22,6 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   const DAILIES = [["kanji", "Kanji of the day", 2], ["word", "Word of the day", 1], ["sentence", "Sentence of the day", 1], ["grammar", "Grammar of the day", 2], ["challenge", "Daily challenge", 3]];
   const DAILY_XP = 15, ALL_FIVE_XP = 25;
 
-  const flat = s => { let h = 7; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 2654435761); h ^= h >>> 15; return Math.imul(h, 2246822519) >>> 0; };   // a fixed "random" order
-  // Cuts a Japanese sentence into words by lining it up with its romaji, which has spaces.
-  // Kana must match their sound; a kanji can take a few letters. Returns [] if they don't line up.
-  const sounds = new Map([...kanaCards.map(c => [c.show, [c.answers[0]]]), ["は", ["ha", "wa"]], ["へ", ["he", "e"]], ["を", ["o", "wo"]], ["ヲ", ["o", "wo"]], ["ん", ["n'", "n", "m"]], ["ン", ["n'", "n", "m"]],
-    ..."ティti ディdi チェche ジェje シェshe ファfa フィfi フェfe フォfo ウェwe ウィwi ウォwo".split(" ").map(t => [t.slice(0, 2), [t.slice(2)]])]);
-  const pieces = (japanese, romaji) => {
-    const ja = [...japanese.replace(/[。、．，？！?!「」『』…\s]/g, "")], ro = romaji.toLowerCase().replace(/[^a-z0-9' -]/g, "").trim().replace(/\s+/g, " "), known = new Map();
-    const walk = (i, j) => {   // best way to match ja from i with ro from j: [cost, cuts]
-      if (i === ja.length) return j === ro.length ? [0, []] : null;
-      if (j >= ro.length) return null;
-      const at = i * 1000 + j;
-      if (known.has(at)) return known.get(at);
-      let best = null;
-      const step = (chars, letters, cost) => {
-        let to = j + letters, cut = false;
-        if (ro[to] === " ") { to++; cut = true; }
-        const rest = walk(i + chars, to);
-        if (rest && (!best || rest[0] + cost < best[0])) best = [rest[0] + cost, cut ? [i + chars, ...rest[1]] : rest[1]];
-      };
-      const pair = ja[i] + (ja[i + 1] ?? "");
-      if (sounds.has(pair) && ja[i + 1]) for (const r of sounds.get(pair)) if (ro.startsWith(r, j)) step(2, r.length, 0);
-      if (sounds.has(ja[i])) for (const r of sounds.get(ja[i])) { if (ro.startsWith(r, j)) step(1, r.length, 0); }
-      else if ("っッ".includes(ja[i])) { if (ro[j] === ro[j + 1] || ro.startsWith("tch", j)) step(1, 1, 0); }
-      else if (ja[i] === "ー") { if (/[aeiou-]/.test(ro[j])) step(1, 1, 0); step(1, 0, 1); }
-      else for (let n = 1; n <= 7 && ro[j + n - 1] && ro[j + n - 1] !== " "; n++) step(1, n, (n - 2.6) ** 2);
-      known.set(at, best);
-      return best;
-    };
-    const found = walk(0, 0);
-    return found ? [0, ...found[1]].map((from, n, all) => ja.slice(from, all[n + 1] ?? ja.length).join("")) : [];
-  };
-  const words = (() => {
-    const seen = new Set();
-    return lessons.all.filter(l => ["Dates and time", "Vocabulary", "Adjectives", "Verbs"].includes(l.category)).flatMap(l => l.items.filter(i =>
-      !i.choices && [...i.ja].length <= 8 && i.en.length <= 28 && !/[。？?、～〜]/.test(i.ja) && (l.category !== "Verbs" || i.en.startsWith("to ")) && !seen.has(i.ja) && seen.add(i.ja)))
-      .sort((a, b) => LEVELS.indexOf(a.lesson.jlpt) - LEVELS.indexOf(b.lesson.jlpt) || flat(a.ja) - flat(b.ja));   // by level, topics mixed
-  })();
-  const sentences = phrases.flatMap(t => t.cards).filter(c => !/。./.test(c.show) && !/[～〜]/.test(c.show)).filter(c => { const n = pieces(c.show, c.romaji).length; return n >= 3 && n <= 7; }).sort((a, b) => flat(a.id) - flat(b.id));
   // Easier material first: the level you're on, then the ones above it.
   const upward = make => LEVELS.slice(LEVELS.indexOf(currentLevel())).flatMap(make);
   const POOLS = {
@@ -125,11 +42,15 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     return p.daily;
   };
 
-  const EVERY = [...lessons.all.flatMap(l => l.items.filter(i => !i.choices)), ...phrases.flatMap(t => t.cards.map(c => ({ ja: c.show, romaji: c.romaji, en: c.meaning })))];
-  const using = (text, not) => { const seen = new Set(not); return EVERY.filter(i => i.ja.includes(text) && !seen.has(i.ja) && seen.add(i.ja)).sort((a, b) => a.ja.length - b.ja.length); };
   const study = (label, ...kids) => ({ label, study: el("div", { className: "study" }, ...kids.filter(Boolean)) });
   const examples = list => list.length ? el("div", { className: "examples" }, ...list.map(i => line(i.ja, i.romaji, i.en))) : null;
   const wide = (ja, ...rest) => el("div", { className: "study-top" }, el("b", { className: [...ja].length === 1 ? "genkou" : "", lang: "ja", textContent: ja }), el("div", {}, ...rest));
+
+  // Words are easier to keep when they're tied to others you know.
+  const familyBox = word => {
+    const groups = family(word);
+    return groups.length ? el("div", { className: "family" }, ...groups.map(([title, list]) => el("div", {}, el("h5", { textContent: title }), el("div", { className: "examples" }, ...list.map(w => line(w.ja, w.romaji, w.en)))))) : null;
+  };
 
   const plan = {
     kanji: id => {
@@ -140,34 +61,27 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     word: id => {
       const { item } = lessons.find(id), key = item.ja.replace(/[うくぐすつぬぶむるい]$/, "");
       const card = { ...item, meaning: item.en }, pool = words.map(w => ({ ...w, meaning: w.en })), about = { id, area: "Vocabulary", item };
-      return [study("Today's word", wide(item.ja, el("p", { className: "prompt-en", textContent: item.en }), el("p", { textContent: item.romaji })), examples(using([...key].length ? key : item.ja, [item.ja]).filter(i => [...i.ja].length > 4).slice(0, 2))),
+      return [study("Today's word", wide(item.ja, el("p", { className: "prompt-en", textContent: item.en }), el("p", { textContent: item.romaji })), examples(using([...key].length ? key : item.ja, [item.ja]).filter(i => [...i.ja].length > 4).slice(0, 2)), familyBox(item)),
         { ...about, label: "What does this mean?", ja: item.ja, options: choose(card, pool, "en") },
         { ...about, label: "How do you say this in Japanese?", prompt: item.en, options: choose(card, pool, "ja", (text, o) => ({ text, romaji: o.romaji, ja: true })) },
         { ...about, label: "Now type it in Japanese or romaji", prompt: item.en, typed: true }];
     },
     sentence: id => {
       const c = cardById.get(id), item = asItem(c), about = { id, area: "Reading", item };
-      return [study("Today's sentence", line(c.show, c.romaji, c.meaning), el("p", { className: "hint", textContent: "Say it out loud twice before you go on." })),
-        { ...about, label: "Put it in order", prompt: c.meaning, tiles: pieces(c.show, c.romaji) }, { ...readIt(c), label: "Type how you read it" }, meanIt({ ...c, romaji: "" })];
+      // Guess first, then see the answer: trying to work it out makes it stick better.
+      return [{ ...meanIt(c), label: "Take a guess. What does this mean?", another: () => meanIt(c) }, study("Today's sentence", line(c.show, c.romaji, c.meaning), el("p", { className: "hint", textContent: "Say it out loud twice before you go on." })),
+        { ...about, label: "Put it in order", prompt: c.meaning, tiles: pieces(c.show, c.romaji) }, { ...readIt(c), label: "Type how you read it" }];
     },
     grammar: id => {
       const c = cardById.get(id), pool = grammar[c.level], about = { id, area: "Grammar" };
       const shown = pool.flatMap(g => g.examples.map(([ja, romaji, en]) => ({ ja, romaji, en, meaning: en }))), own = c.examples.slice(0, 2).map(([ja, romaji, en]) => ({ ja, romaji, en, meaning: en }));
       const tiles = pieces(own[0].ja, own[0].romaji);
-      return [study("Today's grammar", line(c.show, c.romaji, c.meaning), el("p", { textContent: `How to build it: ${c.how}` }), examples(c.examples.slice(0, 3).map(([ja, romaji, en]) => ({ ja, romaji, en })))),
+      return [study("Today's grammar", line(c.show, c.romaji, c.meaning), el("p", { textContent: `How to build it: ${c.how}` }), el("p", { className: "hint", textContent: "Explain it to yourself in your own words, then go on." }), examples(c.examples.slice(0, 3).map(([ja, romaji, en]) => ({ ja, romaji, en })))),
         { ...about, item: asItem(c), label: "Which pattern means this?", prompt: c.meaning, options: choose(c, pool, "show", (text, o) => ({ text, romaji: o.romaji, ja: true })) },
         ...own.map(e => ({ ...about, item: e, label: "What does this mean?", ja: e.ja, romaji: e.romaji, options: choose(e, shown, "en") })),
         ...(tiles.length > 2 && tiles.length < 9 ? [{ ...about, item: own[0], label: "Put it in order", prompt: own[0].en, tiles }] : [])];
     },
-    challenge: () => {
-      const level = currentLevel(), finished = lessons.all.filter(l => lessons.done.has(l.id)), upTo = finished.length ? finished : lessons.all.slice(0, 5);
-      const some = (list, n) => shuffle(list).slice(0, n), starter = kanji[level].slice(0, Math.max(20, Object.keys(p.cards).filter(id => id.startsWith("k:")).length + 10));
-      const kanaLeft = kanaCards.filter(c => !progress.learned(c.id));
-      const list = [...some(progress.due().filter(id => !id.startsWith("w:")), 2).map(question), ...some(kanaLeft, 2).map(readIt), ...some(starter, 2).map(meanIt), ...some(upTo.flatMap(l => l.questions), 1).map(lessons.make.idea),
-        ...lessons.deal(some(upTo.flatMap(l => l.items), 6), ["toJapanese", "toEnglish", "type"], 6), ...some(sentences.filter(c => c.romaji.length < 32), 3).map(meanIt)].filter(Boolean);
-      const once = list.filter((q, i) => list.findIndex(o => o.id === q.id) === i).slice(0, 10);
-      return shuffle(once);
-    },
+    challenge: () => mixed(10),
   };
 
   const startDaily = (root, kind) => {
@@ -186,7 +100,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
       const next = DAILIES.find(d => today.done[d[0]] === undefined);
       stage.replaceChildren(scoreCard(score, `${score.right} of ${score.total} right`, text), el("div", { className: "acts" },
         next ? button(`Next: ${next[1]}`, () => startDaily(root, next[0]), "main") : button("Back to dailies", () => draw("daily", root), "main"), button("Do it again", () => startDaily(root, kind), "quiet")));
-    });
+    }, { retry: true });
   };
 
   const drawDaily = root => {
@@ -208,8 +122,6 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   };
 
   // ── Review ────────────────────────────────────────────────
-  const share = id => { const [right, total] = p.cards[id]; return right / total; };
-  const weakest = (test, below = .75) => Object.keys(p.cards).filter(id => test(id) && p.cards[id][1] >= 2 && share(id) < below && !progress.learned(id) && describe(id)).sort((a, b) => share(a) - share(b) || p.cards[b][1] - p.cards[a][1]);
   const stale = () => lessons.all.filter(l => lessons.done.has(l.id) && progress.lessonDueIn(l.id) <= 0).sort((a, b) => progress.lessonDueIn(a.id) - progress.lessonDueIn(b.id));
   const dueNow = () => progress.due().filter(id => describe(id));
   // Today's session: what's due, topped up from your weak spots and older lessons.
@@ -230,7 +142,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   const when = days => days <= 0 ? "Due now" : days === 1 ? "Tomorrow" : `In ${days} days`;
   let showAll = false;
   const drawReview = root => {
-    const due = dueNow(), queue = buildReview(), waiting = Object.keys(p.review).filter(id => describe(id)).sort((a, b) => p.review[a].due.localeCompare(p.review[b].due));
+    const due = dueNow(), queue = buildReview(), waiting = Object.keys(p.review).filter(id => p.cards[id]?.[0] < p.cards[id]?.[1] && !progress.learned(id) && describe(id)).sort((a, b) => p.review[a].due.localeCompare(p.review[b].due));
     const old = stale(), kan = weakest(id => /^k:|^w:/.test(id)).slice(0, 12), voc = weakest(id => p.cards[id] && (/^[pt]:|^mine:/.test(id) || (id.startsWith("l:") && lessons.areaOf(lessons.find(id)?.lesson || {}) !== "Grammar"))).slice(0, 8), kn = weakest(id => cardById.has(id) && areaOf(cardById.get(id)) === "Kana").slice(0, 12);
     const shaky = lessons.all.filter(l => lessons.areaOf(l) === "Grammar" && p.lessons[l.id]?.total >= 4 && p.lessons[l.id].right / p.lessons[l.id].total < .8).map(l => ({ title: `${l.id}. ${l.title}`, percent: progress.accuracy([p.lessons[l.id].right, p.lessons[l.id].total]), lesson: l }));
     const points = weakest(id => id.startsWith("g:")).map(id => ({ title: `${cardById.get(id).show}: ${cardById.get(id).meaning}`, percent: Math.round(share(id) * 100), id }));
@@ -241,14 +153,14 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     const chips = (ids, title) => el("div", { className: "weak-group" }, head(title, button("Practice these", () => review(root, title, shuffle(ids.map(question).filter(Boolean))), "quiet")),
       el("div", { className: "chips" }, ...ids.map(id => { const d = describe(id); return el("div", { className: "chip" }, el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") }), el("span", { textContent: d.en.replaceAll("//", " ") }), el("small", { textContent: `${Math.round(share(id) * 100)}% right` + (id.startsWith("w:") ? ", drawing" : "") })); })));
 
-    const nextDay = waiting.find(id => !due.includes(id));
+    const nextDay = Object.keys(p.review).filter(id => progress.until(p.review[id].due) > 0).sort((a, b) => p.review[a].due.localeCompare(p.review[b].due))[0];
     root.replaceChildren(
-      el("div", { className: "next" }, el("div", {}, el("h2", { textContent: due.length ? `${count(due.length, "question")} due today` : queue.length ? "Nothing is due, but these are shaky" : "Nothing to review yet" }),
-        el("p", { textContent: queue.length ? `Today's review has ${count(queue.length, "question")} from what you missed and your weak spots, about ${count(Math.max(1, Math.round(queue.length / 4)), "minute")}.` : nextDay ? `The next one comes back ${when(progress.until(p.review[nextDay].due)).toLowerCase()}.` : "Miss a question anywhere in the app and it shows up here." })),
+      el("div", { className: "next" }, el("div", {}, el("h2", { textContent: due.length ? `${count(due.length, "card")} due today` : queue.length ? "Nothing is due, but these are shaky" : "Nothing to review yet" }),
+        el("p", { textContent: queue.length ? `Today's review has ${count(queue.length, "question")} from what you missed, what you're about to forget and your weak spots, about ${count(Math.max(1, Math.round(queue.length / 4)), "minute")}.` : nextDay ? `The next one comes back ${when(progress.until(p.review[nextDay].due)).toLowerCase()}.` : "Answer questions anywhere in the app. Each one comes back here the next day." })),
         ...(queue.length ? [button("Start today's review", () => review(root, "Today's review", buildReview()), "main")] : [])),
       el("section", {}, head("Questions you missed", ...(waiting.length > 8 ? [button(showAll ? "Show fewer" : `Show all ${waiting.length}`, () => { showAll = !showAll; draw("review", root); }, "quiet")] : [])),
         ...(waiting.length ? waiting.slice(0, showAll ? 200 : 8).map(id => { const d = describe(id); return row([...(d.ja ? [el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") })] : []), el("span", { textContent: d.en.replaceAll("//", " ") }), el("small", { textContent: `${d.from}. ${when(progress.until(p.review[id].due))}` })], ...(d.lesson ? [openLesson(d.lesson)] : [])); }) : [empty("Nothing waiting. Get one wrong and it lands here.")]),
-        empty(`Each time you get one right it waits longer: ${progress.REVIEW_DAYS.slice(0, -1).join(", ")}, then ${progress.REVIEW_DAYS.at(-1)} days. A miss starts it over.`)),
+        empty(`Everything you answer comes back, not only misses. Each time you get one right it waits longer: ${progress.REVIEW_DAYS.slice(0, -1).join(", ")}, then ${progress.REVIEW_DAYS.at(-1)} days, and longer still if it's always easy. A miss starts it over.`)),
       el("section", {}, head("Lessons to refresh"), ...(old.length ? old.slice(0, 6).map(l => row([el("span", { textContent: `${l.id}. ${l.title}` }), el("small", { textContent: `Last seen ${count(Math.abs(progress.until(p.lessons[l.id].last)), "day")} ago` })],
         button("Refresh", () => review(root, `Refresh: ${l.title}`, lessons.practiceSet(l), score => { if (score.percent >= PASS) progress.touchLesson(l.id, true); })))) : [empty(lessons.done.size ? "None yet. A crossed-off lesson shows up here after a week, then after longer gaps." : "Cross off a lesson and it comes back here after a week.")])),
       el("section", {}, head("What you struggle with"), ...(kn.length ? [chips(kn, "Kana")] : []), ...(kan.length ? [chips(kan, "Kanji")] : []), ...(voc.length ? [chips(voc, "Vocabulary and phrases")] : []),
@@ -268,6 +180,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
       { id: "kana", icon: "あ", name: "Kana Master", what: "Master hiragana and katakana", now: kanaCards.filter(c => progress.learned(c.id)).length, goal: kanaCards.length },
       { id: "kanji", icon: "漢", name: "Kanji Collector", what: "Learn 100 kanji", now: learnedKanji(), goal: 100 },
       { id: "streak", icon: "🔥", name: "Consistency", what: "Reach a 30-day learning streak", now: progress.bestStreak(), goal: 30 },
+      { id: "memory", icon: "憶", name: "Long Memory", what: "Remember 50 cards after a month", now: p.recall[30]?.[0] || 0, goal: 50 },
       ...LEVELS.map(l => ({ id: l, icon: "🏆", name: `${l} Graduate`, what: `Complete the ${l} assessment`, now: p.levels[l] || 0, goal: PASS, percent: true })),
       { id: "all", icon: "🌸", name: "百パーセント", what: `Complete all ${lessons.all.length} lessons`, now: done, goal: lessons.all.length },
     ];
@@ -318,6 +231,16 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
 
   // ── Profile ───────────────────────────────────────────────
   const meter = (now, goal) => { const m = el("span", { className: "meter" }, el("span")); m.firstChild.style.width = `${Math.min(100, now / goal * 100)}%`; m.setAttribute("aria-hidden", "true"); return m; };
+  // Studying something and still knowing it later are two different things, so they're counted apart.
+  const remembered = () => {
+    const done = lessons.all.filter(l => lessons.done.has(l.id)).length, studied = Math.round(done / lessons.all.length * 100), [kept, back] = progress.retention(), still = back ? Math.round(kept / back * 100) : null;
+    const bar = (name, value, text) => el("div", { className: "two-row" }, el("span", { textContent: name }), el("b", { textContent: value === null ? "–" : `${value}%` }), meter(value || 0, 100), el("small", { textContent: text }));
+    const NAMES = { 1: "After a day or more", 7: "After a week or more", 14: "After two weeks or more", 30: "After a month or more" };
+    return [el("div", { className: "two" }, bar("Studied", studied, `${done} of ${lessons.all.length} lessons`), bar("Remembered", still, back ? `${kept} of ${count(back, "card")} that came back later` : "Starts tomorrow, when today's cards come back")),
+      el("table", { className: "stats" }, el("thead", {}, el("tr", {}, ...["Time since you last saw it", "Still knew it", "Answers"].map(t => el("th", { textContent: t, scope: "col" })))),
+        el("tbody", {}, ...progress.RECALL_GAPS.map(g => { const r = p.recall[g] || [0, 0]; return el("tr", {}, el("th", { textContent: NAMES[g], scope: "row" }), el("td", {}, r[1] ? el("span", { className: "bar-cell" }, el("span", { textContent: `${progress.accuracy(r)}%` }), meter(progress.accuracy(r), 100)) : el("span", { className: "hint", textContent: "Not yet" })), el("td", { textContent: r[1] })); })))];
+  };
+
   const drawProfile = root => {
     const level = currentLevel(), since = new Date(p.since + "T12:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
     const name = el("div", { className: "who" }), showName = () => name.replaceChildren(el("h2", { textContent: p.name || "Japanese Learner" }), button("Edit name", editName, "quiet"));
@@ -348,7 +271,8 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     root.replaceChildren(
       el("div", { className: "profile-head" }, el("b", { className: "genkou", lang: "ja", textContent: "日" }), el("div", {}, name, el("p", { textContent: `HyakuPacento member since ${since}` }), el("p", { textContent: passedAll ? "All five levels passed" : `${level} in progress` }))),
       el("div", { className: "figures" }, figure(doneCount, doneCount === 1 ? "Lesson" : "Lessons"), figure(p.xp, "XP"), figure(progress.streak(), "Day streak")),
-      el("section", {}, head("Learning statistics"), stats, el("p", { className: "hint", textContent: "XP shows how much you did. Accuracy shows how well it stuck." })),
+      el("section", {}, head("Learning statistics"), stats, el("p", { className: "hint", textContent: "XP shows how much you did. Accuracy shows how often you were right." })),
+      el("section", {}, head("Studied and remembered"), ...remembered()),
       el("section", {}, head("Last 12 weeks"), calendar, el("p", { className: "hint", textContent: `${count(active, "active day")}. Best streak: ${count(progress.bestStreak(), "day")}. A day counts after five answers or one daily.` })),
       el("section", {}, head("Achievements"), el("div", { className: "badges" }, ...badges().map(b => {
         const won = p.badges[b.id], icon = el("span", { className: "badge-icon", lang: "ja", textContent: b.icon });
@@ -363,5 +287,5 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   const pages = { daily: drawDaily, review: drawReview, profile: drawProfile };
   const draw = (page, root) => { root.classList.add("lessons"); pages[page](root); showTop(); };
   check();
-  return { draw, areaOf, pieces };
+  return { draw, toast: text => toast(el("p", { className: "toast", textContent: text }), 3500), scoreCard };
 };

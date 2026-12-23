@@ -3,8 +3,10 @@
 A quiz app that looks like a Japanese practice notebook. Right answers get a red-pen circle.
 
 - **Lessons:** 200 short lessons in ten phases, from counting to full conversations. Each has Learn, Understand, Practice, Apply and a Mastery test. Cross them off in any order. Search them, or filter by JLPT level, category and completion.
+- **Study:** pick 5, 10 or 30 minutes, or 1, 2 or 3 hours, and follow the steps. There are also small sessions for the morning, afternoon, evening and before bed.
+- **Practice:** a mixed quiz, 31 short texts from N5 to N1, listening, writing your own sentences, and speaking.
 - **Daily:** a kanji, a word, a sentence, a grammar point and a ten-question challenge. All five together take about 5 to 10 minutes.
-- **Review:** the questions you missed, lessons to refresh, and the kanji, words and grammar you struggle with. It builds a session from them each day.
+- **Review:** everything you answer comes back just before you would forget it, with your misses first. It also lists lessons to refresh and the kanji, words and grammar you struggle with.
 - **Draw:** trace or draw 142 kana and the 1,000 kanji. Each stroke is checked for shape, direction and order.
 - **Profile:** your XP, streak, accuracy by category, achievements, and a 30-question assessment for each level.
 - **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading. **How to remember** shows a picture and a memory cue for each kana.
@@ -42,11 +44,18 @@ Each lesson's `##` line ends with its category, which the Category filter uses. 
 
 - **XP:** each new right answer is worth 2 XP, multiplied by your accuracy twice. Ten out of ten earns 30 XP with the perfect bonus, and five out of ten earns 3. Each card earns XP once a day.
 - **Lessons:** passing a test earns 40 XP, or 60 for 100%. Crossing a lesson off by hand earns none.
-- **Review:** a missed question comes back the same day, then after 1, 3, 7, 14, 30 and 60 days as long as you get it right. A finished lesson comes back after 7, 14, 30 and 60 days.
+- **Review:** a card comes back after 1, 3, 7, 14, 30 and 60 days, then every 120. Cards you never miss wait longer, and ones you often miss come back sooner. A miss starts it over. At most 40 cards a day come back, plus your misses.
+- **Harder as you go:** a card is first asked with options in English, then with options in Japanese, then you type it, order it, say it or meet it in a new sentence. Once you've learned it, its romaji is hidden behind a button.
+- **Old material:** about a quarter of a mixed quiz comes from things you haven't seen for a week, or older lessons.
+- **Studied and remembered:** the profile counts these apart, and shows how often you were right after a day, a week, two weeks and a month.
 - **Streak:** a day counts after five answers or one daily.
 - **Learned:** three right answers in a row.
 
-You can change all of these numbers at the top of `progress.js`. The achievements are the `badges` list in `me.js`.
+You can change all of these numbers at the top of `progress.js`. The achievements are the `badges` list in `me.js`. The steps and minutes of each study session are the `SESSIONS` list at the top of `study.js`.
+
+## Listening
+
+The app reads Japanese with the voice in your browser or device. If you don't see the speaker buttons, there isn't one yet. On Windows, add Japanese under Settings, Time and language, Speech, or open the app in Chrome or Edge while you're online.
 
 ## Put it online for free
 
@@ -68,6 +77,11 @@ Download the files and open `index.html`. There is nothing to install.
 | `lessons/` | The lessons, one file per phase |
 | `lessons.js` | How the Lessons tab works |
 | `progress.js` | XP, streak and review schedule, with the numbers you can change at the top |
+| `reading.js` | The short texts. The top of the file explains the format, so you can add your own |
+| `prompts.js` | Writing prompts and pairs of opposites |
+| `study.js` | The Study page and the Practice tab |
+| `questions.js` | Makes the questions and decides how hard to ask them |
+| `speech.js` | Reads Japanese out loud |
 | `me.js` | The Daily, Review and Profile pages, and the achievements |
 | `draw.js` | The Draw tab and the stroke checker |
 | `strokes.js` | Stroke order for every kana and kanji |

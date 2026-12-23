@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Japanese</title>
-<meta name="claude:search" content="A Japanese course and quiz app drawn as a practice notebook. 200 short lessons can be searched, filtered by JLPT level and category, and crossed off. Also has kana, kanji and grammar quizzes, 1,000 kanji, 750 phrases, handwriting practice that checks each stroke, five daily exercises, a spaced repetition review of missed questions, level assessments, and a profile with XP, a streak, accuracy and achievements. Right answers get a red-pen circle. Also a kana trainer, romaji quiz or flashcard game.">
+<meta name="claude:search" content="A Japanese course and quiz app drawn as a practice notebook. Timed study sessions from 5 minutes to 3 hours mix spaced review, new lessons, reading, listening, writing and speaking. Has 200 short lessons, 31 graded texts, kana, 1,000 kanji and grammar quizzes, stroke-checked drawing, daily exercises, a review schedule that brings back everything you learned, level assessments, and a profile that tracks accuracy, streaks and how much you still remember after a day, week or month. Also a kana trainer, romaji quiz, flashcard game or SRS.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,6 +12,7 @@
   <div class="cover">
     <h1 id="title">Learning Japanese</h1>
     <nav class="you" aria-label="Your pages">
+      <button data-tab="study">Study</button>
       <button data-tab="daily">Daily</button>
       <button data-tab="review">Review <span id="due" class="due" hidden></span></button>
       <button data-tab="profile">Profile</button>
@@ -19,6 +20,8 @@
   </div>
   <p id="lead">Tap anything you want to practice, then start the quiz. The box beside a row takes the whole row.</p>
 </header>
+
+<div id="session" role="region" aria-label="Study session" hidden></div>
 
 <main id="pick">
   <div id="problem" role="alert" hidden></div>
@@ -28,6 +31,7 @@
     <button data-tab="katakana"><span lang="ja">ア</span> Katakana</button>
     <button data-tab="kanji"><span lang="ja">字</span> Kanji</button>
     <button data-tab="draw"><span lang="ja">筆</span> Draw</button>
+    <button data-tab="practice"><span lang="ja">使</span> Practice</button>
     <button data-tab="grammar"><span lang="ja">て</span> Grammar</button>
     <button data-tab="mine"><span lang="ja">ね</span> My cards</button>
   </div>
@@ -59,6 +63,8 @@
 <script src="kanji.js"></script>
 <script src="phrases.js"></script>
 <script src="grammar.js"></script>
+<script src="reading.js"></script>
+<script src="prompts.js"></script>
 <script src="edit-me.js"></script>
 <!-- The lessons, one file per phase. Add a line here when you add a phase. -->
 <script src="lessons/phase-01.js"></script>
@@ -72,10 +78,13 @@
 <script src="lessons/phase-09.js"></script>
 <script src="lessons/phase-10.js"></script>
 <script src="progress.js"></script>
+<script src="speech.js"></script>
 <script src="runner.js"></script>
 <script src="draw.js"></script>
 <script src="lessons.js"></script>
+<script src="questions.js"></script>
 <script src="me.js"></script>
+<script src="study.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
