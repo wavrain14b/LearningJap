@@ -3,7 +3,7 @@
 // The better you know a card, the more you have to do yourself: first you recognize it,
 // then you choose it, then you produce it (type, order, say or draw) or meet it in a new sentence.
 
-window.makeQuestions = ({ shuffle, progress, lessons, speech, LEVELS, kana, kanji, grammar, phrases, talks, cardById, optionsFor, isRight, similar, reading, pairs }) => {
+window.makeQuestions = ({ shuffle, progress, lessons, speech, LEVELS, kana, kanji, grammar, phrases, talks, cardById, optionsFor, isRight, similar, reading, pairs, stickerText }) => {
   const p = progress.p;
   const kanaCards = [...kana.hiragana, ...kana.katakana].flatMap(s => s.groups).flatMap(g => g.cards);
   const PASS = 80;
@@ -39,7 +39,7 @@ window.makeQuestions = ({ shuffle, progress, lessons, speech, LEVELS, kana, kanj
     if (id.startsWith("w:")) { const q = drawIt(id.slice(2)); return q && { ja: q.item.ja, en: q.item.en || q.item.romaji, from: "Drawing" }; }
     const found = /^[li]:\d/.test(id) && lessons.find(id);
     if (found) return { ja: found.item.ja || "", en: found.item.en || found.item.ask, lesson: found.lesson, from: `Lesson ${found.lesson.id}: ${found.lesson.title}` };
-    if (id.startsWith("v:")) { const w = glossary.get(id); return w && { ja: w.ja, en: w.en, from: `Word from “${w.text.title}”` }; }
+    if (id.startsWith("v:")) { const w = glossary.get(id); return w && { ja: w.ja, en: w.en, from: w.picture ? "Sticker" : `Word from “${w.text.title}”` }; }
     const c = cardById.get(id);
     return c ? { ...asItem(c), en: asItem(c).en || c.answers[0], from: { Kana: "Kana", Kanji: "Kanji", Grammar: "Grammar", Reading: "Phrases", Vocabulary: "My cards" }[areaOf(c)] } : null;
   };
@@ -55,6 +55,13 @@ window.makeQuestions = ({ shuffle, progress, lessons, speech, LEVELS, kana, kanj
     else if (row.startsWith("write:")) text.write = row.slice(6).trim();
     else { const [ja, romaji, en] = cells(row); if (en) text.lines.push({ ja, romaji, en }); }
   }
+
+  // Stickers from rewards.js. Their words are asked about like the ones from the texts.
+  const stickers = (stickerText || "").split("\n").filter(l => l.includes(" | ")).map(l => {
+    const [picture, ja, romaji, en, rarity = "common"] = l.split("|").map(t => t.trim()), w = { id: "v:" + ja, picture, ja, romaji, en, meaning: en, rarity, text: { title: "Stickers", level: "Stickers" } };
+    if (!glossary.has(w.id)) glossary.set(w.id, w);
+    return w;
+  });
 
   // ── Words and sentences ───────────────────────────────────
   const flat = s => { let h = 7; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 2654435761); h ^= h >>> 15; return Math.imul(h, 2246822519) >>> 0; };   // a fixed "random" order
@@ -296,5 +303,5 @@ window.makeQuestions = ({ shuffle, progress, lessons, speech, LEVELS, kana, kanj
     };
   };
 
-  return { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, flat, pieces, words, sentences, texts, using, family, question, hearIt, sayIt, orderIt, share, weakest, interleave, mixed, dealer, idsOf, glossary, core };
+  return { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, flat, pieces, words, sentences, texts, using, family, question, hearIt, sayIt, orderIt, share, weakest, interleave, mixed, dealer, idsOf, stickers, glossary, core };
 };

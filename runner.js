@@ -205,6 +205,8 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
       const scored = results.filter((_, i) => questions[i] && !questions[i].study && !questions[i].again), right = scored.filter(Boolean).length;
       const xp = progress.finish(right, scored.length);
       finished(stage, { right, total: scored.length, percent: scored.length ? Math.round(right / scored.length * 100) : 100, xp });
+      const hint = progress.almost?.();   // the nearest reward, from habit.js
+      if (hint) stage.append(hint);
       stage.scrollIntoView({ block: "nearest" });
     };
     ask();

@@ -94,8 +94,8 @@
   const cardById = new Map(allCards.map(c => [c.id, c]));
 
   let tab = load("open-tab", "lessons");
-  const CARD_TABS = ["hiragana", "katakana", "kanji", "grammar", "mine"], PAGES = ["daily", "review", "profile"], STUDY = ["study", "practice"];
-  if (!["lessons", "draw", ...CARD_TABS, ...PAGES, ...STUDY].includes(tab)) tab = "lessons";
+  const CARD_TABS = ["hiragana", "katakana", "kanji", "grammar", "mine"], PAGES = ["daily", "review", "profile"], STUDY = ["study", "practice"];   // Play has its own file too
+  if (!["lessons", "draw", "play", ...CARD_TABS, ...PAGES, ...STUDY].includes(tab)) tab = "lessons";
   const progress = makeProgress({ load, save });
   let level = load("level", "N5");
   if (!LEVELS.includes(level)) level = "N5";
@@ -314,6 +314,7 @@
     lessons: "One small lesson at a time, from counting to full conversations.",
     draw: "Draw with a finger, a pen or the mouse. Every stroke is checked as you go.",
     study: "Pick a length and follow the steps. Each one is there for a reason.",
+    play: "Quick rounds, a feed that teaches, and someone to beat.",
     practice: "Put it to use: mix, read, listen, write and speak.",
     daily: "Five small things a day, about 5 to 10 minutes for all of them.",
     review: "What you've learned, brought back just before you'd forget it.",
@@ -329,6 +330,7 @@
     $("groups").classList.remove("lessons", "no-romaji", "no-english");
     if (tab === "lessons") return lessons.draw($("groups"));
     if (tab === "draw") { $("groups").classList.add("lessons"); return drawing.draw($("groups")); }
+    if (tab === "play") return games.draw($("groups"));
     if (STUDY.includes(tab)) return study.draw(tab, $("groups"));
     if (PAGES.includes(tab)) return me.draw(tab, $("groups"));
     if (tab === "kanji") return drawKanji();
@@ -556,6 +558,8 @@
     if (!sound || !volume) return;
     Object.values(clips).forEach(c => c.pause());   // quick answers cut the last sound short instead of piling up
     clips[name].currentTime = 0;
+    clips[name].preservesPitch = false;
+    clips[name].playbackRate = name === "right" ? 1 + Math.min(progress.combo(), 10) * .04 : 1;   // rises as you get more right in a row
     clips[name].play().catch(() => { /* blocked or missing: the quiz carries on silently */ });
   };
   const setSound = on => { sound = on; save("sound", on); $("sound").setAttribute("aria-pressed", on); };
@@ -607,7 +611,8 @@
     const acts = el("div", { className: "acts" });
     if (missed.length) acts.append(el("button", { className: "main", textContent: `Retry the ${missed.length} missed`, onclick: () => begin(missed) }));
     acts.append(el("button", { textContent: "Same quiz again", onclick: () => begin(all) }));
-    box.replaceChildren(...(missed.length ? [] : [pen(FLOWER)]), words, acts);
+    const hint = progress.almost?.();
+    box.replaceChildren(...(missed.length ? [] : [pen(FLOWER)]), words, acts, ...(hint ? [hint] : []));
     box.hidden = false;
     scrollTo(0, 0);
     box.focus({ preventScroll: true });
@@ -625,14 +630,20 @@
   const lessons = makeLessons({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner });
   const questions = makeQuestions({
     shuffle, progress, lessons, speech, LEVELS, kana: KANA, kanji, grammar, phrases, talks, cardById, optionsFor, isRight,
-    similar: (a, b) => [...key(a)].some(w => key(b).has(w)), reading: window.READING, pairs: window.PAIRS,
+    similar: (a, b) => [...key(a)].some(w => key(b).has(w)), reading: window.READING, pairs: window.PAIRS, stickerText: window.STICKERS,
   });
-  const goTo = name => { quiz ? (tab = name, save("open-tab", tab), showPicker()) : openTab(name); showTop(); };
+  const goTo = (name, page) => {
+    if (page) games.open(page); quiz ? (tab = name, save("open-tab", tab), showPicker()) : openTab(name);
+    showTop();
+  };
   const me = makeMe({
     el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, lessons, questions, LEVELS, kanji, grammar, cardById, go: goTo,
-    headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; },
+    headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; }, hub: () => habit.hub(),
   });
   const study = makeStudy({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, lessons, questions, speech, writing: window.WRITING, LEVELS, me: () => me, go: goTo });
+  const habit = makeHabit({ $, el, load, save, pen, CIRCLE, progress, questions, speech, me, go: goTo, busy: study.running });
+  const games = makePlay({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, questions, speech, play, kanji, LEVELS, me, habit, go: goTo });
+  progress.almost = habit.almost;
   if (lessons.problems.length) { $("problem").hidden = false; $("problem").append(...lessons.problems.map(p => el("p", { textContent: p }))); }
 
   // ── Buttons ───────────────────────────────────────────────
@@ -640,6 +651,7 @@
     if (tab === "lessons" && b.dataset.tab === "lessons" && lessons.isOpen()) return lessons.close();   // tapping Lessons again goes back to the list
     drawing.close();
     study.home();
+    games.home();
     if (quiz) { tab = b.dataset.tab; save("open-tab", tab); return showPicker(); }                   // from inside a quiz
     openTab(b.dataset.tab);
   });
@@ -663,4 +675,5 @@
   drawPicker();
   const saved = load("quiz", null);
   if (Array.isArray(saved) && saved.length && saved.some(q => !q.state) && saved.every(q => cardById.has(q.id) && (q.options || []).every(id => cardById.has(id)))) { quiz = saved; showQuiz(); }
+  games.fromLink();   // a challenge from a friend
 }

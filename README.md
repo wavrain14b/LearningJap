@@ -3,9 +3,10 @@
 A quiz app that looks like a Japanese practice notebook. Right answers get a red-pen circle.
 
 - **Lessons:** 200 short lessons in ten phases, from counting to full conversations. Each has Learn, Understand, Practice, Apply and a Mastery test. Cross them off in any order. Search them, or filter by JLPT level, category and completion.
+- **Play:** scroll a feed of cards, race a 60-second Sprint, clear a Match board, collect stickers, and race last week's you or a friend.
 - **Study:** pick 5, 10 or 30 minutes, or 1, 2 or 3 hours, and follow the steps. There are also small sessions for the morning, afternoon, evening and before bed.
 - **Practice:** a mixed quiz, 31 short texts from N5 to N1, listening, writing your own sentences, and speaking.
-- **Daily:** a kanji, a word, a sentence, a grammar point and a ten-question challenge. All five together take about 5 to 10 minutes.
+- **Daily:** your streak, goal, quests and capsules, plus a kanji, a word, a sentence, a grammar point and a ten-question challenge. All five together take about 5 to 10 minutes.
 - **Review:** everything you answer comes back just before you would forget it, with your misses first. It also lists lessons to refresh and the kanji, words and grammar you struggle with.
 - **Draw:** trace or draw 142 kana and the 1,000 kanji. Each stroke is checked for shape, direction and order.
 - **Profile:** your XP, streak, accuracy by category, achievements, and a 30-question assessment for each level.
@@ -48,10 +49,19 @@ Each lesson's `##` line ends with its category, which the Category filter uses. 
 - **Harder as you go:** a card is first asked with options in English, then with options in Japanese, then you type it, order it, say it or meet it in a new sentence. Once you've learned it, its romaji is hidden behind a button.
 - **Old material:** about a quarter of a mixed quiz comes from things you haven't seen for a week, or older lessons.
 - **Studied and remembered:** the profile counts these apart, and shows how often you were right after a day, a week, two weeks and a month.
-- **Streak:** a day counts after five answers or one daily.
+- **Streak:** a day counts after five answers or one daily. Correction tape covers a missed day by itself. You start with one, get another every 7 days, and can hold two. With no tape left, 40 XP the next day repairs the streak.
+- **Daily goal:** 20, 50, 100 or 200 XP. Reaching it earns a capsule. So do finishing all three quests, going up a rank and streak milestones.
+- **Capsules:** each holds one of 60 stickers: about 70 in 100 are common, 24 rare and 6 special. Each new sticker adds its word to your reviews.
+- **In a row:** 5, 10, 20, 30, 50 and 100 right answers in a row earn bonus XP, each once a day.
 - **Learned:** three right answers in a row.
 
 You can change all of these numbers at the top of `progress.js`. The achievements are the `badges` list in `me.js`. The steps and minutes of each study session are the `SESSIONS` list at the top of `study.js`.
+
+## Friends and reminders
+
+There is no server and no account. A challenge or a weekly score travels inside a code that you send to a friend, so the race works on trust. If the app is online, the code becomes a link.
+
+A web page can't send notifications while it is closed. On the Daily page, open "Goal, reminders and Keshi" to add daily reminders to your calendar instead.
 
 ## Listening
 
@@ -82,6 +92,9 @@ Download the files and open `index.html`. There is nothing to install.
 | `study.js` | The Study page and the Practice tab |
 | `questions.js` | Makes the questions and decides how hard to ask them |
 | `speech.js` | Reads Japanese out loud |
+| `rewards.js` | What Keshi says, the 60 stickers and the facts in the feed. Made for editing |
+| `habit.js` | Goal, quests, ranks, capsules and reminders, with the numbers you can change at the top |
+| `play.js` | The feed, Sprint, Match, the weekly race and friend codes |
 | `me.js` | The Daily, Review and Profile pages, and the achievements |
 | `draw.js` | The Draw tab and the stroke checker |
 | `strokes.js` | Stroke order for every kana and kanji |

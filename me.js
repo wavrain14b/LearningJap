@@ -1,6 +1,6 @@
 // Your own pages: Daily, Review and Profile, plus the achievements.
 
-window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged }) => {
+window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub }) => {
   const p = progress.p;
   const { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, pieces, words, sentences, using, family, question, share, weakest, mixed } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
@@ -108,7 +108,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     const c = cardById.get(today.picks.kanji), w = lessons.find(today.picks.word).item, s = cardById.get(today.picks.sentence), g = cardById.get(today.picks.grammar);
     const face = { kanji: [c.show, c.meaning], word: [w.ja, w.en], sentence: [s.show, s.meaning], grammar: [g.show, g.meaning], challenge: ["十問", "Ten mixed questions from what you've studied"] };
     const date = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-    root.replaceChildren(
+    root.replaceChildren(hub(),
       el("div", { className: "next" }, el("div", {}, el("p", { textContent: date }), el("h2", { textContent: left.length ? `${left.length === 5 ? "Five" : count(left.length, "thing", "things")} to do, about ${minutes} minutes` : "All five are done" }),
         el("p", { textContent: left.length ? "Finish at least one to keep your streak." : "A new set is ready after midnight." })),
         left.length ? button(left.length === 5 ? "Start" : "Carry on", () => startDaily(root, left[0][0]), "main") : pen(FLOWER)),
@@ -191,7 +191,8 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   toasts.setAttribute("role", "status");
   const toast = (node, time, after) => { toasts.append(node); setTimeout(() => { node.remove(); after?.(); }, time); };
   const waiting = [];   // achievements earned together are shown one after another
-  const celebrate = node => { if (node) waiting.push(node); if (waiting.length && !toasts.querySelector(".badge-toast")) toast(waiting.shift(), 3500, celebrate); };
+  const celebrate = node => { if (node) waiting.push(node); if (waiting.length && document.querySelector(".game-stage, .match")) setTimeout(celebrate, 1000);   // not in the middle of a game
+    else if (waiting.length && !toasts.querySelector(".badge-toast")) toast(waiting.shift(), 3500, celebrate); };
   let gained = 0, timer = 0;
   progress.onGain(amount => {
     gained += amount;
@@ -264,7 +265,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     const today = progress.today(), weekday = (new Date(today + "T12:00").getDay() + 6) % 7, cells = [];
     for (let i = -(11 * 7 + weekday); i <= 0; i++) cells.push(progress.plus(today, i));
     const active = cells.filter(d => progress.counts(p.days[d])).length;
-    const calendar = el("div", { className: "calendar" }, ...cells.map(d => { const v = p.days[d], s = el("span", { className: progress.counts(v) ? "on" : "", title: `${d}: ${v ? count(v.answers, "answer") : "nothing"}` }); if (d === today) s.classList.add("today"); return s; }));
+    const calendar = el("div", { className: "calendar" }, ...cells.map(d => { const v = p.days[d], s = el("span", { className: progress.counts(v) ? "on" : v?.taped ? "taped" : "", title: `${d}: ${v ? count(v.answers, "answer") : "nothing"}` }); if (d === today) s.classList.add("today"); return s; }));
     calendar.setAttribute("role", "img");
     calendar.setAttribute("aria-label", `${active} active days in the last 12 weeks`);
 
@@ -287,5 +288,6 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   const pages = { daily: drawDaily, review: drawReview, profile: drawProfile };
   const draw = (page, root) => { root.classList.add("lessons"); pages[page](root); showTop(); };
   check();
-  return { draw, toast: text => toast(el("p", { className: "toast", textContent: text }), 3500), scoreCard };
+  return { draw, toast: text => toast(el("p", { className: "toast", textContent: text }), 3500), scoreCard,
+    celebrate: (icon, title, text) => celebrate(el("div", { className: "toast badge-toast" }, el("span", { className: "badge-icon", lang: "ja", textContent: icon }), el("div", {}, el("b", { textContent: title }), el("p", { textContent: text })))) };
 };

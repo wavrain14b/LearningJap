@@ -7,6 +7,10 @@ window.makeProgress = ({ load, save }) => {
   const LATER_DAYS = 120;                      // and then this often, so old material never disappears
   const EASY = 1.4, HARD = 0.6;                // waits get longer for cards you never miss, shorter for ones you often miss
   const REVIEWS_A_DAY = 40;                    // most cards that come back in one day, not counting ones you missed
+  const COMBO_XP = { 5: 2, 10: 5, 20: 10, 30: 10, 50: 20, 100: 50 };   // bonus for right answers in a row, each once a day
+  const TAPES = 2;                             // most correction tapes you can hold; each covers one missed day
+  const TAPE_EVERY = 7;                        // you get one for every this many days of streak
+  const REPAIR_XP = 40;                        // XP in one day that repairs a streak you broke the day before
   const RECALL_GAPS = [1, 7, 14, 30];          // the profile shows how much you remember after these many days
   const LESSON_DAYS = [7, 14, 30, 60];         // a finished lesson is due for a refresh after these
   const XP_PER_ANSWER = 2;                     // for each new right answer, before accuracy is counted
@@ -36,6 +40,9 @@ window.makeProgress = ({ load, save }) => {
     daily: { day: "", picks: {}, done: {} }, seen: {},
     badges: {},    // achievement → date earned
     version: 0,
+    tapes: 1, tapeAt: 0,   // correction tapes, and the streak that last earned one
+    broken: null,  // { day, gap, was }: a streak that can still be repaired today
+    times: [],     // when you started on recent days, in minutes after midnight
   });
   const saved = load("progress", null);
   const p = { ...fresh(), ...(saved && typeof saved === "object" ? saved : {}) };
@@ -58,7 +65,8 @@ window.makeProgress = ({ load, save }) => {
   }
 
   // ── Answers ───────────────────────────────────────────────
-  const listeners = [], gains = [];
+  const listeners = [], gains = [], heard = [];
+  let combo = 0;   // right answers in a row
   const changed = () => listeners.forEach(f => f());
 
   // Call when a quiz begins, so XP from an abandoned one doesn't carry over.
@@ -74,7 +82,12 @@ window.makeProgress = ({ load, save }) => {
   // `once` is for questions that make no sense on their own later, such as ones about a text.
   const answer = ({ id, area, right, lesson, once }) => {
     const before = JSON.stringify([p.areas[area], p.cards[id], p.review[id], lesson && p.lessons[lesson], p.recall]);
+    const comboBefore = combo;
     const count = ok => {
+      combo = ok ? combo + 1 : 0;
+      const d = day();
+      if (ok) d.right = (d.right || 0) + 1;
+      d.combo = Math.max(d.combo || 0, combo);
       const a = p.areas[area] ??= [0, 0]; a[1]++; if (ok) a[0]++;
       if (lesson) { const l = p.lessons[lesson] ??= { right: 0, total: 0, last: "", step: 0 }; l.total++; if (ok) l.right++; }
       if (!once) {
@@ -99,16 +112,22 @@ window.makeProgress = ({ load, save }) => {
         if (!p.paid.ids[id]) { p.paid.ids[id] = 1; p.pending++; }
       }
     };
-    day().answers++;
+    const d = day();
+    if (!d.answers++) p.times = [...p.times, new Date().getHours() * 60 + new Date().getMinutes()].slice(-14);
+    (d.kinds ??= {})[area] = (d.kinds[area] || 0) + 1;
     count(right);
     keep();
     changed();
+    heard.forEach(f => f({ right, combo, area }));
+    if (right) payCombo();
     return () => {
       const [a, c, r, l, recall] = JSON.parse(before);
       const put = (box, k, v) => { v ? box[k] = v : delete box[k]; };
       put(p.areas, area, a); put(p.cards, id, c); put(p.review, id, r); if (lesson) put(p.lessons, lesson, l);
       p.recall = recall;
+      combo = comboBefore;
       count(true); keep(); changed();
+      heard.forEach(f => f({ right: true, combo, area }));
     };
   };
 
@@ -138,12 +157,19 @@ window.makeProgress = ({ load, save }) => {
     return amount;
   };
 
+  const payCombo = () => {
+    const worth = COMBO_XP[combo], paid = day().comboPaid ??= {};
+    if (worth && !paid[combo]) { paid[combo] = 1; give(worth); }
+  };
+
   // XP for a finished quiz. Accuracy counts twice: half right earns a quarter, so guessing barely pays.
   const finish = (right, total) => {
     const newRight = p.pending, accuracy = total ? right / total : 0, bonus = accuracy === 1 && newRight >= 5 ? XP_PERFECT : 0;
     const xp = Math.round(newRight * XP_PER_ANSWER * accuracy * accuracy) + bonus;
     p.pending = 0;
+    if (total >= 5 && right === total) day().perfect = (day().perfect || 0) + 1;
     keep();
+    changed();
     return give(xp);
   };
 
@@ -167,17 +193,64 @@ window.makeProgress = ({ load, save }) => {
 
   // ── Streak ────────────────────────────────────────────────
   const counts = d => !!d && (d.answers >= DAY_COUNTS_FROM || d.daily > 0);
-  const streak = () => {
-    let at = today(), n = 0;
-    if (!counts(p.days[at])) at = plus(at, -1);   // today isn't over yet
-    while (counts(p.days[at])) { n++; at = plus(at, -1); }
+  // A taped day holds the streak together without adding to it.
+  const holds = d => counts(d) || !!d?.taped;
+  const streakTo = at => {
+    let n = 0;
+    while (holds(p.days[at])) { if (counts(p.days[at])) n++; at = plus(at, -1); }
     return n;
   };
+  const streak = () => streakTo(holds(p.days[today()]) ? today() : plus(today(), -1));   // today isn't over yet
   const bestStreak = () => {
     let best = 0, run = 0, last = "";
-    for (const d of Object.keys(p.days).filter(d => counts(p.days[d])).sort()) { run = last && plus(last, 1) === d ? run + 1 : 1; best = Math.max(best, run); last = d; }
+    for (const d of Object.keys(p.days).filter(d => holds(p.days[d])).sort()) { run = (last && plus(last, 1) === d ? run : 0) + (counts(p.days[d]) ? 1 : 0); best = Math.max(best, run); last = d; }
     return best;
   };
+  // Days since you last studied: 0 today, 1 yesterday, and so on. Null if you never have.
+  const away = () => { const last = Object.keys(p.days).filter(d => counts(p.days[d])).sort().at(-1); return last ? -until(last) : null; };
+
+  // Runs when the app opens. Covers missed days with tape, or offers a repair if you have none left.
+  const mend = () => {
+    const last = Object.keys(p.days).filter(d => holds(p.days[d])).sort().at(-1), gap = last ? -until(last) - 1 : 0;
+    if (p.broken && p.broken.day !== today()) p.broken = null;
+    if (gap < 1 || p.broken) return null;
+    const was = streakTo(last);
+    if (was < 2) return null;
+    if (gap <= p.tapes) {
+      for (let i = 1; i <= gap; i++) (p.days[plus(last, i)] ??= { answers: 0, xp: 0, daily: 0 }).taped = 1;
+      p.tapes -= gap;
+      keep(); changed();
+      return { taped: gap, was };
+    }
+    if (gap === 1) { p.broken = { day: today(), gap: plus(last, 1), was }; keep(); return { broken: true, was }; }
+    return { lost: true, was };
+  };
+  // Runs after every change. Repairs a broken streak once you've earned enough, and hands out tape.
+  const tend = () => {
+    if (p.broken?.day === today() && day().xp >= REPAIR_XP) {
+      (p.days[p.broken.gap] ??= { answers: 0, xp: 0, daily: 0 }).taped = 1;
+      p.broken = null;
+      keep();
+      return "repaired";
+    }
+    const n = streak();
+    if (n < p.tapeAt) p.tapeAt = 0;
+    if (counts(p.days[today()]) && n && n % TAPE_EVERY === 0 && p.tapeAt !== n) {
+      p.tapeAt = n;
+      const got = p.tapes < TAPES;
+      if (got) p.tapes++;
+      keep();
+      return got ? "tape" : "";
+    }
+    return "";
+  };
+
+  // XP from Monday of the week `back` weeks ago, up to `days` days in.
+  const weekXp = (back = 0, days = 7) => {
+    const weekday = (new Date(today() + "T12:00").getDay() + 6) % 7, monday = plus(today(), -weekday - back * 7);
+    return Array.from({ length: days }, (_, i) => p.days[plus(monday, i)]?.xp || 0).reduce((a, b) => a + b, 0);
+  };
+  const weekday = () => (new Date(today() + "T12:00").getDay() + 6) % 7;
 
   return {
     p, keep, today, plus, until, start, answer, finish, give, passLesson, touchLesson, lessonDueIn, streak, bestStreak, counts,
@@ -186,6 +259,10 @@ window.makeProgress = ({ load, save }) => {
     accuracy: ([right, total] = [0, 0]) => total ? Math.round(right / total * 100) : null,
     due, enroll, retention, RECALL_GAPS,
     addMinutes: n => { day().minutes = (day().minutes || 0) + n; keep(); changed(); },
+    mend, tend, away, weekXp, weekday, holds, day, TAPES, TAPE_EVERY, REPAIR_XP,
+    combo: () => combo, onAnswer: f => heard.push(f),
+    note: (what, n = 1) => { day()[what] = (day()[what] || 0) + n; keep(); changed(); },     // counts something for today's quests
+    noteBest: (what, n) => { day()[what] = Math.max(day()[what] || 0, n); keep(); changed(); },
     markToday: name => { (day().sessions ??= {})[name] = 1; keep(); },
     seenToday: () => Object.keys(p.cards).filter(id => p.cards[id][3] === today()),
     onChange: f => listeners.push(f), onGain: f => gains.push(f),

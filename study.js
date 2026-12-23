@@ -208,6 +208,7 @@ window.makeStudy = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, r
     const ask = again => button(again ? "Try again" : "Answer the questions", () => run(box, text.questions.map(q => ({ ...q })), (stage, score) => {
       read[text.title] = Math.max(read[text.title] ?? 0, score.percent);
       save("texts-read", read);
+      progress.note("texts");
       progress.enroll(text.words.map(w => w.id));
       stage.replaceChildren(me().scoreCard(score, `${score.right} of ${score.total} right`, `The ${text.words.length} new words start coming back in Review tomorrow.`), el("div", { className: "acts" },
         button("Write about it", () => { view = { name: "write", prompt: text.write }; go("practice"); }, "main"), button("Another text", () => { view = { name: "read", text: pickText() }; go("practice"); }), ask(true)));
