@@ -94,7 +94,9 @@
   const cardById = new Map(allCards.map(c => [c.id, c]));
 
   let tab = load("open-tab", "lessons");
-  if (!["lessons", "hiragana", "katakana", "kanji", "grammar", "mine"].includes(tab)) tab = "lessons";
+  const CARD_TABS = ["hiragana", "katakana", "kanji", "grammar", "mine"], PAGES = ["daily", "review", "profile"];
+  if (!["lessons", "draw", ...CARD_TABS, ...PAGES].includes(tab)) tab = "lessons";
+  const progress = makeProgress({ load, save });
   let level = load("level", "N5");
   if (!LEVELS.includes(level)) level = "N5";
   let shelf = load("shelf", "phrases");       // which part of My cards is open
@@ -308,14 +310,24 @@
       drawList(now.title, now.cards, lineButton));
   };
 
+  const LEADS = {
+    lessons: "One small lesson at a time, from counting to full conversations.",
+    draw: "Draw with a finger, a pen or the mouse. Every stroke is checked as you go.",
+    daily: "Five small things a day, about 5 to 10 minutes for all of them.",
+    review: "What you missed, brought back just before you'd forget it.",
+    profile: "How far you've come.",
+  };
   const drawPicker = () => {
     document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab));
-    // The lessons have their own buttons, so the quiz bar steps aside.
-    const inLessons = tab === "lessons";
-    document.querySelector("#pick .bar").hidden = inLessons;
-    $("lead").textContent = inLessons ? "One small lesson at a time, from counting to full conversations." : "Tap anything you want to practice, then start the quiz. The box beside a row takes the whole row.";
+    const strip = document.querySelector(".tabs"), here = strip.querySelector("[aria-pressed=true]");   // on a phone, scroll to the open tab
+    if (here && (here.offsetLeft < strip.offsetLeft + strip.scrollLeft || here.offsetLeft + here.offsetWidth > strip.offsetLeft + strip.scrollLeft + strip.clientWidth)) strip.scrollLeft = here.offsetLeft - strip.offsetLeft - 24;
+    // Only the card tabs use the quiz bar; the other pages have their own buttons.
+    document.querySelector("#pick .bar").hidden = !CARD_TABS.includes(tab);
+    $("lead").textContent = LEADS[tab] || "Tap anything you want to practice, then start the quiz. The box beside a row takes the whole row.";
     $("groups").classList.remove("lessons", "no-romaji");
-    if (inLessons) return lessons.draw($("groups"));
+    if (tab === "lessons") return lessons.draw($("groups"));
+    if (tab === "draw") { $("groups").classList.add("lessons"); return drawing.draw($("groups")); }
+    if (PAGES.includes(tab)) return me.draw(tab, $("groups"));
     if (tab === "kanji") return drawKanji();
     if (tab === "grammar") return drawGrammar();
     if (tab === "mine") {
@@ -415,7 +427,11 @@
     if (!loop && loopTimer) { stopTimer(); updateProgress(); showResult(); }   // switched off between rounds
     else if (!loopTimer) updateProgress();
   };
+  // XP for a finished quiz, worked out in progress.js. Accuracy matters more than the number of answers.
+  let earned = 0;
+  const award = () => { earned = progress.finish(quiz.filter(q => q.state === "right").length, quiz.length); };
   const endRound = () => {
+    award();
     if (!loop) return showResult();
     const right = quiz.filter(q => q.state === "right").length, cards = quiz.map(q => cardById.get(q.id));
     $("progress").textContent = `Round ${round}: ${right} of ${quiz.length} right. Starting again…`;
@@ -425,6 +441,7 @@
 
   const begin = (cards, nextRound = 1) => {
     stopTimer();
+    progress.start();
     round = nextRound;
     save("round", round);
     quiz = shuffle([...new Map(cards.map(c => [c.id, c])).values()]).map(c => {
@@ -546,6 +563,7 @@
     misses[q.id] = Math.max(0, (misses[q.id] || 0) + (right ? -1 : 2));
     if (!misses[q.id]) delete misses[q.id];
     save("misses", misses);
+    progress.answer({ id: q.id, area: me.areaOf(card), right });
     save("quiz", quiz);
     settle(cell, q, card);
     updateProgress();
@@ -581,7 +599,8 @@
     const right = quiz.filter(q => q.state === "right").length, missed = quiz.filter(q => q.state === "miss").map(q => cardById.get(q.id));
     const all = quiz.map(q => cardById.get(q.id)), box = $("result");
     const words = el("div", {}, el("h2", { textContent: `${right} of ${quiz.length} right` }),
-      el("p", { textContent: missed.length ? "The dark squares below are the ones to look at again." : "Perfect. You earned the flower circle that teachers draw on flawless work." }));
+      el("p", { textContent: missed.length ? "The dark squares below are the ones to look at again. Those you got wrong are saved in your Review." : "Perfect. You earned the flower circle that teachers draw on flawless work." }),
+      el("p", { className: "hint", textContent: earned ? `+${earned} XP` : missed.length > right ? "No XP this time. Getting more right is what earns it." : "No new XP: each card earns it once a day." }));
     const acts = el("div", { className: "acts" });
     if (missed.length) acts.append(el("button", { className: "main", textContent: `Retry the ${missed.length} missed`, onclick: () => begin(missed) }));
     acts.append(el("button", { textContent: "Same quiz again", onclick: () => begin(all) }));
@@ -591,20 +610,30 @@
     box.focus({ preventScroll: true });
   };
 
-  // ── Lessons (see lessons.js) ──────────────────────────────
+  // ── The other pages: lessons.js, draw.js and me.js ────────
   const letters = text => text.normalize("NFKC").replace(/[^\p{L}\p{N}ー]/gu, "").toLowerCase();
-  const lessons = makeLessons({
-    $, el, load, save, play, pen, CIRCLE, FLOWER, shuffle,
-    // A typed answer can be romaji or Japanese; spaces and punctuation don't matter.
-    sameSpelling: (typed, romaji, ja) => letters(typed) === letters(ja) || (/[a-z]/i.test(typed) && spell({ kind: "sentence" }, typed) === spell({ kind: "sentence" }, romaji)),
-    showTop: () => scrollTo(0, 0),
+  // A typed answer can be romaji or Japanese; spaces and punctuation don't matter.
+  const sameSpelling = (typed, romaji, ja) => letters(typed) === letters(ja) || (/[a-z]/i.test(typed) && spell({ kind: "sentence" }, typed) === spell({ kind: "sentence" }, romaji));
+  const showTop = () => scrollTo(0, 0);
+  const openTab = name => { tab = name; save("open-tab", tab); drawPicker(); };
+  const drawing = makeDrawing({ el, load, save, play, pen, CIRCLE, shuffle, progress, kana: KANA, kanji, LEVELS, cueFor, starred, switcher });
+  const runner = makeRunner({ el, play, shuffle, sameSpelling, progress, drawing });
+  const lessons = makeLessons({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner });
+  const me = makeMe({
+    el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, lessons, drawing, LEVELS, kana: KANA, kanji, grammar, phrases, cardById, optionsFor, isRight,
+    similar: (a, b) => [...key(a)].some(w => key(b).has(w)),
+    go: name => { openTab(name); showTop(); },
+    headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; },
   });
   if (lessons.problems.length) { $("problem").hidden = false; $("problem").append(...lessons.problems.map(p => el("p", { textContent: p }))); }
 
   // ── Buttons ───────────────────────────────────────────────
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
     if (tab === "lessons" && b.dataset.tab === "lessons" && lessons.isOpen()) return lessons.close();   // tapping Lessons again goes back to the list
-    tab = b.dataset.tab; save("open-tab", tab); drawPicker(); });
+    drawing.close();
+    if (quiz) { tab = b.dataset.tab; save("open-tab", tab); return showPicker(); }                   // from inside a quiz
+    openTab(b.dataset.tab);
+  });
   $("start").onclick = () => begin(pickedCards());
   $("weak").onclick = () => begin(weakCards());
   $("clear").onclick = () => { picked.clear(); save("chosen", []); markPicked(); };
@@ -617,6 +646,7 @@
     // Squares you never reached count as missed here, but not against your weak list.
     quiz.forEach(q => { if (!q.state) q.state = "miss"; });
     save("quiz", quiz);
+    award();
     showQuiz();
   };
 

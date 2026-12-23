@@ -1,7 +1,7 @@
 // Phase 7 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 7 | Intermediate | Natural everyday Japanese | Change, decisions, favors and guesses: the patterns that make speech sound natural.
 
-## 121 | N4 | 10 | Expressing experience with たことがある
+## 121 | N4 | 10 | Expressing experience with たことがある | Grammar
 needs: 104
 learn: た-form plus ことがある says you have had an experience. Now add detail: how many times, and what never happened.
 - 一度だけ会ったことがあります。 | ichido dake atta koto ga arimasu. | I've met him just once.
@@ -28,7 +28,7 @@ understand: The verb's tense changes the meaning. 食べたことがある is an
 ? What does 何度も mean? | many times | what time | never | once
 apply: Say something you've done many times. | この映画は何度も見たことがあります。 | kono eiga wa nando mo mita koto ga arimasu. | I've seen this movie many times.
 
-## 122 | N5 | 10 | Expressing change with になる
+## 122 | N5 | 10 | Expressing change with になる | Grammar
 needs: 43
 learn: Noun or な-adjective plus になる means "to become".
 - 先生になりました。 | sensei ni narimashita. | I became a teacher.
@@ -43,7 +43,7 @@ understand: なる happens by itself, and する is someone making it happen: �
 ? Which particle links a noun to なる? | に | が | を | で
 apply: Say what you want to become. | 通訳になりたいです。 | tsuuyaku ni naritai desu. | I want to become an interpreter.
 
-## 123 | N5 | 10 | Expressing change with くなる
+## 123 | N5 | 10 | Expressing change with くなる | Grammar
 needs: 42
 learn: For い-adjectives, change い to く and add なる.
 - 寒くなりました。 | samuku narimashita. | It has gotten cold.
@@ -58,7 +58,7 @@ understand: Add だんだん (gradually) or 急に (suddenly) to show the speed.
 ? What does 急に寒くなった mean? | It suddenly got cold | It slowly got cold | It is always cold | It may get cold
 apply: Say how the weather has changed lately. | 最近、寒くなりました。 | saikin, samuku narimashita. | It has gotten cold lately.
 
-## 124 | N4 | 12 | Expressing change with ようになる
+## 124 | N4 | 12 | Expressing change with ようになる | Grammar
 needs: 82
 learn: Verb plus ようになる shows a gradual change: something you couldn't do or didn't do before.
 - 漢字が読めるようになりました。 | kanji ga yomeru you ni narimashita. | I've become able to read kanji.
@@ -73,7 +73,7 @@ understand: With a potential verb it means a new ability, and with a normal verb
 ? How do you say "I stopped eating meat"? | 肉を食べなくなった | 肉を食べるようになった | 肉を食べないことがある | 肉を食べにくくなった
 apply: Say something you can do now that you couldn't a month ago. | ひらがなが読めるようになりました。 | hiragana ga yomeru you ni narimashita. | I've become able to read hiragana.
 
-## 125 | N4 | 10 | Expressing decisions with ことにする
+## 125 | N4 | 10 | Expressing decisions with ことにする | Grammar
 needs: 64
 learn: Dictionary form or ない-form plus ことにする means "I've decided to".
 - 日本に行くことにしました。 | nihon ni iku koto ni shimashita. | I've decided to go to Japan.
@@ -88,7 +88,7 @@ understand: ことにした announces a decision you've made, and ことにす�
 ? Who makes the decision in ことにする? | The speaker | The company | Nobody | The listener
 apply: Announce a decision about your studies. | 毎日三十分、日本語を勉強することにしました。 | mainichi sanjuppun, nihongo o benkyou suru koto ni shimashita. | I've decided to study Japanese for thirty minutes every day.
 
-## 126 | N4 | 10 | Expressing established decisions with ことになる
+## 126 | N4 | 10 | Expressing established decisions with ことになる | Grammar
 needs: 125
 learn: ことになる means "it has been decided". The decision came from outside, or you want to sound modest about it.
 - 来月、大阪に転勤することになりました。 | raigetsu, oosaka ni tenkin suru koto ni narimashita. | I'm being transferred to Osaka next month.
@@ -103,7 +103,7 @@ understand: Even for your own wedding, ことになりました is common, becau
 ? Your boss sends you to Tokyo. Which fits? | 東京に行くことになりました | 東京に行くことにしました | 東京に行ったことがあります | 東京に行くつもりです
 apply: Announce something that has been decided at work or school. | 来年、新しい学校を作ることになりました。 | rainen, atarashii gakkou o tsukuru koto ni narimashita. | It's been decided that a new school will be built next year.
 
-## 127 | N4 | 10 | Expressing trying something with てみる
+## 127 | N4 | 10 | Expressing trying something with てみる | Grammar
 needs: 75
 learn: て-form plus みる means "do it and see how it goes".
 - 食べてみてください。 | tabete mite kudasai. | Please try it.
@@ -118,7 +118,7 @@ understand: てみる means you actually do it to see what it's like. If you mak
 ? What does やってみます mean? | I'll give it a try | I did it | I can't do it | Please do it
 apply: Say something new you'd like to try. | 着物を着てみたいです。 | kimono o kite mitai desu. | I'd like to try wearing a kimono.
 
-## 128 | N4 | 12 | Expressing completion with てしまう
+## 128 | N4 | 12 | Expressing completion with てしまう | Grammar
 needs: 75
 learn: て-form plus しまう means "do completely", or "do it, unfortunately".
 - 財布を忘れてしまいました。 | saifu o wasurete shimaimashita. | I forgot my wallet, unfortunately.
@@ -133,7 +133,7 @@ understand: Context tells you which: regret for accidents, relief for tasks. In 
 ? What feeling does 壊してしまいました carry? | Regret | Pride | Doubt | Anger at someone
 apply: Apologize for something you did by accident. | すみません、コップを割ってしまいました。 | sumimasen, koppu o watte shimaimashita. | I'm sorry, I broke a glass.
 
-## 129 | N4 | 10 | Expressing preparation with ておく
+## 129 | N4 | 10 | Expressing preparation with ておく | Grammar
 needs: 75
 learn: て-form plus おく means doing something now so you're ready later.
 - 切符を買っておきます。 | kippu o katte okimasu. | I'll buy the tickets in advance.
@@ -148,7 +148,7 @@ understand: It also means "leave as it is": そのままにしておいて, leav
 ? What does 開けておいて mean? | Leave it open | Open it by mistake | Try opening it | Don't open it
 apply: Say what you'll prepare before a party. | 飲み物を買っておきます。 | nomimono o katte okimasu. | I'll buy the drinks in advance.
 
-## 130 | N4 | 10 | Expressing giving and receiving with あげる
+## 130 | N4 | 10 | Expressing giving and receiving with あげる | Grammar
 needs: 29
 learn: あげる means giving away from you: I give to someone, or someone gives to someone else.
 - 友達に花をあげました。 | tomodachi ni hana o agemashita. | I gave my friend flowers.
@@ -163,7 +163,7 @@ understand: てあげる means doing someone a favor, and it can sound as if you
 ? In which direction does あげる go? | Away from the speaker | Toward the speaker | Both ways | Neither
 apply: Say what you gave someone recently. | 友達の誕生日に本をあげました。 | tomodachi no tanjoubi ni hon o agemashita. | I gave my friend a book for their birthday.
 
-## 131 | N4 | 10 | Expressing giving and receiving with くれる
+## 131 | N4 | 10 | Expressing giving and receiving with くれる | Grammar
 needs: 130
 learn: くれる means someone gives to me, or to my family or group. The giver is the subject.
 - 友達が本をくれました。 | tomodachi ga hon o kuremashita. | A friend gave me a book.
@@ -178,7 +178,7 @@ understand: You don't need to say 私に, because くれる already points to yo
 ? Who receives in くれる? | The speaker's side | The listener's boss | A stranger | Nobody
 apply: Thank someone for something they did for you. | 日本語を教えてくれて、ありがとうございます。 | nihongo o oshiete kurete, arigatou gozaimasu. | Thank you for teaching me Japanese.
 
-## 132 | N4 | 10 | Expressing giving and receiving with もらう
+## 132 | N4 | 10 | Expressing giving and receiving with もらう | Grammar
 needs: 131
 learn: もらう means "receive". The receiver is the subject, and the giver takes に or から.
 - 友達に本をもらいました。 | tomodachi ni hon o moraimashita. | I got a book from a friend.
@@ -193,7 +193,7 @@ understand: てもらう means you got someone to do something for you, often be
 ? What is the humble form of もらう? | いただく | くださる | さしあげる | やる
 apply: Say what you received for your last birthday. | 誕生日に母から時計をもらいました。 | tanjoubi ni haha kara tokei o moraimashita. | I got a watch from my mother for my birthday.
 
-## 133 | N4 | 15 | Understanding the differences between あげる、くれる、もらう
+## 133 | N4 | 15 | Understanding the differences between あげる、くれる、もらう | Grammar
 needs: 130, 131, 132
 review: 130-132
 learn: Start with who the subject is, then which way the gift moves.
@@ -209,7 +209,7 @@ understand: Look at the particle after the other person. 友達が means they ar
 ? 母に弁当を作って___。 You ate it. Which fits? | もらった | くれた | あげた | さしあげた
 apply: Describe one gift using both くれる and もらう. | 友達が花をくれました。友達に花をもらいました。 | tomodachi ga hana o kuremashita. tomodachi ni hana o moraimashita. | A friend gave me flowers. I got flowers from a friend.
 
-## 134 | N4 | 10 | Expressing appearance with そう
+## 134 | N4 | 10 | Expressing appearance with そう | Grammar
 needs: 65
 learn: Verb stem or adjective stem plus そう means "it looks like", judging from what you see.
 - おいしそうです。 | oishi sou desu. | It looks delicious.
@@ -224,7 +224,7 @@ understand: Drop the い from い-adjectives: おいしい becomes おいしそ�
 ? You see dark clouds. What do you say? | 雨が降りそうです | 雨が降るそうです | 雨が降りました | 雨を降りそうです
 apply: Say how a food near you looks. | このりんごはおいしそうです。 | kono ringo wa oishi sou desu. | This apple looks delicious.
 
-## 135 | N4 | 10 | Expressing hearsay with そう
+## 135 | N4 | 10 | Expressing hearsay with そう | Grammar
 needs: 101, 134
 learn: Plain form plus そうです means "I hear that". You're passing on information.
 - 明日は雨が降るそうです。 | ashita wa ame ga furu sou desu. | I hear it will rain tomorrow.
@@ -239,7 +239,7 @@ understand: Compare the two. 降りそう: it looks like rain, from the sky. 降
 ? What does おいしそうです mean? | It looks good | I hear it's good | It was good | It must be good
 apply: Pass on some news you heard. | ニュースによると、明日は雪が降るそうです。 | nyuusu ni yoru to, ashita wa yuki ga furu sou desu. | According to the news, it will snow tomorrow.
 
-## 136 | N4 | 10 | Expressing uncertainty with かもしれない
+## 136 | N4 | 10 | Expressing uncertainty with かもしれない | Grammar
 needs: 101
 learn: Plain form plus かもしれません means "might". It's roughly a fifty-fifty guess or less.
 - 雨が降るかもしれません。 | ame ga furu kamo shiremasen. | It might rain.
@@ -254,7 +254,7 @@ understand: Nouns and な-adjectives attach directly with no だ: 病気かも�
 ? What does もしかしたら signal? | A guess is coming | A command | A fact | A question
 apply: Say something that might happen tomorrow. | 明日は遅くなるかもしれません。 | ashita wa osoku naru kamo shiremasen. | I might be late tomorrow.
 
-## 137 | N4 | 10 | Expressing probability with でしょう
+## 137 | N4 | 10 | Expressing probability with でしょう | Grammar
 needs: 101
 learn: Plain form plus でしょう means "probably". It is more confident than かもしれない.
 - 明日は晴れるでしょう。 | ashita wa hareru deshou. | It will probably be sunny tomorrow.
@@ -269,7 +269,7 @@ understand: With a rising tone, でしょう？ asks for agreement: "right?". It
 ? What does おいしいでしょう？ with a rising tone mean? | It's good, right? | It's probably good | It isn't good | Was it good?
 apply: Predict tomorrow's weather. | 明日は寒いでしょう。 | ashita wa samui deshou. | It will probably be cold tomorrow.
 
-## 138 | N4 | 10 | Expressing purpose with ために
+## 138 | N4 | 10 | Expressing purpose with ために | Grammar
 needs: 64
 learn: Dictionary form plus ために, or noun plus のために, means "in order to" or "for".
 - 日本に行くために、お金をためています。 | nihon ni iku tame ni, okane o tamete imasu. | I'm saving money to go to Japan.
@@ -284,7 +284,7 @@ understand: For purpose, both halves need the same person, and the verb must be 
 ? What form goes before ために for purpose? | The dictionary form | The た-form | The ます form | The potential form
 apply: Say why you're studying Japanese. | 日本で働くために、日本語を勉強しています。 | nihon de hataraku tame ni, nihongo o benkyou shite imasu. | I'm studying Japanese in order to work in Japan.
 
-## 139 | N4 | 10 | Expressing purpose with ように
+## 139 | N4 | 10 | Expressing purpose with ように | Grammar
 needs: 138, 82
 learn: Use ように for a result you hope for but don't fully control. It often follows potential and ない forms.
 - 忘れないように、書いておきます。 | wasurenai you ni, kaite okimasu. | I'll write it down so I don't forget.
@@ -299,7 +299,7 @@ understand: Compare: 話すために (in order to speak, a goal you act on) and 
 ? What does 〜ますように at the end express? | A wish | A command | A rule | A guess
 apply: Say what you do so that you don't forget new words. | 単語を忘れないように、毎日復習します。 | tango o wasurenai you ni, mainichi fukushuu shimasu. | I review every day so I don't forget words.
 
-## 140 | N4 | 20 | Everyday conversation assessment
+## 140 | N4 | 20 | Everyday conversation assessment | Review
 review: 101-139
 learn: Here is a natural conversation between two friends, using patterns from Phases 6 and 7.
 - 顔色が悪いね。どうしたの？ | kaoiro ga warui ne. dou shita no? | You look pale. What's wrong?

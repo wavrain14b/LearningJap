@@ -1,7 +1,7 @@
 // Phase 4 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 4 | Beginner | Verbs and actions | This phase matters most so far. Verbs are where Japanese becomes expressive.
 
-## 61 | N5 | 10 | What are Japanese verbs?
+## 61 | N5 | 10 | What are Japanese verbs? | Verbs
 learn: Japanese verbs come at the end and don't change for I, you or they. They change for tense, politeness and yes or no.
 - 食べる | taberu | to eat
 - 飲む | nomu | to drink
@@ -29,7 +29,7 @@ understand: There are only two tenses: past and not past. The same form 食べ�
 ? What do all dictionary-form verbs end in? | An "u" sound | ます | い | です
 apply: Say something you will do tomorrow. | 明日、映画を見ます。 | ashita, eiga o mimasu. | I'll watch a movie tomorrow.
 
-## 62 | N5 | 12 | Ru-verbs and U-verbs
+## 62 | N5 | 12 | Ru-verbs and U-verbs | Verbs
 needs: 61
 learn: Verbs fall into two main groups. The group tells you how to change them.
 - 食べる | taberu | to eat (ru-verb)
@@ -47,7 +47,7 @@ understand: Ru-verbs end in -iru or -eru, and you drop る to change them. Every
 ? Which one looks like a ru-verb but is a u-verb? | 入る | 見る | 寝る | 起きる
 apply: Write two ru-verbs and two u-verbs. | 食べる、寝る、飲む、行く | taberu, neru, nomu, iku | eat, sleep, drink, go
 
-## 63 | N5 | 10 | Irregular verbs: する and 来る
+## 63 | N5 | 10 | Irregular verbs: する and 来る | Verbs
 needs: 62
 learn: Only two verbs are truly irregular, and you will use both every day.
 - する | suru | to do
@@ -65,7 +65,7 @@ understand: する turns nouns into verbs: 勉強する (study), 料理する (c
 ? What does する do to 料理? | Makes it "to cook" | Makes it plural | Makes it past | Makes it a question
 apply: Use a する-verb to say what you do on weekends. | 週末に料理をします。 | shuumatsu ni ryouri o shimasu. | I cook on weekends.
 
-## 64 | N5 | 10 | The dictionary form
+## 64 | N5 | 10 | The dictionary form | Verbs
 needs: 62
 learn: This is the form in dictionaries, ending in "u". It is also the casual present and future.
 - 行く | iku | go, will go (casual)
@@ -81,7 +81,7 @@ understand: Friends and family use it as it is. It is also the base for a lot of
 ? Who do you use a plain dictionary-form sentence with? | Friends and family | Your boss | A customer | A stranger
 apply: Tell a friend what you'll do tonight, casually. | 今夜、映画を見る。 | konya, eiga o miru. | I'm watching a movie tonight.
 
-## 65 | N5 | 12 | The ます form
+## 65 | N5 | 12 | The ます form | Verbs
 needs: 62
 learn: This is the polite form. Ru-verbs drop る and add ます. U-verbs change the last "u" sound to "i" and add ます.
 - 食べます | tabemasu | eat (polite)
@@ -98,7 +98,7 @@ understand: Move along the kana chart from u to i: く→き, む→み, す→�
 ? What is the ます form of 帰る? | 帰ります | 帰ます | 帰るます | 帰きます
 apply: Say three things you do every day, politely. | 毎日、本を読みます。音楽を聞きます。日本語を話します。 | mainichi, hon o yomimasu. ongaku o kikimasu. nihongo o hanashimasu. | Every day I read books. I listen to music. I speak Japanese.
 
-## 66 | N5 | 10 | Negative verb forms (ません)
+## 66 | N5 | 10 | Negative verb forms (ません) | Verbs
 needs: 65
 learn: Change ます to ません for "don't" or "won't".
 - 食べません | tabemasen | don't eat
@@ -114,7 +114,7 @@ understand: In negative sentences, the object often takes は instead of を, fo
 ? What is the negative of 書きます? | 書きません | 書くません | 書きじゃありません | 書かます
 apply: Invite someone to see a movie. | 映画を見ませんか。 | eiga o mimasen ka. | Would you like to see a movie?
 
-## 67 | N5 | 10 | Past-tense verbs (ました)
+## 67 | N5 | 10 | Past-tense verbs (ました) | Verbs
 needs: 65
 learn: Change ます to ました and it already happened.
 - 食べました | tabemashita | ate
@@ -130,7 +130,7 @@ understand: ました covers both "I ate" and "I have eaten". Time words that go
 ? What is the past of 買います? | 買いました | 買うました | 買いでした | 買いますた
 apply: Say what you did yesterday. | 昨日、買い物に行きました。 | kinou, kaimono ni ikimashita. | I went shopping yesterday.
 
-## 68 | N5 | 10 | Past-negative verbs (ませんでした)
+## 68 | N5 | 10 | Past-negative verbs (ませんでした) | Verbs
 needs: 66, 67
 learn: For "didn't", add でした to ません.
 - 食べませんでした | tabemasen deshita | didn't eat
@@ -145,7 +145,7 @@ understand: Now you have all four polite forms: ます, ません, ました, �
 ? What is the past negative of します? | しませんでした | しないました | しましたません | しませんだ
 apply: Say one thing you didn't do last week. | 先週、運動しませんでした。 | senshuu, undou shimasen deshita. | I didn't exercise last week.
 
-## 69 | N5 | 15 | Conjugation practice
+## 69 | N5 | 15 | Conjugation practice | Review
 review: 65-68
 learn: Four endings, any verb. Say each set out loud until it is automatic.
 - 読みます | yomimasu | read
@@ -161,7 +161,7 @@ understand: Look for the time word first. 昨日 or 去年 calls for ました o
 ? 明日___. Which one fits? | 会います | 会いました | 会いませんでした | 会っていました
 apply: Write one verb in all four polite forms. | 見ます、見ません、見ました、見ませんでした | mimasu, mimasen, mimashita, mimasen deshita | see, don't see, saw, didn't see
 
-## 70 | N5 | 12 | Common everyday verbs
+## 70 | N5 | 12 | Common everyday verbs | Vocabulary
 needs: 65
 learn: These verbs cover most of a normal day.
 - 起きる | okiru | to get up
@@ -182,7 +182,7 @@ understand: Two of these surprise English speakers. 会う takes に, not を: �
 ? Which particle does 会う take? | に | を | で | へ
 apply: Say who you met recently. | 昨日、先生に会いました。 | kinou, sensei ni aimashita. | I met my teacher yesterday.
 
-## 71 | N5 | 10 | Movement verbs: 行く、来る、帰る
+## 71 | N5 | 10 | Movement verbs: 行く、来る、帰る | Vocabulary
 needs: 29
 learn: Choose by direction: 行く goes away from here, 来る comes here, and 帰る returns to where you belong.
 - 学校に行きます。 | gakkou ni ikimasu. | I go to school.
@@ -198,7 +198,7 @@ understand: The point of view is always yours. If someone calls you, English say
 ? Which verb do you use for going home? | 帰る | 行く | 来る | 出る
 apply: Say what time you went home yesterday. | 昨日、六時に帰りました。 | kinou, roku ji ni kaerimashita. | I went home at six yesterday.
 
-## 72 | N5 | 10 | Eating and drinking
+## 72 | N5 | 10 | Eating and drinking | Vocabulary
 needs: 28
 learn: Meals are built from ご飯, which means both "rice" and "meal".
 - 朝ご飯 | asagohan | breakfast
@@ -218,7 +218,7 @@ understand: Two things you "drink" in Japanese but not in English: medicine (薬
 ? When do you say ごちそうさまでした? | After eating | Before eating | When you order | When you pay a bill at a bank
 apply: Say what you had for dinner yesterday. | 昨日の晩ご飯に魚を食べました。 | kinou no bangohan ni sakana o tabemashita. | I had fish for dinner yesterday.
 
-## 73 | N5 | 12 | Daily routines
+## 73 | N5 | 12 | Daily routines | Vocabulary
 needs: 15, 70
 learn: String together time + に + action to describe a day.
 - 六時半に起きます。 | roku ji han ni okimasu. | I get up at half past six.
@@ -234,7 +234,7 @@ understand: Several of these are fixed pairs, so learn the noun and verb togethe
 ? What does 七時ごろ mean? | around seven | exactly seven | until seven | after seven
 apply: Describe your morning in three sentences. | 七時に起きます。朝ご飯を食べます。八時に家を出ます。 | shichiji ni okimasu. asagohan o tabemasu. hachi ji ni ie o demasu. | I get up at seven. I eat breakfast. I leave home at eight.
 
-## 74 | N5 | 10 | The て-form: introduction
+## 74 | N5 | 10 | The て-form: introduction | Verbs
 needs: 62
 learn: The て-form is the "joining" form of a verb. On its own it isn't finished: it connects to something else.
 - 食べて | tabete | eat, and... (て-form)
@@ -250,7 +250,7 @@ understand: Learn this one well, because a huge amount of grammar is built on it
 ? What gives the tense in 起きて、食べました? | 食べました | 起きて | Neither | Both
 apply: Write the て-forms you recognize from this lesson. | 食べて、飲んで、行って、して | tabete, nonde, itte, shite | eat, drink, go, do
 
-## 75 | N5 | 15 | How to conjugate into the て-form
+## 75 | N5 | 15 | How to conjugate into the て-form | Verbs
 needs: 74
 learn: Ru-verbs drop る and add て. U-verbs depend on the last sound: う, つ, る become って; む, ぶ, ぬ become んで; く becomes いて; ぐ becomes いで; す becomes して.
 - 見て | mite | see (て-form)
@@ -269,7 +269,7 @@ understand: The one exception is 行く, which becomes 行って, not 行いて.
 ? What is the て-form of 行く? | 行って | 行いて | 行きて | 行んで
 apply: Write the て-form of 書く, 読む and 買う. | 書いて、読んで、買って | kaite, yonde, katte | write, read, buy
 
-## 76 | N5 | 10 | Using てください (please do something)
+## 76 | N5 | 10 | Using てください (please do something) | Grammar
 needs: 75
 learn: て-form plus ください is a polite request.
 - 座ってください。 | suwatte kudasai. | Please sit down.
@@ -285,7 +285,7 @@ understand: For "please don't", use the ない-form plus でください: 撮ら
 ? How do you make てください casual? | Drop ください | Add です | Add か | Say it twice
 apply: Ask someone to speak a little more slowly. | もう少しゆっくり話してください。 | mou sukoshi yukkuri hanashite kudasai. | Please speak a little more slowly.
 
-## 77 | N5 | 10 | Connecting actions with て
+## 77 | N5 | 10 | Connecting actions with て | Grammar
 needs: 75
 learn: Join actions in order with the て-form. Only the last verb shows tense and politeness.
 - 起きて、シャワーを浴びます。 | okite, shawaa o abimasu. | I get up and take a shower.
@@ -300,7 +300,7 @@ understand: Three or so actions in a row sounds natural; more feels like a list.
 ? Where does the tense go in a chain of て-forms? | On the last verb | On the first verb | On every verb | Nowhere
 apply: Say three things you did this morning, joined with て. | 起きて、朝ご飯を食べて、家を出ました。 | okite, asagohan o tabete, ie o demashita. | I got up, ate breakfast and left home.
 
-## 78 | N5 | 10 | てもいいです (permission)
+## 78 | N5 | 10 | てもいいです (permission) | Grammar
 needs: 75
 learn: て-form plus もいいです means "you may". Add か to ask for permission.
 - 入ってもいいですか。 | haitte mo ii desu ka. | May I come in?
@@ -315,7 +315,7 @@ understand: Literally it says "even if I do it, it's good". To say yes, use い�
 ? What does 使ってもいいですか mean? | May I use it? | Please use it | Do you use it? | You must use it
 apply: Ask if you may use something. | このペンを使ってもいいですか。 | kono pen o tsukatte mo ii desu ka. | May I use this pen?
 
-## 79 | N5 | 10 | てはいけません (prohibition)
+## 79 | N5 | 10 | てはいけません (prohibition) | Grammar
 needs: 75
 learn: て-form plus はいけません means "you must not".
 - ここで泳いではいけません。 | koko de oyoide wa ikemasen. | You must not swim here.
@@ -330,7 +330,7 @@ understand: This is firm: signs, rules, parents and teachers use it. To another 
 ? What is the casual form of 食べてはだめ? | 食べちゃだめ | 食べじゃだめ | 食べてもだめ | 食べないだめ
 apply: Write a rule for your home or classroom. | 教室で食べてはいけません。 | kyoushitsu de tabete wa ikemasen. | You must not eat in the classroom.
 
-## 80 | N5 | 15 | Describing your daily routine
+## 80 | N5 | 15 | Describing your daily routine | Review
 review: 61-79
 learn: Now combine times, particles, the て-form and the four tenses to describe a whole day.
 - 私は毎朝六時に起きて、三十分走ります。 | watashi wa maiasa roku ji ni okite, sanjuppun hashirimasu. | I get up at six every morning and run for thirty minutes.

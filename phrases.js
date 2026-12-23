@@ -60,7 +60,7 @@ window.PHRASES = `
 遅れてすみません。 | okurete sumimasen. | Sorry I'm late.
 お待たせしました。 | omatase shimashita. | Sorry to have kept you waiting.
 ご迷惑をおかけしました。 | gomeiwaku o okake shimashita. | I'm sorry for the trouble I caused.
-私のせいです。 | watashi no desu. | It's my fault.
+私のせいです。 | watashi no sei desu. | It's my fault.
 許してください。 | yurushite kudasai. | Please forgive me.
 大丈夫ですよ。 | daijoubu desu yo. | It's all right.
 感謝しています。 | kansha shite imasu. | I'm grateful.

@@ -1,7 +1,7 @@
 // Phase 5 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 5 | Elementary | Building more complex sentences | Say what you can do, what you want, why, and how things compare.
 
-## 81 | N5 | 10 | Expressing ability with ことができる
+## 81 | N5 | 10 | Expressing ability with ことができる | Grammar
 needs: 64
 learn: Dictionary form plus ことができます means "can do".
 - 泳ぐことができます。 | oyogu koto ga dekimasu. | I can swim.
@@ -28,7 +28,7 @@ understand: こと turns the verb into a noun, "the act of swimming", and that n
 ? What does ここで買うことができます mean? | You can buy it here | You must buy it here | I bought it here | Please buy it here
 apply: Say one thing you can do. | ギターを弾くことができます。 | gitaa o hiku koto ga dekimasu. | I can play the guitar.
 
-## 82 | N4 | 12 | The potential form
+## 82 | N4 | 12 | The potential form | Verbs
 needs: 81
 learn: This shorter "can" changes the verb itself. Ru-verbs: る becomes られる. U-verbs: the last "u" becomes "e" plus る.
 - 食べられる | taberareru | can eat
@@ -45,7 +45,7 @@ understand: The object usually takes が instead of を: 漢字が読める. In 
 ? Which particle does the object usually take? | が | に | で | へ
 apply: Say something you can't do yet. | まだ漢字があまり読めません。 | mada kanji ga amari yomemasen. | I can't read many kanji yet.
 
-## 83 | N5 | 10 | Expressing likes and dislikes
+## 83 | N5 | 10 | Expressing likes and dislikes | Grammar
 needs: 23
 learn: 好き is a な-adjective, not a verb, so the thing you like takes が.
 - 音楽が好きです。 | ongaku ga suki desu. | I like music.
@@ -60,7 +60,7 @@ understand: To like doing something, add の to the verb: 泳ぐのが好き. Be
 ? Which is the softest way to say you dislike natto? | 納豆はあまり好きじゃないです。 | 納豆が大嫌いです。 | 納豆が嫌いだ。 | 納豆はだめだ。
 apply: Say what you like doing on weekends. | 週末は映画を見るのが好きです。 | shuumatsu wa eiga o miru no ga suki desu. | I like watching movies on weekends.
 
-## 84 | N5 | 10 | 好き、嫌い、上手、下手
+## 84 | N5 | 10 | 好き、嫌い、上手、下手 | Grammar
 needs: 83
 learn: All four are な-adjectives and take が.
 - 好き | suki | like
@@ -78,7 +78,7 @@ understand: Don't say 上手 about yourself: it sounds like bragging. Use 得意
 ? Which is a softer alternative to 嫌い? | 苦手 | 下手 | 大嫌い | 上手
 apply: Praise a friend and mention something you're not good at. | 由美さんはダンスが上手ですね。私はダンスが苦手です。 | yumi san wa dansu ga jouzu desu ne. watashi wa dansu ga nigate desu. | Yumi, you're good at dancing. I'm not good at it.
 
-## 85 | N5 | 10 | Expressing wants with たい
+## 85 | N5 | 10 | Expressing wants with たい | Grammar
 needs: 65
 learn: Take the ます form, drop ます and add たい to say what you want to do.
 - 日本に行きたいです。 | nihon ni ikitai desu. | I want to go to Japan.
@@ -93,7 +93,7 @@ understand: たい changes like an い-adjective: たくない, たかった, �
 ? You want a phone. Which one? | 携帯がほしいです。 | 携帯がしたいです。 | 携帯をたいです。 | 携帯がいたいです。
 apply: Say what you want to do this weekend. | 週末は友達に会いたいです。 | shuumatsu wa tomodachi ni aitai desu. | I want to see my friends this weekend.
 
-## 86 | N4 | 10 | Asking someone what they want
+## 86 | N4 | 10 | Asking someone what they want | Grammar
 needs: 85
 learn: Asking たいですか directly can feel blunt. Offers and invitations sound better.
 - コーヒーはいかがですか。 | koohii wa ikaga desu ka. | Would you like some coffee?
@@ -108,7 +108,7 @@ understand: With a teacher or boss, never ask 〜たいですか: use いかが�
 ? Why use ほしがっています for your brother? | You're describing someone else's wish | It is more polite | It is past tense | It is a question
 apply: Offer a guest something to drink. | お茶はいかがですか。 | ocha wa ikaga desu ka. | Would you like some tea?
 
-## 87 | N4 | 10 | Expressing intentions with つもり
+## 87 | N4 | 10 | Expressing intentions with つもり | Grammar
 needs: 64
 learn: Dictionary form plus つもりです means "I intend to".
 - 来年、日本に行くつもりです。 | rainen, nihon ni iku tsumori desu. | I intend to go to Japan next year.
@@ -123,7 +123,7 @@ understand: つもり is a decision in your own head. つもりはない is stro
 ? What form comes before つもり? | The dictionary form or ない-form | The ます form | The て-form | The past form only
 apply: Say something you intend to do next year. | 来年、N4の試験を受けるつもりです。 | rainen, n 4 no shiken o ukeru tsumori desu. | I intend to take the N4 exam next year.
 
-## 88 | N4 | 10 | Expressing plans with 予定
+## 88 | N4 | 10 | Expressing plans with 予定 | Grammar
 needs: 87
 learn: 予定 is a schedule: something arranged, not just wanted.
 - 明日、会議の予定です。 | ashita, kaigi no yotei desu. | There is a meeting scheduled for tomorrow.
@@ -138,7 +138,7 @@ understand: Compare them: 行くつもり is what you've decided, and 行く予�
 ? How do you ask about someone's weekend plans? | 週末の予定はありますか。 | 週末のつもりですか。 | 週末はほしいですか。 | 週末を予定か。
 apply: Say what you have scheduled this week. | 金曜日に友達と会う予定です。 | kinyoubi ni tomodachi to au yotei desu. | I'm due to meet a friend on Friday.
 
-## 89 | N5 | 10 | Giving reasons with から
+## 89 | N5 | 10 | Giving reasons with から | Grammar
 learn: Put から after the reason. The reason comes first, then the result.
 - 暑いですから、窓を開けます。 | atsui desu kara, mado o akemasu. | It's hot, so I'll open the window.
 - 時間がない{から/まで/より}、急ぎましょう。 | jikan ga nai kara, isogimashou. {kara/made/yori} | There's no time, so let's hurry.
@@ -152,7 +152,7 @@ understand: English says "I'm not going because it's raining", but Japanese give
 ? Which one is right? | 静かだから、好きです。 | 静かから、好きです。 | 静かなから、好きです。 | 静かいから、好きです。
 apply: Say why you're studying Japanese. | 日本の映画が好きですから、日本語を勉強しています。 | nihon no eiga ga suki desu kara, nihongo o benkyou shite imasu. | I'm studying Japanese because I like Japanese movies.
 
-## 90 | N4 | 10 | Giving reasons with ので
+## 90 | N4 | 10 | Giving reasons with ので | Grammar
 needs: 89
 learn: ので also gives a reason, but it sounds softer and more polite than から.
 - 頭が痛いので、帰ります。 | atama ga itai node, kaerimasu. | I have a headache, so I'm going home.
@@ -167,7 +167,7 @@ understand: Nouns and な-adjectives take な before ので: 雨なので, 静�
 ? What goes between a noun and ので? | な | だ | の | Nothing
 apply: Politely explain why you have to leave early. | 熱があるので、早く帰ってもいいですか。 | netsu ga aru node, hayaku kaette mo ii desu ka. | I have a fever, so may I go home early?
 
-## 91 | N5 | 10 | Connecting adjectives and nouns
+## 91 | N5 | 10 | Connecting adjectives and nouns | Grammar
 needs: 42, 43
 learn: い-adjectives join with くて, and な-adjectives and nouns join with で.
 - 安くておいしいです。 | yasukute oishii desu. | It's cheap and delicious.
@@ -182,7 +182,7 @@ understand: Joining works best when both parts point the same way: two good thin
 ? You want to say "cheap but not good". What do you use? | 安いですが、おいしくないです。 | 安くておいしくないです。 | 安いで、おいしくないです。 | 安いとおいしくないです。
 apply: Describe your town with two adjectives. | 私の町は小さくて静かです。 | watashi no machi wa chiisakute shizuka desu. | My town is small and quiet.
 
-## 92 | N5 | 10 | Connecting sentences with そして and それから
+## 92 | N5 | 10 | Connecting sentences with そして and それから | Grammar
 learn: Both start a new sentence. そして adds information, and それから says what came next.
 - この店は安いです。そして、おいしいです。 | kono mise wa yasui desu. soshite, oishii desu. | This place is cheap. And it's good.
 - 買い物をしました。{それから/でも/だから}、映画を見ました。 | kaimono o shimashita. sorekara, eiga o mimashita. {sorekara/demo/dakara} | I went shopping. After that, I watched a movie.
@@ -196,7 +196,7 @@ understand: Don't start every sentence with そして: within one sentence, use 
 ? What does だから introduce? | A result | A contrast | A question | An example
 apply: Say two things you did yesterday, in order. | 昨日、勉強しました。それから、友達に会いました。 | kinou, benkyou shimashita. sorekara, tomodachi ni aimashita. | I studied yesterday. After that, I met a friend.
 
-## 93 | N5 | 10 | Contrasting ideas with でも and しかし
+## 93 | N5 | 10 | Contrasting ideas with でも and しかし | Grammar
 learn: Both mean "but" at the start of a sentence. でも is everyday speech and しかし is formal writing.
 - 日本語は難しいです。でも、楽しいです。 | nihongo wa muzukashii desu. demo, tanoshii desu. | Japanese is difficult. But it's fun.
 - 高いです{が/を/に}、おいしいです。 | takai desu ga, oishii desu. {ga/o/ni} | It's expensive, but it's good.
@@ -210,7 +210,7 @@ understand: Inside a sentence, use が (polite) or けど (casual) after the fir
 ? Which sounds casual? | けど | しかし | が | けれども
 apply: Say something is difficult, but you like it. | 漢字は難しいです。でも、好きです。 | kanji wa muzukashii desu. demo, suki desu. | Kanji are difficult. But I like them.
 
-## 94 | N5 | 12 | Expressing comparisons with より
+## 94 | N5 | 12 | Expressing comparisons with より | Grammar
 learn: A は B より + adjective means "A is more ... than B". The adjective itself doesn't change.
 - 東京は大阪より大きいです。 | toukyou wa oosaka yori ookii desu. | Tokyo is bigger than Osaka.
 - 電車はバス{より/ほど/まで}速いです。 | densha wa basu yori hayai desu. {yori/hodo/made} | Trains are faster than buses.
@@ -224,7 +224,7 @@ understand: より marks the loser and のほうが marks the winner, so the ord
 ? Which word goes with a negative for "not as ... as"? | ほど | より | まで | のほうが
 apply: Compare two foods you like. | 寿司よりラーメンのほうが好きです。 | sushi yori raamen no hou ga suki desu. | I like ramen better than sushi.
 
-## 95 | N5 | 10 | Expressing the most with 一番
+## 95 | N5 | 10 | Expressing the most with 一番 | Grammar
 needs: 94
 learn: Put 一番 before an adjective for "the most". Use の中で to set the group.
 - これが一番安いです。 | kore ga ichiban yasui desu. | This is the cheapest.
@@ -239,7 +239,7 @@ understand: Ask with 何 for things, 誰 for people, どこ for places and い�
 ? With only two choices, what do you use? | どちら | 何が一番 | どれが一番 | 誰
 apply: Say what food you like best. | 食べ物の中で、カレーが一番好きです。 | tabemono no naka de, karee ga ichiban suki desu. | Of all foods, I like curry best.
 
-## 96 | N5 | 10 | Expressing frequency
+## 96 | N5 | 10 | Expressing frequency | Vocabulary
 learn: Frequency words go before the verb. The last three need a negative verb.
 - いつも | itsumo | always
 - よく | yoku | often
@@ -257,7 +257,7 @@ understand: The pattern for "times per" is period に number 回: 週に二回. 
 ? How do you say "three times a week"? | 週に三回 | 三週に回 | 週三を回 | 三回が週
 apply: Say how often you study. | 週に五回、日本語を勉強します。 | shuu ni go kai, nihongo o benkyou shimasu. | I study Japanese five times a week.
 
-## 97 | N5 | 10 | Talking about hobbies
+## 97 | N5 | 10 | Talking about hobbies | Conversation
 needs: 83
 learn: Say your hobby with 趣味は〜です. If it is an action, add こと.
 - 趣味は何ですか。 | shumi wa nan desu ka. | What are your hobbies?
@@ -272,7 +272,7 @@ understand: With 趣味は〜です, use こと, not の. The たり〜たり pa
 ? What does 〜たり〜たりします mean? | I do things like ... and ... | I must do ... and ... | I did ... then ... | I can do ... or ...
 apply: Say your hobby and how long you've done it. | 趣味は絵を描くことです。二年前に始めました。 | shumi wa e o kaku koto desu. ni nen mae ni hajimemashita. | My hobby is drawing. I started two years ago.
 
-## 98 | N5 | 10 | Talking about preferences
+## 98 | N5 | 10 | Talking about preferences | Conversation
 needs: 83, 94
 learn: When someone offers a choice, 〜のほうがいい and 〜がいい say what you'd prefer.
 - 何がいいですか。 | nani ga ii desu ka. | What would you like?
@@ -287,7 +287,7 @@ understand: Particles matter here. コーヒーがいいです means "I'd like c
 ? What does どちらでもいいです mean? | Either is fine | Neither is good | Which is good? | Both are bad
 apply: Choose between two drinks. | お茶よりジュースのほうがいいです。 | ocha yori juusu no hou ga ii desu. | I'd prefer juice to tea.
 
-## 99 | N5 | 12 | Talking about past experiences
+## 99 | N5 | 12 | Talking about past experiences | Grammar
 needs: 67
 learn: Use the past form plus ことがあります for something you have done at some point in your life.
 - 寿司を食べたことがあります。 | sushi o tabeta koto ga arimasu. | I've eaten sushi.
@@ -302,7 +302,7 @@ understand: This is about experience, so don't add a specific time: say 去年�
 ? What does 一度もありません mean? | I've never done it | I did it once | I do it sometimes | It was my first time
 apply: Say something you've done and how it was. | 日本料理を作ったことがあります。難しかったです。 | nihon ryouri o tsukutta koto ga arimasu. muzukashikatta desu. | I've made Japanese food. It was difficult.
 
-## 100 | N5 | 20 | Full beginner conversation assessment
+## 100 | N5 | 20 | Full beginner conversation assessment | Review
 review: 1-99
 learn: This is a full conversation using everything so far. Read it aloud, then take the test.
 - 久しぶりですね。お元気ですか。 | hisashiburi desu ne. ogenki desu ka. | It's been a while. How are you?

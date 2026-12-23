@@ -1,7 +1,7 @@
 // Phase 8 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 8 | Intermediate | Expanding your ability to communicate | Suggest, advise, explain and disagree, politely or casually.
 
-## 141 | N4 | 12 | The volitional form
+## 141 | N4 | 12 | The volitional form | Verbs
 needs: 62
 learn: This is the plain "let's" or "I'll". Ru-verbs: る becomes よう. U-verbs: the last "u" becomes "o" plus う.
 - 食べよう | tabeyou | let's eat
@@ -30,7 +30,7 @@ understand: It is the casual partner of ましょう. Said to a friend, it's an 
 ? What is the polite version of 行こう? | 行きましょう | 行きます | 行ってください | 行くでしょう
 apply: Suggest something to a friend, casually. | 週末、映画を見よう。 | shuumatsu, eiga o miyou. | Let's watch a movie this weekend.
 
-## 142 | N5 | 10 | Making suggestions with ましょう
+## 142 | N5 | 10 | Making suggestions with ましょう | Grammar
 needs: 65
 learn: ます-stem plus ましょう is a polite "let's". Add か to offer or ask.
 - 行きましょう。 | ikimashou. | Let's go.
@@ -45,7 +45,7 @@ understand: ませんか asks first, and ましょう assumes the other person a
 ? What does 荷物を持ちましょうか mean? | Shall I carry your bag? | Did you carry the bag? | Please carry my bag | Whose bag is it?
 apply: Offer to help someone. | 手伝いましょうか。 | tetsudaimashou ka. | Shall I help you?
 
-## 143 | N4 | 10 | Making casual suggestions with よう
+## 143 | N4 | 10 | Making casual suggestions with よう | Grammar
 needs: 141
 learn: With friends, use the volitional form or a casual negative question.
 - 映画に行こうよ。 | eiga ni ikou yo. | Let's go to a movie!
@@ -60,7 +60,7 @@ understand: よ makes it enthusiastic, and か makes it softer. でも in コー
 ? How do you turn down a friend softly? | また今度ね | 行くな | だめだ | 行ってはいけない
 apply: Invite a friend to eat with you, casually. | お昼、一緒に食べない？ | ohiru, issho ni tabenai? | Want to have lunch together?
 
-## 144 | N4 | 10 | Expressing intentions with と思う
+## 144 | N4 | 10 | Expressing intentions with と思う | Grammar
 needs: 141
 learn: Volitional form plus と思います means "I think I'll" or "I'm planning to".
 - 日本に行こうと思います。 | nihon ni ikou to omoimasu. | I think I'll go to Japan.
@@ -75,7 +75,7 @@ understand: と思う is a decision just now, and と思っている is somethin
 ? How do you say "I don't think it's expensive"? | 高くないと思います | 高いと思いません、です | 高いない思います | 高いと思わなくて
 apply: Say what you're thinking of doing this winter. | 冬休みに旅行しようと思っています。 | fuyuyasumi ni ryokou shiyou to omotte imasu. | I'm thinking of taking a trip over winter break.
 
-## 145 | N4 | 10 | Asking for favors with てもらえませんか
+## 145 | N4 | 10 | Asking for favors with てもらえませんか | Politeness
 needs: 132
 learn: て-form plus もらえませんか means "could I have you do this for me?". It's polite and natural.
 - 手伝ってもらえませんか。 | tetsudatte moraemasen ka. | Could you help me?
@@ -90,7 +90,7 @@ understand: The steps from casual to polite are てくれる？, てくれませ
 ? What does もらえませんか literally ask? | Can't I receive the favor? | Do you want it? | Did you give it? | Shall I do it?
 apply: Ask someone to check your Japanese. | 日本語を見てもらえませんか。 | nihongo o mite moraemasen ka. | Could you check my Japanese?
 
-## 146 | N4 | 12 | Making requests politely
+## 146 | N4 | 12 | Making requests politely | Politeness
 needs: 145
 learn: At work or with strangers, cushion your request: apologize, give a reason, then ask.
 - 恐れ入りますが、少々お待ちください。 | osoreirimasu ga, shoushou omachi kudasai. | I'm sorry, but please wait a moment.
@@ -106,7 +106,7 @@ understand: お + stem + ください is the respectful version of てくださ�
 ? Why end with が in お願いがあるんですが? | To let the other person respond | To show disagreement | It is a mistake | To mark the subject
 apply: Politely ask a coworker to send you a document. | お忙しいところすみませんが、資料を送っていただけますか。 | oisogashii tokoro sumimasen ga, shiryou o okutte itadakemasu ka. | I'm sorry to bother you when you're busy, but could you send me the document?
 
-## 147 | N4 | 10 | Expressing advice with たほうがいい
+## 147 | N4 | 10 | Expressing advice with たほうがいい | Grammar
 needs: 104
 learn: た-form plus ほうがいい means "you should". For "you shouldn't", use the ない-form.
 - 早く寝たほうがいいです。 | hayaku neta hou ga ii desu. | You should go to bed early.
@@ -121,7 +121,7 @@ understand: It is quite strong, as if warning about a bad result. For lighter ad
 ? How do you say "You shouldn't go"? | 行かないほうがいい | 行ったほうがいい | 行くほうがない | 行かなかったほうがいい
 apply: Give advice to a friend with a cold. | 暖かくして、早く寝たほうがいいですよ。 | atatakaku shite, hayaku neta hou ga ii desu yo. | You should keep warm and go to bed early.
 
-## 148 | N4 | 10 | Expressing prohibition and warnings
+## 148 | N4 | 10 | Expressing prohibition and warnings | Grammar
 needs: 79
 learn: Signs, warnings and strong commands use short, direct forms.
 - 入るな。 | hairu na. | Do not enter.
@@ -137,7 +137,7 @@ understand: Dictionary form plus な is a blunt "don't". You'll read it on signs
 ? How does 見るな sound to a person? | Very rough | Polite | Formal | Neutral
 apply: Warn a friend about something dangerous. | 道が凍っているから、気をつけてね。 | michi ga kootte iru kara, ki o tsukete ne. | The road is icy, so be careful.
 
-## 149 | N4 | 12 | Expressing reasons and explanations with んです
+## 149 | N4 | 12 | Expressing reasons and explanations with んです | Grammar
 needs: 101
 learn: Plain form plus んです adds "the thing is" or "you see". It explains, or asks for an explanation.
 - 頭が痛いんです。 | atama ga itai n desu. | It's that I have a headache.
@@ -152,7 +152,7 @@ understand: Nouns and な-adjectives take な: 学生なんです. Use it when t
 ? What goes between 学生 and んです? | な | だ | の | Nothing
 apply: Explain why you're late. | すみません、道が混んでいたんです。 | sumimasen, michi ga konde ita n desu. | I'm sorry, the roads were crowded.
 
-## 150 | N4 | 10 | Expressing contrast with のに
+## 150 | N4 | 10 | Expressing contrast with のに | Grammar
 needs: 101
 learn: のに means "even though", with surprise, disappointment or frustration.
 - 薬を飲んだのに、治りません。 | kusuri o nonda no ni, naorimasen. | Even though I took medicine, I'm not getting better.
@@ -167,7 +167,7 @@ understand: けど is a neutral "but", while のに says "this isn't what I expe
 ? What can't follow のに? | A request | A complaint | A surprise | A fact
 apply: Complain mildly about something unexpected. | たくさん寝たのに、まだ眠いです。 | takusan neta no ni, mada nemui desu. | Even though I slept a lot, I'm still sleepy.
 
-## 151 | N4 | 10 | Expressing expectations with はず
+## 151 | N4 | 10 | Expressing expectations with はず | Grammar
 needs: 101
 learn: Plain form plus はずです means "should be", based on good reasons.
 - 彼はもう着いたはずです。 | kare wa mou tsuita hazu desu. | He should have arrived by now.
@@ -182,7 +182,7 @@ understand: はず is a logical conclusion, not advice: 行くはず is "is expe
 ? What does はずがない mean? | There's no way | It should be | It might be | You shouldn't
 apply: Say where something of yours should be. | 傘は車の中にあるはずです。 | kasa wa kuruma no naka ni aru hazu desu. | My umbrella should be in the car.
 
-## 152 | N3 | 10 | Expressing necessity with 必要がある
+## 152 | N3 | 10 | Expressing necessity with 必要がある | Grammar
 needs: 107
 learn: Dictionary form plus 必要がある means "it is necessary to". It's neutral and a little formal.
 - 予約する必要があります。 | yoyaku suru hitsuyou ga arimasu. | You need to make a reservation.
@@ -197,7 +197,7 @@ understand: As a な-adjective, 必要 also goes with nouns: ビザが必要で�
 ? What does 払う必要はありません mean? | You don't need to pay | You must pay | You can't pay | You mustn't pay
 apply: Say what you need for a trip. | 旅行にはパスポートが必要です。 | ryokou ni wa pasupooto ga hitsuyou desu. | You need a passport for the trip.
 
-## 153 | N4 | 10 | Expressing limitations with しか and だけ
+## 153 | N4 | 10 | Expressing limitations with しか and だけ | Grammar
 learn: だけ means "only". しか also means "only", but it needs a negative verb and suggests it isn't enough.
 - 水だけ飲みます。 | mizu dake nomimasu. | I drink only water.
 - 千円{しか/だけ/まで}ありません。 | sen en shika arimasen. {shika/dake/made} | I have only 1,000 yen.
@@ -211,7 +211,7 @@ understand: 千円だけある simply states the amount, and 千円しかない 
 ? What must follow しか? | A negative verb | A question | A noun | です
 apply: Say you have little time. | 今日は十分しか時間がありません。 | kyou wa juppun shika jikan ga arimasen. | I have only ten minutes today.
 
-## 154 | N4 | 10 | Understanding まだ and もう
+## 154 | N4 | 10 | Understanding まだ and もう | Grammar
 needs: 105
 learn: もう means "already" or "anymore". まだ means "still" or "not yet".
 - もう食べました。 | mou tabemashita. | I already ate.
@@ -227,7 +227,7 @@ understand: The verb decides the meaning. もう plus a positive is "already", a
 ? もう食べましたか. You haven't. What do you say? | まだです | もうです | まだ食べました | もう食べません
 apply: Say something you haven't done yet today. | まだ宿題をしていません。 | mada shukudai o shite imasen. | I haven't done my homework yet.
 
-## 155 | N4 | 10 | Expressing frequency and degree
+## 155 | N4 | 10 | Expressing frequency and degree | Vocabulary
 needs: 96
 learn: Degree words tell how much. They go before the adjective or verb.
 - とても | totemo | very
@@ -246,7 +246,7 @@ understand: Two change with the verb. なかなかいい is "pretty good", but �
 ? Which word fits "much bigger"? | ずっと大きい | とても大きいより | 少し大きい | なかなか大きいない
 apply: Say how often you do something, with a degree word. | ほとんど毎日コーヒーを飲みます。 | hotondo mainichi koohii o nomimasu. | I drink coffee almost every day.
 
-## 156 | N4 | 12 | Expressing simultaneous and sequential events
+## 156 | N4 | 12 | Expressing simultaneous and sequential events | Grammar
 needs: 114, 115
 learn: Choose the pattern by timing: during, while, as soon as, or after.
 - 寝ている間に、雨が降った。 | nete iru aida ni, ame ga futta. | It rained while I was asleep.
@@ -261,7 +261,7 @@ understand: 間 covers the whole time, and 間に is one event inside it. うち
 ? What does うちに add? | Do it before the chance is gone | It never ends | It was a mistake | It is forbidden
 apply: Say something you want to do before it's too late. | 日本にいるうちに、富士山に登りたいです。 | nihon ni iru uchi ni, fujisan ni noboritai desu. | I want to climb Mount Fuji while I'm in Japan.
 
-## 157 | N4 | 12 | Connecting longer sentences naturally
+## 157 | N4 | 12 | Connecting longer sentences naturally | Grammar
 needs: 77, 89
 learn: Mix connectors so your sentences flow: て for order, ので for reasons, けど for contrast, し for lists of reasons.
 - 安いし、おいしいし、よく行きます。 | yasui shi, oishii shi, yoku ikimasu. | It's cheap and it's good, so I go often.
@@ -276,7 +276,7 @@ understand: し stacks reasons and hints that there are more. Even one し is fi
 ? 眠かった___、コーヒーを飲みました. Which fits? | ので | のに | けど | ても
 apply: Give two reasons you like a place. | この町は静かだし、食べ物もおいしいので、好きです。 | kono machi wa shizuka da shi, tabemono mo oishii node, suki desu. | I like this town because it's quiet and the food is good too.
 
-## 158 | N4 | 12 | Describing past experiences in detail
+## 158 | N4 | 12 | Describing past experiences in detail | Conversation
 needs: 99
 learn: Tell it in order: when and where, what happened, how you felt.
 - 子供のとき、よく川で泳ぎました。 | kodomo no toki, yoku kawa de oyogimashita. | When I was a child, I often swam in the river.
@@ -292,7 +292,7 @@ understand: Use ていました for the background and ました for the events:
 ? What does 思ったより安かった mean? | It was cheaper than I thought | I thought it was cheap | It should be cheaper | I didn't think about the price
 apply: Tell a short story about a trip. | 去年、京都に行きました。道に迷いましたが、親切な人が案内してくれました。とても嬉しかったです。 | kyonen, kyouto ni ikimashita. michi ni mayoimashita ga, shinsetsu na hito ga annai shite kuremashita. totemo ureshikatta desu. | I went to Kyoto last year. I got lost, but a kind person showed me the way. I was very happy.
 
-## 159 | N4 | 12 | Explaining opinions and giving reasons
+## 159 | N4 | 12 | Explaining opinions and giving reasons | Conversation
 needs: 144
 learn: Give your opinion, then your reason: 〜と思います。なぜなら〜からです.
 - 私はそう思います。 | watashi wa sou omoimasu. | I think so.
@@ -308,7 +308,7 @@ understand: To disagree gently, first agree with something: 確かにそうで�
 ? What does なぜなら need at the end? | からです | のにです | までです | ましょう
 apply: Give your opinion on city or country life, with a reason. | 田舎のほうがいいと思います。静かで、空気がきれいだからです。 | inaka no hou ga ii to omoimasu. shizuka de, kuuki ga kirei dakara desu. | I think the countryside is better, because it's quiet and the air is clean.
 
-## 160 | N4 | 20 | Intermediate conversation assessment
+## 160 | N4 | 20 | Intermediate conversation assessment | Review
 review: 101-159
 learn: A conversation at work, from asking for advice to making a plan.
 - 今、少しお時間よろしいですか。 | ima, sukoshi ojikan yoroshii desu ka. | Do you have a moment?

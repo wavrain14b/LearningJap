@@ -1,7 +1,7 @@
 // Phase 3 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 3 | Beginner | Describing the world around you | Adjectives, people and places: enough to talk about whatever is in front of you.
 
-## 41 | N5 | 10 | Basic Japanese adjectives
+## 41 | N5 | 10 | Basic Japanese adjectives | Adjectives
 learn: Japanese has two kinds of adjective: い-adjectives, which end in い, and な-adjectives, which need な before a noun.
 - 大きい | ookii | big
 - 小さい | chiisai | small
@@ -30,7 +30,7 @@ understand: Both kinds go before a noun or before です, just like English. The
 ? How do you say "a quiet town"? | 静かな町 | 静か町 | 静かい町 | 静かの町
 apply: Describe the place you are in now. | この部屋は小さいです。 | kono heya wa chiisai desu. | This room is small.
 
-## 42 | N5 | 10 | い-adjectives
+## 42 | N5 | 10 | い-adjectives | Adjectives
 needs: 41
 learn: い-adjectives connect straight to a noun: 高い山. In a polite sentence, just add です.
 - 高い | takai | tall, expensive
@@ -48,7 +48,7 @@ understand: The い is the part that changes, so think of it as the adjective's 
 ? Which is right for "a cheap bag"? | 安いかばん | 安いなかばん | 安いのかばん | 安かばん
 apply: Describe a food with two adjectives. | このケーキは甘くておいしいです。 | kono keeki wa amakute oishii desu. | This cake is sweet and delicious.
 
-## 43 | N5 | 10 | な-adjectives
+## 43 | N5 | 10 | な-adjectives | Adjectives
 needs: 41
 learn: な-adjectives behave like nouns. Add な before a noun and nothing before です.
 - きれい | kirei | pretty, clean
@@ -66,7 +66,7 @@ understand: きれい and 嫌い end in い but are な-adjectives, so it's き�
 ? How do you join きれい and 静か? | きれいで静か | きれくて静か | きれいな静か | きれいと静か
 apply: Describe a person using a な-adjective. | 田中さんは親切な人です。 | tanaka san wa shinsetsu na hito desu. | Mr. Tanaka is a kind person.
 
-## 44 | N5 | 12 | Negating adjectives
+## 44 | N5 | 12 | Negating adjectives | Adjectives
 needs: 42, 43
 learn: For い-adjectives, change い to くない. For な-adjectives, add じゃない.
 - 高くないです。 | takaku nai desu. | It's not expensive.
@@ -82,7 +82,7 @@ understand: Never say 高いじゃない for "not expensive": the い itself has
 ? What is the negative of 元気です? | 元気じゃないです | 元気くないです | 元くないです | 元気ないです
 apply: Say something nearby is not expensive. | このペンは高くないです。 | kono pen wa takaku nai desu. | This pen isn't expensive.
 
-## 45 | N5 | 12 | Past-tense adjectives
+## 45 | N5 | 12 | Past-tense adjectives | Adjectives
 needs: 44
 learn: For い-adjectives, change い to かった. For な-adjectives, use でした.
 - 高かったです。 | takakatta desu. | It was expensive.
@@ -98,7 +98,7 @@ understand: The tense lives inside the い-adjective, so です stays the same: 
 ? What is the past negative of 高い? | 高くなかった | 高いじゃなかった | 高かったない | 高くないでした
 apply: Say how your last weekend was. | 週末は楽しかったです。 | shuumatsu wa tanoshikatta desu. | The weekend was fun.
 
-## 46 | N5 | 12 | Describing people
+## 46 | N5 | 12 | Describing people | Adjectives
 needs: 42
 learn: To describe looks, Japanese often says "as for this person, the hair is long": 人は + part が + adjective.
 - 背が高いです。 | se ga takai desu. | He's tall.
@@ -114,7 +114,7 @@ understand: Set phrases do a lot here: 背が高い (tall), 背が低い (short)
 ? What does 頭がいい mean? | smart | good-looking | big-headed | healthy
 apply: Describe a family member with two details. | 兄は背が高くて、髪が短いです。 | ani wa se ga takakute, kami ga mijikai desu. | My older brother is tall and has short hair.
 
-## 47 | N5 | 10 | Describing objects
+## 47 | N5 | 10 | Describing objects | Adjectives
 needs: 42
 learn: Use opposites in pairs. They are easier to remember together.
 - 重い | omoi | heavy
@@ -132,7 +132,7 @@ understand: どんな asks "what kind of?" and is always followed by a noun. Whe
 ? What does どんな ask? | What kind of | How many | Which one | Whose
 apply: Describe your phone or bag. | 私のかばんは黒くて軽いです。 | watashi no kaban wa kurokute karui desu. | My bag is black and light.
 
-## 48 | N5 | 10 | Colors
+## 48 | N5 | 10 | Colors | Vocabulary
 learn: Four colors are い-adjectives. The rest are nouns that need の before another noun.
 - 赤い | akai | red
 - 青い | aoi | blue
@@ -150,7 +150,7 @@ understand: As plain nouns, drop the い: 赤, 青, 白, 黒. 黄色い and 茶�
 ? What color is a 青信号? | green | blue | red | yellow
 apply: Say what color something you're wearing is. | 私の靴は白いです。 | watashi no kutsu wa shiroi desu. | My shoes are white.
 
-## 49 | N5 | 10 | Shapes, sizes, and measurements
+## 49 | N5 | 10 | Shapes, sizes, and measurements | Vocabulary
 needs: 3
 learn: Ask about size with どのくらい. Metric units are borrowed from English and French.
 - 丸い | marui | round
@@ -169,7 +169,7 @@ understand: キロ can mean kilometers or kilograms, and the sentence tells you 
 ? What can キロ mean? | Kilometers or kilograms | Only kilometers | Only kilograms | Kilobytes only
 apply: Say how tall you are. | 身長は百六十五センチです。 | shinchou wa hyaku rokujuu go senchi desu. | I'm 165 centimeters tall.
 
-## 50 | N5 | 12 | Basic family vocabulary
+## 50 | N5 | 12 | Basic family vocabulary | Vocabulary
 learn: Japanese has two sets of family words: a plain one for your own family, and a polite one for other people's.
 - 父 | chichi | my father
 - 母 | haha | my mother
@@ -187,7 +187,7 @@ understand: Age matters: there is no plain word for "brother" or "sister", only 
 ? What does 妹 mean? | younger sister | older sister | daughter | aunt
 apply: Introduce one family member from a photo. | これは私の妹です。 | kore wa watashi no imouto desu. | This is my younger sister.
 
-## 51 | N5 | 12 | Talking about your family
+## 51 | N5 | 12 | Talking about your family | Vocabulary
 needs: 5, 50
 learn: Use います for family members, with the people counter: 兄が一人います.
 - 何人家族ですか。 | nannin kazoku desu ka. | How many people are in your family?
@@ -203,7 +203,7 @@ understand: Remember います, not あります, because family members are ali
 ? What does ご家族 mean? | your family (polite) | my family | a large family | relatives
 apply: Write two sentences about your family. | 五人家族です。弟が二人います。 | gonin kazoku desu. otouto ga futari imasu. | We're a family of five. I have two younger brothers.
 
-## 52 | N5 | 10 | Occupations and jobs
+## 52 | N5 | 10 | Occupations and jobs | Vocabulary
 learn: Ask with お仕事は何ですか. Many jobs end in 員, 者 or 師.
 - 会社員 | kaishain | office worker
 - 先生 | sensei | teacher
@@ -220,7 +220,7 @@ understand: 先生 is a title of respect, so call yourself 教師 instead. Docto
 ? Which particle goes in 病院___働いています? | で | に | が | の
 apply: Say what you do, or what you want to become. | 私は学生です。エンジニアになりたいです。 | watashi wa gakusei desu. enjinia ni naritai desu. | I'm a student. I want to become an engineer.
 
-## 53 | N5 | 10 | Countries and nationalities
+## 53 | N5 | 10 | Countries and nationalities | Vocabulary
 learn: Add 人 (jin) to a country for the nationality.
 - 日本 | nihon | Japan
 - 日本人 | nihonjin | Japanese person
@@ -237,7 +237,7 @@ understand: Here 人 is read jin, not nin or hito. Most country names are in kat
 ? Which country is イギリス? | the United Kingdom | Israel | Italy | Greece
 apply: Say where you are from. | アメリカから来ました。 | amerika kara kimashita. | I'm from America.
 
-## 54 | N5 | 10 | Languages and speaking abilities
+## 54 | N5 | 10 | Languages and speaking abilities | Vocabulary
 needs: 53
 learn: Add 語 (go) to a country for its language. English is the exception: 英語.
 - 日本語 | nihongo | Japanese (language)
@@ -254,7 +254,7 @@ understand: わかります and できます take が, but 話します takes �
 ? How do people usually reply to 日本語が上手ですね? | まだまだです | はい、上手です | ごめんなさい | そうですか、さようなら
 apply: Say which languages you speak and how well. | 英語を話します。日本語も少しできます。 | eigo o hanashimasu. nihongo mo sukoshi dekimasu. | I speak English. I can also speak a little Japanese.
 
-## 55 | N5 | 10 | School and university vocabulary
+## 55 | N5 | 10 | School and university vocabulary | Vocabulary
 learn: School words are built from 学 (study) and 校 (school).
 - 学校 | gakkou | school
 - 小学校 | shougakkou | elementary school
@@ -272,7 +272,7 @@ understand: Add 生 to a school to get its students: 大学生, 高校生. Your 
 ? When does the Japanese school year begin? | April | September | January | August
 apply: Say what you study, or studied. | 高校で日本語を勉強しました。 | koukou de nihongo o benkyou shimashita. | I studied Japanese in high school.
 
-## 56 | N5 | 10 | Basic locations and places
+## 56 | N5 | 10 | Basic locations and places | Vocabulary
 learn: These are the places you will ask about most.
 - 駅 | eki | station
 - 病院 | byouin | hospital
@@ -289,7 +289,7 @@ understand: Add 屋 to a product for the shop that sells it: 本屋 (books), パ
 ? What is 病院? | A hospital | A hair salon | A pharmacy | A hotel
 apply: Say what is near your home. | 家の近くに公園があります。 | ie no chikaku ni kouen ga arimasu. | There is a park near my home.
 
-## 57 | N5 | 10 | Expressing existence with ある
+## 57 | N5 | 10 | Expressing existence with ある | Grammar
 needs: 23, 29
 learn: ある (polite あります) says that something not alive exists. Pattern: place に thing が あります.
 - 机の上に本が{あります/います}。 | tsukue no ue ni hon ga arimasu. {arimasu/imasu} | There is a book on the desk.
@@ -304,7 +304,7 @@ understand: ある covers "there is" and "I have". It also works for events, lik
 ? What is the plain negative of ある? | ない | あらない | いない | あるない
 apply: Say what is on your desk. | 机の上にパソコンがあります。 | tsukue no ue ni pasokon ga arimasu. | There is a computer on my desk.
 
-## 58 | N5 | 10 | Expressing existence with いる
+## 58 | N5 | 10 | Expressing existence with いる | Grammar
 needs: 57
 learn: いる (polite います) says that a living thing that can move exists: people and animals.
 - 公園に子供が{います/あります}。 | kouen ni kodomo ga imasu. {imasu/arimasu} | There are children in the park.
@@ -319,7 +319,7 @@ understand: To say where someone is, make them the topic: 父は家にいます.
 ? How do you say "Nobody is here"? | 誰もいません | 誰がいません | 誰もありません | 誰かいます
 apply: Say who is at home right now. | 母と弟が家にいます。 | haha to otouto ga ie ni imasu. | My mother and younger brother are at home.
 
-## 59 | N5 | 10 | ある vs. いる
+## 59 | N5 | 10 | ある vs. いる | Grammar
 needs: 57, 58
 learn: Ask one question: can it move by itself? If yes, use いる. If not, use ある.
 - 木が{あります/います}。 | ki ga arimasu. {arimasu/imasu} | There is a tree.
@@ -334,7 +334,7 @@ understand: Plants are alive but don't move, so they take ある. A fish in the 
 ? Fish for sale at a market: which verb? | あります | います | します | です
 apply: Say one thing you have and one person or animal you have. | 車があります。猫もいます。 | kuruma ga arimasu. neko mo imasu. | I have a car. I also have a cat.
 
-## 60 | N5 | 15 | Describing your surroundings
+## 60 | N5 | 15 | Describing your surroundings | Vocabulary
 needs: 59
 learn: Position words are nouns, joined with の: 机の上, the top of the desk.
 - 上 | ue | on, above

@@ -1,7 +1,7 @@
 // Phase 9 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 9 | Upper intermediate | Advanced grammar and comprehension | The focus shifts to how Japanese is really used when things get complicated.
 
-## 161 | N4 | 12 | Passive form
+## 161 | N4 | 12 | Passive form | Verbs
 needs: 62
 learn: The passive says something is done to someone. Ru-verbs: る becomes られる. U-verbs: the last "u" becomes "a" plus れる.
 - 食べられる | taberareru | be eaten
@@ -29,7 +29,7 @@ understand: The one who does it takes に. For things made or discovered by some
 ? Which particle marks who did it? | に | を | が | で
 apply: Say something a teacher or parent told you. | 母に早く寝なさいと言われました。 | haha ni hayaku ne nasai to iwaremashita. | I was told by my mother to go to bed early.
 
-## 162 | N3 | 12 | Understanding passive sentences
+## 162 | N3 | 12 | Understanding passive sentences | Verbs
 needs: 161
 learn: Japanese also has a "suffering" passive: something happened, and it bothered you, even if it wasn't done to you directly.
 - 雨に降られました。 | ame ni furaremashita. | I got caught in the rain.
@@ -44,7 +44,7 @@ understand: English would say "my wallet was stolen", but Japanese makes you the
 ? Which is the natural way to say "My bag was stolen"? | かばんを盗まれました | かばんが盗みました | 私のかばんは盗ませました | かばんに盗まれました
 apply: Say something annoying that happened to you. | 電車で隣の人に寝られて、困りました。 | densha de tonari no hito ni nerarete, komarimashita. | The person next to me on the train fell asleep on me, and it was awkward.
 
-## 163 | N4 | 12 | Causative form
+## 163 | N4 | 12 | Causative form | Verbs
 needs: 62
 learn: The causative means "make" or "let" someone do something. Ru-verbs: る becomes させる. U-verbs: the last "u" becomes "a" plus せる.
 - 食べさせる | tabesaseru | make / let someone eat
@@ -60,7 +60,7 @@ understand: The same form covers "make" and "let", so context decides. With て�
 ? What does 休ませてください mean? | Please let me take a day off | Please rest | Please make him rest | I was made to rest
 apply: Offer to pay politely. | 今日は私に払わせてください。 | kyou wa watashi ni harawasete kudasai. | Please let me pay today.
 
-## 164 | N3 | 12 | Causative-passive form
+## 164 | N3 | 12 | Causative-passive form | Verbs
 needs: 161, 163
 learn: Put the two together for "be made to do", something you didn't want to do.
 - 食べさせられる | tabesaserareru | be made to eat
@@ -76,7 +76,7 @@ understand: U-verbs usually shorten: 待たせられる becomes 待たされる.
 ? What does 考えさせられる映画 mean? | A film that makes you think | A film I was forced to see | A film I'm making | A film I thought about making
 apply: Say something you were made to do as a child. | 子供のとき、ピアノを習わされました。 | kodomo no toki, piano o narawasaremashita. | I was made to learn the piano as a child.
 
-## 165 | N4 | 12 | Transitive vs. intransitive verbs
+## 165 | N4 | 12 | Transitive vs. intransitive verbs | Verbs
 learn: Many verbs come in pairs. A transitive verb needs someone to do it and takes を. An intransitive verb happens by itself and takes が.
 - ドアを開ける。 | doa o akeru. | I open the door.
 - ドアが開く。 | doa ga aku. | The door opens.
@@ -91,7 +91,7 @@ understand: Japanese often prefers the intransitive, describing what happened an
 ? Which sounds less like blaming someone? | コップが割れました | コップを割りました | あなたがコップを割りました | コップを割りましたね
 apply: Describe a door both ways. | 私がドアを閉めました。ドアが閉まりました。 | watashi ga doa o shimemashita. doa ga shimarimashita. | I closed the door. The door closed.
 
-## 166 | N3 | 12 | Verb pairs and their differences
+## 166 | N3 | 12 | Verb pairs and their differences | Verbs
 needs: 165
 learn: These patterns help you guess. Verbs ending in す are always transitive, and many -aru verbs are intransitive partners of -eru verbs.
 - 出す | dasu | to take out (transitive)
@@ -110,7 +110,7 @@ understand: Intransitive plus ている shows the state: 開いている, it's o
 ? What does ビールが冷やしてある suggest? | Someone chilled it on purpose | It got cold by itself | It isn't cold | It should be chilled
 apply: Describe two things in your room with ている and てある. | 窓が開いています。机の上に花が置いてあります。 | mado ga aite imasu. tsukue no ue ni hana ga oite arimasu. | The window is open. Flowers have been placed on the desk.
 
-## 167 | N4 | 15 | Honorific language (尊敬語)
+## 167 | N4 | 15 | Honorific language (尊敬語) | Politeness
 learn: Honorific language raises the other person's actions. Some verbs have special forms, and the rest use お + stem + になる.
 - いらっしゃる | irassharu | go, come, be (honorific)
 - 召し上がる | meshiagaru | eat, drink (honorific)
@@ -126,7 +126,7 @@ understand: Never use honorifics for yourself or your own family when talking to
 ? Who do you use 尊敬語 for? | The other person | Yourself | Your own mother, to outsiders | Your pets
 apply: Ask your teacher politely if they have read a book. | 先生、この本をお読みになりましたか。 | sensei, kono hon o oyomi ni narimashita ka. | Professor, have you read this book?
 
-## 168 | N4 | 15 | Humble language (謙譲語)
+## 168 | N4 | 15 | Humble language (謙譲語) | Politeness
 needs: 167
 learn: Humble language lowers your own actions to show respect. Use special verbs, or お + stem + する.
 - 参る | mairu | go, come (humble)
@@ -143,7 +143,7 @@ understand: Ask who is acting. If it's them, raise it (いらっしゃる). If i
 ? What is the humble form of 見る? | 拝見する | ご覧になる | 見られる | お見せになる
 apply: Introduce yourself humbly in a business setting. | はじめまして。スミスと申します。どうぞよろしくお願いいたします。 | hajimemashite. sumisu to moushimasu. douzo yoroshiku onegai itashimasu. | How do you do. My name is Smith. It's a pleasure to meet you.
 
-## 169 | N4 | 10 | Polite language (丁寧語)
+## 169 | N4 | 10 | Polite language (丁寧語) | Politeness
 needs: 167
 learn: 丁寧語 is politeness toward the listener: です, ます and the more formal ございます. It doesn't raise or lower anyone.
 - トイレは二階にございます。 | toire wa nikai ni gozaimasu. | The restroom is on the second floor.
@@ -159,7 +159,7 @@ understand: Formal Japanese also swaps vocabulary: 今日 becomes 本日, ちょ
 ? Which prefix goes with 連絡? | ご | お | み | さ
 apply: Tell a customer where something is, formally. | お手洗いはあちらにございます。 | otearai wa achira ni gozaimasu. | The restroom is over there.
 
-## 170 | N3 | 12 | Understanding Japanese politeness levels
+## 170 | N3 | 12 | Understanding Japanese politeness levels | Politeness
 needs: 167, 168, 169
 review: 167-169
 learn: Choosing a level depends on two questions: is this person above me, and are they inside or outside my group?
@@ -176,7 +176,7 @@ understand: The common mistakes are using respectful verbs for yourself, doublin
 ? What is wrong with 私が召し上がります? | It uses an honorific for yourself | It is too casual | The particle is wrong | Nothing
 apply: Say "I'll go" to a friend, a coworker and a client. | 行くよ。行きます。参ります。 | iku yo. ikimasu. mairimasu. | I'll go. (friend) I'll go. (coworker) I will go. (client)
 
-## 171 | N3 | 12 | Advanced conjunctions
+## 171 | N3 | 12 | Advanced conjunctions | Grammar
 needs: 93
 learn: These link sentences in writing and careful speech, showing exactly how ideas relate.
 - そのため | sono tame | for that reason
@@ -193,7 +193,7 @@ understand: しかし is a plain contrast, but ところが promises a surprise,
 ? Which one restates the same thing? | つまり | 一方 | ところが | さて
 apply: Write two sentences joined with ところが. | 駅まで走った。ところが、電車はもう出ていた。 | eki made hashitta. tokoro ga, densha wa mou dete ita. | I ran to the station. However, the train had already left.
 
-## 172 | N3 | 12 | Advanced sentence connectors
+## 172 | N3 | 12 | Advanced sentence connectors | Grammar
 needs: 171
 learn: These join two halves of one sentence and add a shade of meaning.
 - おかげで | okage de | thanks to (good result)
@@ -210,7 +210,7 @@ understand: All of these follow the plain form, or noun plus の. おかげで a
 ? What does 会うたびに mean? | every time we meet | instead of meeting | before we meet | because we met
 apply: Thank someone for a result, using おかげで. | 皆さんのおかげで、日本語が上手になりました。 | minasan no okage de, nihongo ga jouzu ni narimashita. | Thanks to all of you, my Japanese has improved.
 
-## 173 | N3 | 12 | Expressing assumptions and conditions
+## 173 | N3 | 12 | Expressing assumptions and conditions | Grammar
 needs: 120
 learn: Go beyond "if": suppose, as long as, unless, even if.
 - もし宝くじが当たったら、家を買いたい。 | moshi takarakuji ga atattara, ie o kaitai. | If I won the lottery, I'd want to buy a house.
@@ -225,7 +225,7 @@ understand: もし warns that an "if" is coming, and たとえ that an "even if"
 ? What does たとえ pair with? | ても | たら | と | ば
 apply: Say something you'd do even if it were difficult. | たとえ難しくても、最後まで続けます。 | tatoe muzukashikute mo, saigo made tsuzukemasu. | Even if it's difficult, I'll keep going to the end.
 
-## 174 | N3 | 12 | Expressing concession and contradiction
+## 174 | N3 | 12 | Expressing concession and contradiction | Grammar
 needs: 150
 learn: Admit one thing, then say another. These range from neutral to critical.
 - 高いけれども、買います。 | takai keredomo, kaimasu. | It's expensive, but I'll buy it.
@@ -240,7 +240,7 @@ understand: くせに is のに with criticism, so don't aim it at a superior. �
 ? What does どんなに疲れていても mean? | No matter how tired I am | Because I'm tired | How tired are you? | I'm not tired at all
 apply: Say something that didn't work out despite your effort. | 早く起きたものの、電車に遅れてしまいました。 | hayaku okita mono no, densha ni okurete shimaimashita. | I got up early, but I still missed the train.
 
-## 175 | N3 | 12 | Advanced comparisons and emphasis
+## 175 | N3 | 12 | Advanced comparisons and emphasis | Grammar
 needs: 94, 95
 learn: Highlight what matters: "precisely", "even", "nothing as... as".
 - 今日こそ勉強します。 | kyou koso benkyou shimasu. | Today, for sure, I'll study.
@@ -256,7 +256,7 @@ understand: A number plus も says "that much!", and a number plus しか says "
 ? What does 時間さえあれば mean? | if only I had time | even though I have time | I only have time | every time
 apply: Say what is most important to you, using ほど. | 家族ほど大切なものはありません。 | kazoku hodo taisetsu na mono wa arimasen. | Nothing is as important as family.
 
-## 176 | N3 | 12 | Idiomatic expressions and common sayings
+## 176 | N3 | 12 | Idiomatic expressions and common sayings | Vocabulary
 learn: Many idioms use body parts, and you can't guess them from the words alone.
 - 顔が広い | kao ga hiroi | to know a lot of people
 - 口が軽い | kuchi ga karui | to be bad at keeping secrets
@@ -273,7 +273,7 @@ understand: 気 alone appears in dozens of phrases: 気にする (worry about), 
 ? You're so busy you'd take help from anyone. Which one? | 猫の手も借りたい | 頭に来る | 耳が痛い | 気が合う
 apply: Describe someone with an idiom. | 父は顔が広くて、どこでも友達がいます。 | chichi wa kao ga hirokute, doko demo tomodachi ga imasu. | My father knows everyone and has friends everywhere.
 
-## 177 | N3 | 10 | Japanese slang and casual expressions
+## 177 | N3 | 10 | Japanese slang and casual expressions | Vocabulary
 needs: 102
 learn: You'll hear these with friends and online. Understand them all, but use them only with people you know well.
 - やばい | yabai | awful / amazing
@@ -292,7 +292,7 @@ understand: やばい swings from terrible to fantastic, so listen to the tone. 
 ? What does 笑 or 草 mean online? | lol | sorry | thanks | good night
 apply: Text a friend that something was really fun. | 昨日、めっちゃ楽しかった！ | kinou, meccha tanoshikatta! | Yesterday was so much fun!
 
-## 178 | N2 | 12 | Understanding implied meaning and context
+## 178 | N2 | 12 | Understanding implied meaning and context | Conversation
 learn: In Japanese, the real message is often what isn't said. Learn to hear a polite "no".
 - ちょっと… | chotto | That's a bit... (no)
 - 考えておきます。 | kangaete okimasu. | I'll think about it. (probably no)
@@ -308,7 +308,7 @@ understand: 本音 is what someone really feels, and 建前 is what they say in 
 ? What does 空気を読む mean? | to sense the mood | to breathe deeply | to read aloud | to check the weather
 apply: Decline an invitation indirectly. | すみません、その日はちょっと…。また誘ってください。 | sumimasen, sono hi wa chotto. mata sasotte kudasai. | Sorry, that day is a bit... Please invite me again.
 
-## 179 | N3 | 15 | Reading longer Japanese passages
+## 179 | N3 | 15 | Reading longer Japanese passages | Reading
 needs: 113
 learn: Read the passage below line by line. First get the main idea, then look up what you missed.
 - 去年の春、私は初めて一人で旅行をした。 | kyonen no haru, watashi wa hajimete hitori de ryokou o shita. | Last spring, I traveled alone for the first time.
@@ -323,7 +323,7 @@ understand: Read in this order: find the verb at the end, find its subject, then
 ? What stayed with the writer most? | People's kindness | The sea | The rain | The food
 apply: Summarize the passage in one sentence. | 一人で旅行をして、知らない人の優しさに感動した話です。 | hitori de ryokou o shite, shiranai hito no yasashisa ni kandou shita hanashi desu. | It's a story about traveling alone and being moved by a stranger's kindness.
 
-## 180 | N3 | 20 | Upper-intermediate comprehension assessment
+## 180 | N3 | 20 | Upper-intermediate comprehension assessment | Review
 review: 141-179
 learn: Read this short notice and email the way you'd meet them in real life.
 - お客様各位 | okyaku sama kakui | To all customers

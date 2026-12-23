@@ -1,7 +1,7 @@
 // Phase 2 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 2 | Beginner | Your first Japanese sentences | Now you move from memorizing words to building sentences. Particles do most of the work.
 
-## 21 | N5 | 12 | Japanese sentence structure (Subject–Object–Verb)
+## 21 | N5 | 12 | Japanese sentence structure (Subject–Object–Verb) | Grammar
 learn: English says "I eat sushi". Japanese says "I sushi eat". The verb always comes last.
 - 私は寿司を食べます。 | watashi wa sushi o tabemasu. | I eat sushi.
 - 田中さんは本を読みます。 | tanaka san wa hon o yomimasu. | Mr. Tanaka reads books.
@@ -27,7 +27,7 @@ understand: Small words called particles mark each part's job, so the order befo
 ? What tells you the job of each word? | Particles | Word order | Capital letters | Spaces
 apply: Write "I drink coffee" in Japanese order. | 私はコーヒーを飲みます。 | watashi wa koohii o nomimasu. | I drink coffee.
 
-## 22 | N5 | 12 | The particle は
+## 22 | N5 | 12 | The particle は | Particles
 learn: は marks the topic, what the sentence is about. As a particle it is written は but said "wa".
 - 私{は/を/に}学生です。 | watashi wa gakusei desu. {wa/o/ni} | I am a student.
 - 今日{は/の/で}月曜日です。 | kyou wa getsuyoubi desu. {wa/no/de} | Today is Monday.
@@ -41,7 +41,7 @@ understand: Think of は as "as for". 今日は月曜日です is "as for today,
 ? What does は mark? | The topic | The object | The place | A question
 apply: Introduce yourself with は. | 私はマイクです。 | watashi wa maiku desu. | I am Mike.
 
-## 23 | N5 | 12 | The particle が
+## 23 | N5 | 12 | The particle が | Particles
 learn: が marks the subject, the one that does or is something. It points at new or important information.
 - 雨{が/を/に}降っています。 | ame ga futte imasu. {ga/o/ni} | It's raining.
 - 猫{が/で/を}います。 | neko ga imasu. {ga/de/o} | There is a cat.
@@ -55,7 +55,7 @@ understand: Question words like 誰 and 何 take が, never は, because they as
 ? What do 好き and わかる take? | が | を | へ | と
 apply: Say that you like something. | 私は音楽が好きです。 | watashi wa ongaku ga suki desu. | I like music.
 
-## 24 | N5 | 15 | は vs. が
+## 24 | N5 | 15 | は vs. が | Particles
 needs: 23
 learn: Use は when the topic is already known and the news comes after it. Use が when the news is the subject itself.
 - 私は田中です。 | watashi wa tanaka desu. | I am Tanaka.
@@ -70,7 +70,7 @@ understand: Compare it to "a" and "the". The first mention, "there is a cat", ta
 ? You mention a cat for the first time. Which particle? | が | は | を | へ
 apply: Describe a person or animal with は and が together. | 姉は髪が長いです。 | ane wa kami ga nagai desu. | My older sister has long hair.
 
-## 25 | N5 | 12 | The particle の (possession and relationships)
+## 25 | N5 | 12 | The particle の (possession and relationships) | Particles
 learn: の connects two nouns. The first one owns or describes the second, like 's in English.
 - 私{の/は/が}本 | watashi no hon {no/wa/ga} | my book
 - 田中さんの車 | tanaka san no kuruma | Mr. Tanaka's car
@@ -85,7 +85,7 @@ understand: The main noun always comes last: 日本語の先生 is a teacher, no
 ? What does 私の mean alone? | mine | me | I am | to me
 apply: Name something that belongs to a friend. | これは友達の傘です。 | kore wa tomodachi no kasa desu. | This is my friend's umbrella.
 
-## 26 | N5 | 10 | The particle も (also / too)
+## 26 | N5 | 10 | The particle も (also / too) | Particles
 learn: も means "also" or "too". It takes the place of は, が or を.
 - 私{も/を/で}学生です。 | watashi mo gakusei desu. {mo/o/de} | I am a student too.
 - これも本です。 | kore mo hon desu. | This is a book too.
@@ -99,7 +99,7 @@ understand: Put も right after the thing that is "also". 私も寿司を食べ�
 ? What does 何も食べません mean? | I don't eat anything | I eat everything | What do you eat? | I eat too
 apply: Your friend is tired. Say you are too. | 私も疲れました。 | watashi mo tsukaremashita. | I'm tired too.
 
-## 27 | N5 | 10 | The particle か (asking questions)
+## 27 | N5 | 10 | The particle か (asking questions) | Particles
 learn: Add か to the end of a sentence and it becomes a question. Nothing else moves.
 - 学生です{か/が/の}。 | gakusei desu ka. {ka/ga/no} | Are you a student?
 - これは何ですか。 | kore wa nan desu ka. | What is this?
@@ -113,7 +113,7 @@ understand: In writing, a question ending in か normally takes a full stop, not
 ? What does か mean between two nouns? | or | and | of | also
 apply: Ask someone if they are a teacher. | 先生ですか。 | sensei desu ka. | Are you a teacher?
 
-## 28 | N5 | 12 | The particle を (direct objects)
+## 28 | N5 | 12 | The particle を (direct objects) | Particles
 learn: を marks the thing the action is done to. It is said "o".
 - パン{を/が/に}食べます。 | pan o tabemasu. {o/ga/ni} | I eat bread.
 - テレビを見ます。 | terebi o mimasu. | I watch TV.
@@ -127,7 +127,7 @@ understand: Ask "verb what?" and the answer takes を: eat what, watch what, buy
 ? Which sentence needs を? | I read a newspaper | I am a student | I like cats | I go to Tokyo
 apply: Say something you eat for breakfast. | 朝、パンを食べます。 | asa, pan o tabemasu. | I eat bread in the morning.
 
-## 29 | N5 | 12 | The particle に (destination, time, and location)
+## 29 | N5 | 12 | The particle に (destination, time, and location) | Particles
 learn: に marks a point: where you are going, when something happens, or where something is.
 - 学校{に/を/が}行きます。 | gakkou ni ikimasu. {ni/o/ga} | I go to school.
 - 七時{に/で/を}起きます。 | shichiji ni okimasu. {ni/de/o} | I get up at seven.
@@ -141,7 +141,7 @@ understand: Use に with clock times, dates and days. Skip it with words like �
 ? What do に's uses have in common? | They mark a point | They mark the topic | They ask a question | They mean "and"
 apply: Say what time you go to bed. | 十一時に寝ます。 | juu ichi ji ni nemasu. | I go to bed at eleven.
 
-## 30 | N5 | 12 | The particle で (where an action happens)
+## 30 | N5 | 12 | The particle で (where an action happens) | Particles
 learn: で marks where an action takes place, or the tool you use to do it.
 - 図書館{で/に/を}勉強します。 | toshokan de benkyou shimasu. {de/ni/o} | I study at the library.
 - レストランで食べます。 | resutoran de tabemasu. | I eat at a restaurant.
@@ -155,7 +155,7 @@ understand: に is for being somewhere and で is for doing something there. 部
 ? What else can で mark? | The tool or method | The owner | The topic | A question
 apply: Say where you study. | 家で勉強します。 | ie de benkyou shimasu. | I study at home.
 
-## 31 | N5 | 10 | The particle と (and / with)
+## 31 | N5 | 10 | The particle と (and / with) | Particles
 learn: と joins nouns like "and". After a person, it means "together with".
 - パン{と/を/で}卵 | pan to tamago {to/o/de} | bread and eggs
 - 犬と猫が好きです。 | inu to neko ga suki desu. | I like dogs and cats.
@@ -169,7 +169,7 @@ understand: と only joins nouns. You can't use it to join two sentences or verb
 ? What does や suggest? | The list isn't complete | The list is complete | Only one thing | A question
 apply: Say who you live with, or who you eat with. | 友達と昼ご飯を食べます。 | tomodachi to hirugohan o tabemasu. | I eat lunch with my friends.
 
-## 32 | N5 | 8 | The particle へ (direction)
+## 32 | N5 | 8 | The particle へ (direction) | Particles
 needs: 29
 learn: へ marks the direction you are heading. As a particle it is said "e".
 - 日本{へ/を/が}行きます。 | nihon e ikimasu. {e/o/ga} | I'm going to Japan.
@@ -184,7 +184,7 @@ understand: With movement verbs, へ and に are both correct. に stresses arri
 ? Which one can only be に, not へ? | 七時___起きます | 東京___行きます | 家___帰ります | 学校___来ます
 apply: Say where you want to go next. | 来年、日本へ行きます。 | rainen, nihon e ikimasu. | I'm going to Japan next year.
 
-## 33 | N5 | 10 | The particle から and まで (from / until)
+## 33 | N5 | 10 | The particle から and まで (from / until) | Particles
 learn: から is "from" and まで is "until" or "as far as". They work for both time and place.
 - 九時{から/まで/を}始まります。 | kuji kara hajimarimasu. {kara/made/o} | It starts at nine.
 - 五時{まで/から/を}働きます。 | go ji made hatarakimasu. {made/kara/o} | I work until five.
@@ -198,7 +198,7 @@ understand: You can use either one alone or both together. Be careful with ま�
 ? Which phrase means "from Tokyo to Osaka"? | 東京から大阪まで | 東京まで大阪から | 東京に大阪で | 東京と大阪
 apply: Say when you work or study, from and until. | 九時から三時まで勉強します。 | kuji kara san ji made benkyou shimasu. | I study from nine to three.
 
-## 34 | N5 | 10 | Basic sentence negation
+## 34 | N5 | 10 | Basic sentence negation | Grammar
 learn: To say something isn't so, change です to じゃありません. For verbs, change ます to ません.
 - 学生じゃありません。 | gakusei ja arimasen. | I'm not a student.
 - これは水じゃありません。 | kore wa mizu ja arimasen. | This isn't water.
@@ -213,7 +213,7 @@ understand: There are several polite versions of "is not". ではありません
 ? Which is the most formal? | ではありません | じゃありません | じゃないです | じゃない
 apply: Say one thing you don't eat or drink. | お酒を飲みません。 | osake o nomimasen. | I don't drink alcohol.
 
-## 35 | N5 | 12 | Asking and answering simple questions
+## 35 | N5 | 12 | Asking and answering simple questions | Grammar
 needs: 27
 learn: Question words stay where the answer would go. You swap the question word for your answer.
 - 何 | nan / nani | what
@@ -231,7 +231,7 @@ understand: Japanese answers are often short: just the new word plus です. は
 ? Where does a question word go? | Where the answer would go | Always first | Always last | After か
 apply: Ask someone where they live, then answer it yourself. | どこに住んでいますか。東京に住んでいます。 | doko ni sunde imasu ka. toukyou ni sunde imasu. | Where do you live? I live in Tokyo.
 
-## 36 | N5 | 10 | Demonstratives: これ、それ、あれ
+## 36 | N5 | 10 | Demonstratives: これ、それ、あれ | Grammar
 learn: These stand in for a thing. これ is near me, それ is near you, and あれ is far from both of us.
 - これ | kore | this one (near me)
 - それ | sore | that one (near you)
@@ -246,7 +246,7 @@ understand: The こ・そ・あ・ど pattern runs through many words: こ is he
 ? What does ど always signal? | A question | Distance | Politeness | Something near
 apply: Point at something near you and say what it is. | これは私の携帯です。 | kore wa watashi no keitai desu. | This is my phone.
 
-## 37 | N5 | 10 | この、その、あの
+## 37 | N5 | 10 | この、その、あの | Grammar
 needs: 36
 learn: この, その and あの also mean "this" and "that", but they must be followed by a noun.
 - この本 | kono hon | this book
@@ -262,7 +262,7 @@ understand: これ works alone and この needs a noun: これは高いです bu
 ? What must follow その? | A noun | A verb | は | か
 apply: Compliment something nearby, using この or その. | そのかばんはいいですね。 | sono kaban wa ii desu ne. | That's a nice bag.
 
-## 38 | N5 | 10 | ここ、そこ、あそこ (locations)
+## 38 | N5 | 10 | ここ、そこ、あそこ (locations) | Grammar
 needs: 36
 learn: Same pattern, now for places: ここ is here, そこ is there by you, あそこ is over there and どこ is where.
 - ここ | koko | here
@@ -279,7 +279,7 @@ understand: Notice the extra あ in あそこ. In shops and hotels you will hear
 ? How do you say "over there"? | あそこ | あこ | あれ | あの
 apply: Ask where the station is. | 駅はどこですか。 | eki wa doko desu ka. | Where is the station?
 
-## 39 | N5 | 12 | です and じゃありません
+## 39 | N5 | 12 | です and じゃありません | Grammar
 needs: 34
 learn: です finishes a polite sentence and means "is", "am" or "are". It has four basic forms.
 - 学生です。 | gakusei desu. | I am a student.
@@ -295,7 +295,7 @@ understand: です never changes for I, you or they. With friends, です become
 ? What is the casual form of です? | だ | ます | か | の
 apply: Say what you were like, or what you did, as a child. | 私は静かな子供でした。 | watashi wa shizuka na kodomo deshita. | I was a quiet child.
 
-## 40 | N5 | 15 | Building your first complete conversations
+## 40 | N5 | 15 | Building your first complete conversations | Conversation
 review: 21-39
 learn: Put it all together. Here is a full first meeting, one line at a time.
 - はじめまして。私はマイクです。 | hajimemashite. watashi wa maiku desu. | Nice to meet you. I'm Mike.

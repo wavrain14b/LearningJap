@@ -1,7 +1,7 @@
 // Phase 10 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 10 | Advanced | Advanced Japanese and full conversations | Beyond the textbook: precise wording, real media and real conversations.
 
-## 181 | N2 | 12 | Advanced vocabulary and word choice
+## 181 | N2 | 12 | Advanced vocabulary and word choice | Vocabulary
 learn: Everyday words often have a more precise partner built from kanji. Choosing it changes the register.
 - 始める / 開始する | hajimeru / kaishi suru | to start (everyday / formal)
 - 決める / 決定する | kimeru / kettei suru | to decide (everyday / formal)
@@ -29,7 +29,7 @@ understand: Native words (和語) feel soft and spoken, and Chinese-style words 
 ? Which is best in a chat with a friend? | 調べる | 調査する | 検討する | 実施する
 apply: Rewrite a casual sentence in formal style. | 会議を始めます。会議を開始いたします。 | kaigi o hajimemasu. kaigi o kaishi itashimasu. | I'll start the meeting. We will now commence the meeting.
 
-## 182 | N2 | 12 | Formal vs. informal written Japanese
+## 182 | N2 | 12 | Formal vs. informal written Japanese | Reading
 needs: 101
 learn: Essays, reports and news use である style, not です or ます, and avoid spoken forms.
 - これは重要な問題である。 | kore wa juuyou na mondai de aru. | This is an important problem.
@@ -45,7 +45,7 @@ understand: Pick one style and keep it for the whole text: mixing です/ます 
 ? What is the most common style mistake? | Mixing です/ます with だ/である | Using kanji | Writing short sentences | Using numbers
 apply: Turn でも、たくさんの人が来ました into written style. | しかし、多くの人が来た。 | shikashi, ooku no hito ga kita. | However, many people came.
 
-## 183 | N2 | 15 | Advanced kanji compounds and readings
+## 183 | N2 | 15 | Advanced kanji compounds and readings | Vocabulary
 learn: Most two-kanji words use on-readings. Knowing the parts lets you guess new words.
 - 経済 | keizai | economy
 - 政治 | seiji | politics
@@ -63,7 +63,7 @@ understand: Prefixes change meaning: 不 and 非 (not), 未 (not yet), 再 (agai
 ? What does 化 do in 国際化? | makes it "-ization" | makes it negative | makes it a person | makes it a place
 apply: Build three words with 的. | 国際的、経済的、個人的 | kokusaiteki, keizaiteki, kojinteki | international, economic, personal
 
-## 184 | N1 | 15 | Advanced grammar patterns
+## 184 | N1 | 15 | Advanced grammar patterns | Grammar
 learn: These appear in the N2 and N1 tests, novels and speeches. Aim to recognize them first.
 - 雨にもかかわらず、大勢の人が集まった。 | ame ni mo kakawarazu, oozei no hito ga atsumatta. | Despite the rain, a large crowd gathered.
 - 彼は歌手であると同時に、作家でもある。 | kare wa kashu de aru to douji ni, sakka demo aru. | He is a singer and at the same time a writer.
@@ -78,7 +78,7 @@ understand: Many of these are old forms that survived in set patterns: なくし
 ? What does 努力なくして mean? | without effort | because of effort | in spite of effort | as soon as you try
 apply: Write a sentence with 言うまでもなく. | 言うまでもなく、毎日の練習が大切だ。 | iu made mo naku, mainichi no renshuu ga taisetsu da. | It goes without saying that daily practice is important.
 
-## 185 | N2 | 15 | Nuance and subtle differences between expressions
+## 185 | N2 | 15 | Nuance and subtle differences between expressions | Vocabulary
 learn: Words that share one English translation often split by feeling, source or formality.
 - 楽しい | tanoshii | fun (the experience)
 - 嬉しい | ureshii | happy (your feeling right now)
@@ -96,7 +96,7 @@ understand: For guesses, よう and みたい come from your own senses and ら�
 ? Which one relies on what others said? | らしい | ようだ | みたいだ | そうに見える
 apply: Use 楽しい and 嬉しい in two sentences. | 旅行は楽しかったです。友達に会えて嬉しかったです。 | ryokou wa tanoshikatta desu. tomodachi ni aete ureshikatta desu. | The trip was fun. I was happy to see my friends.
 
-## 186 | N2 | 15 | Understanding Japanese news
+## 186 | N2 | 15 | Understanding Japanese news | Reading
 needs: 162
 learn: News has its own style: passive verbs, である or る endings, and headlines with the grammar stripped out.
 - 首相、来月訪米へ | shushou, raigetsu houbei e | Prime minister to visit the US next month (headline)
@@ -113,7 +113,7 @@ understand: Headlines drop particles and verbs: へ at the end means "is going t
 ? What does と見られています tell you? | It is believed, but not confirmed | It was seen on TV | It is false | It is certain
 apply: Write a one-line news report about something local. | 昨日、市内で新しい図書館が開館しました。 | kinou, shinai de atarashii toshokan ga kaikan shimashita. | A new library opened in the city yesterday.
 
-## 187 | N2 | 15 | Reading articles and editorials
+## 187 | N2 | 15 | Reading articles and editorials | Reading
 needs: 182
 learn: Editorials usually go from situation, to problem, to opinion. Signal words show you where you are.
 - 近年、働き方が大きく変わっている。 | kinnen, hatarakikata ga ookiku kawatte iru. | In recent years, the way people work has been changing greatly.
@@ -129,7 +129,7 @@ understand: 確かに〜しかし〜 is the key structure: the writer admits one
 ? What does ではないだろうか express? | The writer's opinion | A real question | A negative fact | Someone else's words
 apply: Write two sentences using 確かに and しかし. | 確かに、都会は便利だ。しかし、静かな時間が少ない。 | tashika ni, tokai wa benri da. shikashi, shizuka na jikan ga sukunai. | Certainly, the city is convenient. However, there is little quiet time.
 
-## 188 | N1 | 15 | Understanding abstract and technical topics
+## 188 | N1 | 15 | Understanding abstract and technical topics | Reading
 needs: 183
 learn: Technical texts define a term, then use it. Learn the phrases that introduce definitions, causes and results.
 - 人工知能とは、人間のように考える技術のことである。 | jinkou chinou to wa, ningen no you ni kangaeru gijutsu no koto de aru. | Artificial intelligence is technology that thinks like a human.
@@ -146,7 +146,7 @@ understand: とは〜のことである gives a definition. When you meet a long
 ? What does Xとは signal? | A definition of X | The opposite of X | A comparison with X | The end of X
 apply: Define a word in Japanese using とは. | 辞書とは、言葉の意味を調べるための本のことである。 | jisho to wa, kotoba no imi o shiraberu tame no hon no koto de aru. | A dictionary is a book for looking up the meanings of words.
 
-## 189 | N2 | 15 | Expressing complex opinions
+## 189 | N2 | 15 | Expressing complex opinions | Conversation
 needs: 159
 learn: Show how sure you are and leave room for others. Strong opinions sound better with soft endings.
 - 私としては、反対です。 | watashi to shite wa, hantai desu. | For my part, I'm against it.
@@ -161,7 +161,7 @@ understand: わけではない ("it's not that") corrects an assumption, and と
 ? What does どちらかと言えば express? | A slight leaning | A strong refusal | A question of place | An apology
 apply: Give a balanced opinion on social media. | 便利だと思いますが、必ずしもいいことばかりではないのではないでしょうか。 | benri da to omoimasu ga, kanarazu shimo ii koto bakari de wa nai no de wa nai deshou ka. | I think it's convenient, but isn't it true that it's not all good?
 
-## 190 | N1 | 15 | Debating and defending an argument
+## 190 | N1 | 15 | Debating and defending an argument | Conversation
 needs: 189
 learn: A good argument has a claim, reasons, evidence and an answer to the other side.
 - 私は、この案に賛成です。 | watashi wa, kono an ni sansei desu. | I am in favor of this proposal.
@@ -177,7 +177,7 @@ understand: Acknowledge before you attack: おっしゃることはわかりま�
 ? What does 仮に〜としても do? | Accepts a point for argument's sake | Ends the debate | Asks for evidence | Changes the topic
 apply: Argue for or against homework, with one reason. | 私は宿題に賛成です。なぜなら、復習することで、覚えやすくなるからです。 | watashi wa shukudai ni sansei desu. naze nara, fukushuu suru koto de, oboeyasuku naru kara desu. | I'm in favor of homework, because reviewing makes it easier to remember.
 
-## 191 | N2 | 15 | Describing events and telling stories
+## 191 | N2 | 15 | Describing events and telling stories | Conversation
 needs: 158
 learn: Good stories use sound words, vivid verbs and a change of pace.
 - 突然、電気が消えた。 | totsuzen, denki ga kieta. | Suddenly, the lights went out.
@@ -193,7 +193,7 @@ understand: Sound words are normal adult Japanese, not baby talk: ザーザー f
 ? What does 〜たとたん mean? | the moment that | a long time after | instead of | every time
 apply: Tell a scary or funny moment in three sentences. | 夜、一人で歩いていた。突然、後ろで音がした。振り向くと、小さな猫だった。 | yoru, hitori de aruite ita. totsuzen, ushiro de oto ga shita. furimuku to, chiisana neko datta. | I was walking alone at night. Suddenly there was a sound behind me. When I turned around, it was a small cat.
 
-## 192 | N3 | 10 | Natural conversation fillers and reactions
+## 192 | N3 | 10 | Natural conversation fillers and reactions | Conversation
 learn: Japanese listeners react constantly. These small sounds, called 相づち, show you're following.
 - えっと… | etto | um...
 - あの… | ano | excuse me... / um...
@@ -210,7 +210,7 @@ understand: Silence while someone talks can feel cold, so nod and add うん, �
 ? Which filler buys time to think? | えっと | へえ | 確かに | なるほど
 apply: React naturally to a friend who says they're moving to Japan. | えっ、本当？すごいね！いつ行くの？ | e, hontou? sugoi ne! itsu iku no? | What, really? That's great! When are you going?
 
-## 193 | N2 | 12 | Interrupting, clarifying, and changing topics naturally
+## 193 | N2 | 12 | Interrupting, clarifying, and changing topics naturally | Conversation
 needs: 192
 learn: Signal what you're about to do, and it won't feel rude.
 - お話し中すみません。 | ohanashichuu sumimasen. | Sorry to interrupt.
@@ -226,7 +226,7 @@ understand: ところで starts a new topic, そういえば follows a memory th
 ? How do you confirm what you heard? | 三時ということですね。 | 三時じゃない！ | 三時は何？ | 三時をください。
 apply: Change the subject politely to a trip you want to plan. | 話は変わりますが、来月、一緒に旅行しませんか。 | hanashi wa kawarimasu ga, raigetsu, issho ni ryokou shimasen ka. | To change the subject, would you like to take a trip together next month?
 
-## 194 | N3 | 12 | Telephone conversations
+## 194 | N3 | 12 | Telephone conversations | Conversation
 needs: 168
 learn: Phone calls follow a script. Learn the script and they stop being scary.
 - もしもし。 | moshimoshi. | Hello?
@@ -243,7 +243,7 @@ understand: Businesses don't open with もしもし: they give the company name 
 ? How do you end a formal call? | 失礼いたします | じゃあね | もしもし | いってきます
 apply: Leave a message asking someone to call you back. | スミスと申します。お戻りになりましたら、お電話をいただけますか。 | sumisu to moushimasu. omodori ni narimashitara, odenwa o itadakemasu ka. | This is Smith. Could you have him call me when he returns?
 
-## 195 | N2 | 15 | Conversations in professional settings
+## 195 | N2 | 15 | Conversations in professional settings | Conversation
 needs: 168
 learn: Work Japanese relies on set phrases. Using the right one matters more than fancy grammar.
 - お世話になっております。 | osewa ni natte orimasu. | Thank you for your continued support. (greeting clients)
@@ -259,7 +259,7 @@ understand: Say お疲れ様です to colleagues, not ご苦労様, which goes o
 ? Who can say ご苦労様? | A superior to a subordinate | A new employee to the president | A clerk to a customer | Anyone to anyone
 apply: Reply to a client asking for a document. | 承知いたしました。本日中にお送りいたします。 | shouchi itashimashita. honjitsuchuu ni ookuri itashimasu. | Understood. I will send it by the end of today.
 
-## 196 | N3 | 12 | Social conversations and making friends
+## 196 | N3 | 12 | Social conversations and making friends | Conversation
 needs: 102
 learn: Small talk starts with something shared: the place, the weather, an event. Then find common ground.
 - よくここに来るんですか。 | yoku koko ni kuru n desu ka. | Do you come here often?
@@ -275,7 +275,7 @@ understand: Ask open questions and share a little about yourself each time, so i
 ? What does 気が合う mean? | to get along well | to be careful | to be angry | to fit in size
 apply: Invite a new acquaintance to something. | よかったら、今度一緒にコーヒーでも飲みませんか。 | yokattara, kondo issho ni koohii demo nomimasen ka. | If you like, would you want to get coffee together sometime?
 
-## 197 | N4 | 15 | Travel, restaurants, shopping, and real-world situations
+## 197 | N4 | 15 | Travel, restaurants, shopping, and real-world situations | Conversation
 learn: These get you through most situations on a trip. Say them until they're automatic.
 - 予約した{スミス/荷物/切符}です。 | yoyaku shita sumisu desu. {sumisu/nimotsu/kippu} | I'm Smith. I have a reservation.
 - この電車は京都に止まりますか。 | kono densha wa kyouto ni tomarimasu ka. | Does this train stop at Kyoto?
@@ -291,7 +291,7 @@ understand: んですが is your best tool: state the situation and stop, and pe
 ? How do you explain a problem and invite help? | 鍵が開かないんですが… | 鍵が開かない！ | 鍵を開けろ | 鍵は開きません。以上です。
 apply: Ask a shop clerk for a different color. | すみません、これの青はありますか。 | sumimasen, kore no ao wa arimasu ka. | Excuse me, do you have this in blue?
 
-## 198 | N2 | 20 | Long-form conversations and storytelling
+## 198 | N2 | 20 | Long-form conversations and storytelling | Conversation
 needs: 191, 193
 learn: To speak for a minute or more, use a frame: topic, background, what happened, how it ended, what you felt.
 - この間、面白いことがあったんです。 | kono aida, omoshiroi koto ga atta n desu. | Something funny happened the other day.
@@ -307,7 +307,7 @@ understand: んです pulls the listener in, and questions like どうしたと�
 ? What does そのまま mean? | just as it was | after that | on the way | by mistake
 apply: Tell a one-minute story about something that went wrong. | この間、旅行に行ったんです。ところが、ホテルに着いたら、予約がなかったんです。結局、友達の家に泊まりました。今思うと、いい思い出です。 | kono aida, ryokou ni itta n desu. tokoro ga, hoteru ni tsuitara, yoyaku ga nakatta n desu. kekkyoku, tomodachi no ie ni tomarimashita. ima omou to, ii omoide desu. | I went on a trip the other day. But when I got to the hotel, there was no reservation. In the end, I stayed at a friend's place. Looking back, it's a good memory.
 
-## 199 | N2 | 20 | Full Japanese conversation challenge
+## 199 | N2 | 20 | Full Japanese conversation challenge | Review
 review: 101-198
 learn: Read both parts aloud, then cover one side and answer in your own words.
 - 日本に来て、一番驚いたことは何ですか。 | nihon ni kite, ichiban odoroita koto wa nan desu ka. | What surprised you most when you came to Japan?
@@ -323,7 +323,7 @@ understand: Try it three ways: polite, casual and as a phone call. Record yourse
 ? What does ending with ればと思っています express? | A modest hope | A strict plan | A regret | A command
 apply: Answer: これから、日本語を使って何をしたいですか。 | 日本で働きながら、日本の文化をもっと知りたいと思っています。 | nihon de hatarakinagara, nihon no bunka o motto shiritai to omotte imasu. | I'd like to learn more about Japanese culture while working in Japan.
 
-## 200 | N1 | 30 | Japanese proficiency assessment: N5–N1 comprehensive review
+## 200 | N1 | 30 | Japanese proficiency assessment: N5–N1 comprehensive review | Review
 review: 1-199
 learn: You've reached the end of the core path. This test draws from all 199 lessons, from ichi to the news.
 - ここまで続けてきたことが、何よりも素晴らしい。 | koko made tsuzukete kita koto ga, nani yori mo subarashii. | That you've kept going this far is the most wonderful thing of all.

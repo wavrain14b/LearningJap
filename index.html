@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Japanese</title>
-<meta name="claude:search" content="A Japanese course and quiz app drawn as a practice notebook. 200 short lessons in ten phases can be crossed off in any order, each with examples, practice and a test. Also has hiragana, katakana and kanji typing quizzes, with 1,000 kanji and over 900 grammar points sorted by JLPT level, 750 phrases and 250 conversations. Pick single characters, whole rows or your own word cards, type the reading in each square, and right answers get a red-pen circle. Also a kana trainer, romaji quiz or Japanese flashcard game.">
+<meta name="claude:search" content="A Japanese course and quiz app drawn as a practice notebook. 200 short lessons can be searched, filtered by JLPT level and category, and crossed off. Also has kana, kanji and grammar quizzes, 1,000 kanji, 750 phrases, handwriting practice that checks each stroke, five daily exercises, a spaced repetition review of missed questions, level assessments, and a profile with XP, a streak, accuracy and achievements. Right answers get a red-pen circle. Also a kana trainer, romaji quiz or flashcard game.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1 id="title">Learning Japanese</h1>
+  <div class="cover">
+    <h1 id="title">Learning Japanese</h1>
+    <nav class="you" aria-label="Your pages">
+      <button data-tab="daily">Daily</button>
+      <button data-tab="review">Review <span id="due" class="due" hidden></span></button>
+      <button data-tab="profile">Profile</button>
+    </nav>
+  </div>
   <p id="lead">Tap anything you want to practice, then start the quiz. The box beside a row takes the whole row.</p>
 </header>
 
@@ -20,6 +27,7 @@
     <button data-tab="hiragana"><span lang="ja">あ</span> Hiragana</button>
     <button data-tab="katakana"><span lang="ja">ア</span> Katakana</button>
     <button data-tab="kanji"><span lang="ja">字</span> Kanji</button>
+    <button data-tab="draw"><span lang="ja">筆</span> Draw</button>
     <button data-tab="grammar"><span lang="ja">て</span> Grammar</button>
     <button data-tab="mine"><span lang="ja">ね</span> My cards</button>
   </div>
@@ -63,7 +71,11 @@
 <script src="lessons/phase-08.js"></script>
 <script src="lessons/phase-09.js"></script>
 <script src="lessons/phase-10.js"></script>
+<script src="progress.js"></script>
+<script src="runner.js"></script>
+<script src="draw.js"></script>
 <script src="lessons.js"></script>
+<script src="me.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

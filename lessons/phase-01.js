@@ -1,7 +1,7 @@
 // Phase 1 lessons. To change a lesson, edit the text here. To add one, copy a
 // whole lesson, from its ## line down, and give it a new number.
 //
-//   ## number | JLPT level | minutes | title
+//   ## number | JLPT level | minutes | title | category
 //   needs: lessons to do first (optional)     review: lessons the test also covers (optional)
 //   learn: the short introduction             understand: the explanation
 //   - Japanese | romaji | English             (one example per line)
@@ -13,7 +13,7 @@
 window.LESSONS = (window.LESSONS || "") + `
 # 1 | Beginner | Numbers, counting, and everyday basics | Numbers turn up in prices, times, dates and ages, so they pay off from day one.
 
-## 1 | N5 | 10 | Counting 1 through 10
+## 1 | N5 | 10 | Counting 1 through 10 | Counting
 learn: Japanese numbers are short and regular. Learn these ten and you can build every number up to 99.
 - 一 | ichi | one
 - 二 | ni | two
@@ -30,7 +30,7 @@ understand: Three numbers have a second reading. 4 is yon or shi, 7 is nana or s
 ? Why do many people avoid "shi" for 4? | It sounds the same as the word for death | It is too hard to say | It means zero | It is only used by children
 apply: Count from one to five out loud, then write it. | 一、二、三、四、五 | ichi, ni, san, yon, go | one, two, three, four, five
 
-## 2 | N5 | 10 | Counting 10 to 100
+## 2 | N5 | 10 | Counting 10 to 100 | Counting
 learn: From 11 to 99, just stack the numbers you know. 11 is "ten one" and 20 is "two ten".
 - 十一 | juuichi | 11
 - 十五 | juugo | 15
@@ -46,7 +46,7 @@ understand: Read the tens first, then the ones: 47 is four-ten-seven, yon-juu-na
 ? What number is 五十二? | 52 | 25 | 502 | 57
 apply: Write your lucky number between 11 and 99 in kanji. | 二十七 | nijuunana | 27
 
-## 3 | N5 | 15 | Counting hundreds to millions
+## 3 | N5 | 15 | Counting hundreds to millions | Counting
 learn: Big numbers use 百 (100), 千 (1,000) and 万 (10,000). After that, Japanese counts in groups of ten thousand, not a thousand.
 - 三百 | sanbyaku | 300
 - 六百 | roppyaku | 600
@@ -64,7 +64,7 @@ understand: Put the comma after four digits instead of three. 250,000 becomes 25
 ? How many ten-thousands (万) are in 250,000? | 25 | 250 | 2,500 | 5
 apply: Write the price 12,500 yen in kanji. | 一万二千五百円 | ichiman nisen gohyaku en | 12,500 yen
 
-## 4 | N5 | 10 | Japanese counters: what they are and why they exist
+## 4 | N5 | 10 | Japanese counters: what they are and why they exist | Counting
 learn: In Japanese you don't put a number straight in front of a noun. You add a counter, a small word that shows what kind of thing you are counting.
 - 紙を二枚ください。 | kami o nimai kudasai. | Two sheets of paper, please.
 - ペンが三本あります。 | pen ga sanbon arimasu. | There are three pens.
@@ -79,7 +79,7 @@ understand: English does this too: two sheets of paper, three loaves of bread. I
 ? You forgot the right counter for a cup. What can you use? | The general counter, such as 一つ | 人, as in 二人 | No number at all | 日, as in 二日
 apply: Order two of something at a cafe with the general counter. | コーヒーを二つください。 | koohii o futatsu kudasai. | Two coffees, please.
 
-## 5 | N5 | 12 | Counting people (人)
+## 5 | N5 | 12 | Counting people (人) | Counting
 needs: 4
 learn: Japanese uses the counter 人 for people. The first two are irregular, and the rest follow a pattern.
 - 一人 | hitori | one person
@@ -97,7 +97,7 @@ understand: Hitori and futari come from old native Japanese numbers, the same fa
 ? Which readings are irregular? | 一人 and 二人 | 三人 and 五人 | 五人 and 六人 | All of them
 apply: Say how many people are in your family. | 家族は五人です。 | kazoku wa gonin desu. | There are five people in my family.
 
-## 6 | N5 | 10 | Counting flat objects (枚)
+## 6 | N5 | 10 | Counting flat objects (枚) | Counting
 needs: 4
 learn: Use 枚 for thin, flat things: paper, tickets, photos, plates, shirts and slices of pizza.
 - 一枚 | ichimai | one flat thing
@@ -113,7 +113,7 @@ understand: This is the friendliest counter because nothing changes sound: it is
 ? How do you say "ten sheets"? | juumai | juppon | juunin | jukko
 apply: Ask for three tickets. | 切符を三枚ください。 | kippu o sanmai kudasai. | Three tickets, please.
 
-## 7 | N5 | 12 | Counting long objects (本)
+## 7 | N5 | 12 | Counting long objects (本) | Counting
 needs: 4
 learn: Use 本 for long, thin things: pens, bottles, umbrellas, trees, roads and even train lines.
 - 一本 | ippon | one long thing
@@ -130,7 +130,7 @@ understand: The sound of 本 shifts. It becomes pon after 1, 6, 8 and 10, and bo
 ? Which set all end in "pon"? | 1, 6, 8 and 10 | 2, 4, 5 and 7 | 3, 5 and 9 | 2, 3 and 4
 apply: Say that you have three pens. | ペンが三本あります。 | pen ga sanbon arimasu. | I have three pens.
 
-## 8 | N5 | 10 | Counting small objects (個)
+## 8 | N5 | 10 | Counting small objects (個) | Counting
 needs: 4
 learn: Use 個 for small, compact things: eggs, apples, candies, erasers and balls.
 - 一個 | ikko | one small thing
@@ -147,7 +147,7 @@ understand: Numbers 1, 6, 8 and 10 squeeze into a double k: ikko, rokko, hakko, 
 ? How do you read 六個? | rokko | rokuko | roppon | mutsuko
 apply: Ask for five eggs. | 卵を五個ください。 | tamago o goko kudasai. | Five eggs, please.
 
-## 9 | N5 | 10 | Counting animals (匹)
+## 9 | N5 | 10 | Counting animals (匹) | Counting
 needs: 7
 learn: Use 匹 for small and medium animals, fish and insects. Large animals like horses use 頭, and birds use 羽.
 - 一匹 | ippiki | one small animal
@@ -163,7 +163,7 @@ understand: It changes just like 本: piki after 1, 6, 8 and 10, and biki after 
 ? Which counter do you use for an elephant? | 頭 | 匹 | 枚 | 本
 apply: Say that you have one dog. | 犬が一匹います。 | inu ga ippiki imasu. | I have one dog.
 
-## 10 | N5 | 10 | Counting floors and buildings (階)
+## 10 | N5 | 10 | Counting floors and buildings (階) | Counting
 needs: 4
 learn: Use 階 for the floors of a building. Buildings themselves are counted with 軒 for houses and shops, or 棟 for large ones.
 - 一階 | ikkai | first floor
@@ -180,7 +180,7 @@ understand: The ground floor is 一階, as in American English. Basement floors 
 ? What does 地下一階 mean? | The first basement floor | The top floor | The first floor | One building
 apply: Say which floor your room is on. | 私の部屋は二階です。 | watashi no heya wa nikai desu. | My room is on the second floor.
 
-## 11 | N5 | 10 | Counting age (歳)
+## 11 | N5 | 10 | Counting age (歳) | Counting
 learn: Add 歳 to a number to say how old someone is.
 - 一歳 | issai | one year old
 - 五歳 | gosai | five years old
@@ -196,7 +196,7 @@ understand: Twenty is special: 二十歳 is read hatachi. To ask politely, use �
 ? Which question is more polite? | おいくつですか | 何歳ですか | 何歳？ | いくら？
 apply: Say your age. | 二十五歳です。 | nijuugosai desu. | I'm twenty-five.
 
-## 12 | N5 | 15 | Counting days and dates
+## 12 | N5 | 15 | Counting days and dates | Dates and time
 learn: The first ten days of the month have special names. After that, most days are the number plus nichi.
 - 一日 | tsuitachi | the 1st
 - 二日 | futsuka | the 2nd
@@ -216,7 +216,7 @@ understand: These words also count days, so 三日 is "the 3rd" or "three days".
 ? 一日 means "one day". How is it read? | ichinichi | tsuitachi | hitohi | futsuka
 apply: Say today's date (just the day). | 今日は二十二日です。 | kyou wa nijuuninichi desu. | Today is the 22nd.
 
-## 13 | N5 | 10 | Days of the week
+## 13 | N5 | 10 | Days of the week | Dates and time
 learn: Every day ends in 曜日. The first part is a natural element, or the sun or moon.
 - 月曜日 | getsuyoubi | Monday
 - 火曜日 | kayoubi | Tuesday
@@ -231,7 +231,7 @@ understand: The kanji give you a picture for each day: moon, fire, water, tree, 
 ? What does the 金 in 金曜日 mean? | Gold | Fire | Earth | Tree
 apply: Say what day it is tomorrow. | 明日は水曜日です。 | ashita wa suiyoubi desu. | Tomorrow is Wednesday.
 
-## 14 | N5 | 10 | Months of the year
+## 14 | N5 | 10 | Months of the year | Dates and time
 learn: Months are just the number plus 月 (gatsu). There are no names to memorize.
 - 一月 | ichigatsu | January
 - 二月 | nigatsu | February
@@ -250,7 +250,7 @@ understand: This is where the second readings matter. April is always shigatsu, 
 ? What is the difference between 三月 and 三か月? | March and three months | Three months and March | There is none | March and the 3rd
 apply: Say which month your birthday is in. | 誕生日は九月です。 | tanjoubi wa kugatsu desu. | My birthday is in September.
 
-## 15 | N5 | 12 | Telling the time
+## 15 | N5 | 12 | Telling the time | Dates and time
 learn: Add 時 (ji) to a number for the hour. For half past, add 半 (han).
 - 一時 | ichiji | one o'clock
 - 四時 | yoji | four o'clock
@@ -266,7 +266,7 @@ understand: Three hours use the less common reading: 4 is yoji, 7 is shichiji an
 ? Where does 午後 go? | Before the time | After the time | At the end of the sentence | It replaces 時
 apply: Say what time you get up. | 七時半に起きます。 | shichiji han ni okimasu. | I get up at half past seven.
 
-## 16 | N5 | 12 | Counting minutes and hours
+## 16 | N5 | 12 | Counting minutes and hours | Dates and time
 needs: 15
 learn: Minutes use 分, read fun or pun. For a length of time in hours, add 間: 時間.
 - 一分 | ippun | one minute
@@ -283,7 +283,7 @@ understand: Minutes ending in 1, 3, 4, 6, 8 and 0 use pun, and those ending in 2
 ? How do you read 十分 (10 minutes)? | juppun | juufun | toofun | juubun
 apply: Say how long your trip to school or work takes. | 三十分かかります。 | sanjuppun kakarimasu. | It takes thirty minutes.
 
-## 17 | N5 | 10 | Talking about your birthday
+## 17 | N5 | 10 | Talking about your birthday | Dates and time
 needs: 14
 learn: A date goes month first, then day, so May 3rd is 五月三日. Birthday is 誕生日.
 - 誕生日 | tanjoubi | birthday
@@ -298,7 +298,7 @@ understand: Japanese goes from big to small: year, month, day, weekday. A full d
 ? Which is polite when talking about someone else's birthday? | お誕生日 | 誕生 | 私の誕生日 | 生まれ
 apply: Say your birthday, month and day. | 誕生日は十月二十日です。 | tanjoubi wa juugatsu hatsuka desu. | My birthday is October 20th.
 
-## 18 | N5 | 12 | Prices, money, and yen
+## 18 | N5 | 12 | Prices, money, and yen | Counting
 needs: 3
 learn: Money is counted in 円, read en. Ask the price with いくらですか.
 - いくらですか。 | ikura desu ka. | How much is it?
@@ -315,7 +315,7 @@ understand: Coins come in 1, 5, 10, 50, 100 and 500 yen, and notes start at 1,00
 ? How do you say 3,800 yen? | sanzen happyakuen | sansen hachihyakuen | sanbyaku happyakuen | mitsuzen yaen
 apply: Ask how much a book costs. | この本はいくらですか。 | kono hon wa ikura desu ka. | How much is this book?
 
-## 19 | N5 | 10 | Basic ordinal numbers: first, second, third
+## 19 | N5 | 10 | Basic ordinal numbers: first, second, third | Counting
 learn: To turn a number into "first" or "second", add 番目 after the number and counter.
 - 一番目 | ichibanme | first
 - 二番目 | nibanme | second
@@ -331,7 +331,7 @@ understand: The little 目 turns any counter into an ordinal: 二人目 is the s
 ? What does 二人目 mean? | The second person | Two people | Both people | Twice
 apply: Say that something is your second time. | 日本は二回目です。 | nihon wa nikaime desu. | This is my second time in Japan.
 
-## 20 | N5 | 15 | Reviewing numbers, dates, counters, and time
+## 20 | N5 | 15 | Reviewing numbers, dates, counters, and time | Review
 review: 1-19
 learn: This checks everything from Phase 1. The practice and the test pull questions from lessons 1 to 19, so you get a new mix each time.
 - 二月十四日は金曜日です。 | nigatsu juuyokka wa kinyoubi desu. | February 14th is a Friday.

@@ -2,7 +2,11 @@
 
 A quiz app that looks like a Japanese practice notebook. Right answers get a red-pen circle.
 
-- **Lessons:** 200 short lessons in ten phases, from counting to full conversations. Each has Learn, Understand, Practice, Apply and a Mastery test. Cross them off in any order.
+- **Lessons:** 200 short lessons in ten phases, from counting to full conversations. Each has Learn, Understand, Practice, Apply and a Mastery test. Cross them off in any order. Search them, or filter by JLPT level, category and completion.
+- **Daily:** a kanji, a word, a sentence, a grammar point and a ten-question challenge. All five together take about 5 to 10 minutes.
+- **Review:** the questions you missed, lessons to refresh, and the kanji, words and grammar you struggle with. It builds a session from them each day.
+- **Draw:** trace or draw 142 kana and the 1,000 kanji. Each stroke is checked for shape, direction and order.
+- **Profile:** your XP, streak, accuracy by category, achievements, and a 30-question assessment for each level.
 - **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading. **How to remember** shows a picture and a memory cue for each kana.
 - **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
 - **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
@@ -32,6 +36,18 @@ Lessons are plain text in the `lessons` folder, one file per phase. The top of e
 
 Keep the numbers of existing lessons the same, because your crossed-off lessons are saved by number. The JLPT labels are estimates, since there is no official list.
 
+Each lesson's `##` line ends with its category, which the Category filter uses. Type a new category name there and it shows up in the filter by itself.
+
+## How progress works
+
+- **XP:** each new right answer is worth 2 XP, multiplied by your accuracy twice. Ten out of ten earns 30 XP with the perfect bonus, and five out of ten earns 3. Each card earns XP once a day.
+- **Lessons:** passing a test earns 40 XP, or 60 for 100%. Crossing a lesson off by hand earns none.
+- **Review:** a missed question comes back the same day, then after 1, 3, 7, 14, 30 and 60 days as long as you get it right. A finished lesson comes back after 7, 14, 30 and 60 days.
+- **Streak:** a day counts after five answers or one daily.
+- **Learned:** three right answers in a row.
+
+You can change all of these numbers at the top of `progress.js`. The achievements are the `badges` list in `me.js`.
+
 ## Put it online for free
 
 1. In this repository, open **Settings**, then **Pages**.
@@ -51,6 +67,11 @@ Download the files and open `index.html`. There is nothing to install.
 | `edit-me.js` | Your cards, colors and settings |
 | `lessons/` | The lessons, one file per phase |
 | `lessons.js` | How the Lessons tab works |
+| `progress.js` | XP, streak and review schedule, with the numbers you can change at the top |
+| `me.js` | The Daily, Review and Profile pages, and the achievements |
+| `draw.js` | The Draw tab and the stroke checker |
+| `strokes.js` | Stroke order for every kana and kanji |
+| `runner.js` | Asks questions one at a time for lessons, dailies and reviews |
 | `kana.js` | The kana and their accepted readings |
 | `memory.js` | The picture and memory cue for each kana. Change any you like |
 | `kanji.js` | The 1,000-kanji database: level, meaning and readings, one kanji per line |
@@ -69,6 +90,10 @@ Right answer by chrisiex1, wrong answer by lesiakower. Both were trimmed and eve
 
 Most grammar points are adapted from [Hanabira](https://hanabira.org), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Meanings were shortened or rewritten, romaji was regenerated, many examples were replaced, and about 90 points were added.
 
+## Stroke order source
+
+Stroke order comes from [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, used under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Only the stroke paths were kept, with rounded coordinates, and `strokes.js` is shared under the same license.
+
 ## Kanji sources
 
 The 1,000 kanji are every kanji on the usual N5, N4, N3 and N2 lists, plus the 21 most common N1 kanji. The JLPT publishes no official lists.
@@ -76,4 +101,4 @@ The 1,000 kanji are every kanji on the usual N5, N4, N3 and N2 lists, plus the 2
 - Readings and meanings: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) and JMdict, property of the Electronic Dictionary Research and Development Group, used under its [CC BY-SA 4.0 license](https://www.edrdg.org/edrdg/licence.html). `kanji.js` is shared under the same license.
 - Levels: Jonathan Waller's [JLPT Resources](https://www.tanos.co.uk/jlpt/), CC BY.
 
-Your crossed-off lessons, notes, weak characters and selection are saved in your own browser only.
+Your progress, notes and selection are saved in the browser you use, on that device only. Clearing the browser's site data erases them.

@@ -4,7 +4,7 @@
 // To add a phase: copy a file in lessons/, change its first # line, and add a
 // <script> line for it in index.html. Nothing in this file needs to change.
 
-window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelling, shuffle, showTop }) => {
+window.makeLessons = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner: { run, line } }) => {
   // ── Read the lesson files ─────────────────────────────────
   const problems = [], phases = [], byId = new Map();
   const cells = text => text.split("|").map(part => part.trim());
@@ -16,9 +16,9 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
       const after = name => line.slice(name.length).trim();
       if (!line) continue;
       if (line.startsWith("## ")) {
-        const [id, jlpt, minutes, title] = cells(line.slice(3));
-        lesson = { id: Number(id), jlpt, minutes, title, phase, needs: [], review: null, learn: "", understand: "", items: [], questions: [], apply: null };
-        if (!phase || !lesson.id || !title || byId.has(lesson.id)) { problems.push(`This lesson was skipped. Check that its number is new and all four parts are there: ${line}`); lesson = null; continue; }
+        const [id, jlpt, minutes, title, category = "Grammar"] = cells(line.slice(3));
+        lesson = { id: Number(id), jlpt, minutes, title, category, phase, needs: [], review: null, learn: "", understand: "", items: [], questions: [], apply: null };
+        if (!phase || !lesson.id || !title || byId.has(lesson.id)) { problems.push(`This lesson was skipped. Check that its number is new and its level, minutes and title are there: ${line}`); lesson = null; continue; }
         phase.lessons.push(lesson);
         byId.set(lesson.id, lesson);
       } else if (line.startsWith("# ")) {
@@ -43,7 +43,7 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
       } else if (line.startsWith("? ")) {
         const [ask, ...options] = cells(line.slice(2));
         if (options.length < 2) { problems.push(`This question in lesson ${lesson.id} was skipped: ${line}`); continue; }
-        lesson.questions.push({ ask, options });
+        lesson.questions.push({ ask, options, lesson });
       } else if (line.startsWith("apply:")) {
         const [task, ja, romaji, en] = cells(after("apply:"));
         lesson.apply = { task, ja, romaji, en };
@@ -55,13 +55,17 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
   // ── What you've done, saved on this device ────────────────
   const done = new Set(load("lessons-done", []));
   const best = load("lessons-best", {});       // lesson number → best test score, in percent
+  for (const id of done) if (!progress.p.lessons[id]?.last) progress.touchLesson(id);   // so its refresh date can be worked out
   const notes = load("lessons-notes", {});     // lesson number → what you wrote in Apply
   let openLesson = byId.has(load("lesson-open", null)) ? load("lesson-open", null) : null;
   let openPhases = load("phases-open", null);  // phase numbers left open
-  let level = load("lessons-level", "All");
+  const filters = { level: load("lessons-level", "All"), category: load("lessons-category", "All"), state: load("lessons-state", "All"), find: "" };
   let romajiOn = load("lessons-romaji", true) !== false;
   const nextLesson = () => all.find(l => !done.has(l.id));
-  const setDone = (id, on) => { on ? done.add(id) : done.delete(id); save("lessons-done", [...done]); };
+  const setDone = (id, on) => { on ? done.add(id) : done.delete(id); save("lessons-done", [...done]); if (on) progress.touchLesson(id); else progress.touchLesson(id, false, true); };
+  // Which kind of accuracy a lesson counts toward on your profile.
+  const AREA = { Counting: "Vocabulary", "Dates and time": "Vocabulary", Vocabulary: "Vocabulary", Adjectives: "Vocabulary", Verbs: "Vocabulary", Conversation: "Reading", Reading: "Reading" };
+  const areaOf = lesson => AREA[lesson.category] || "Grammar";
 
   // ── Small pieces ──────────────────────────────────────────
   // The numbered square. Tapping it crosses the lesson off with a red circle.
@@ -80,8 +84,6 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
     draw();
     return b;
   };
-  const line = (ja, romaji, en, tag = "div") => el(tag, { className: "turn" },
-    el("b", { lang: "ja", textContent: ja }), ...(romaji ? [el("i", { textContent: romaji })] : []), ...(en ? [el("span", { textContent: en })] : []));
 
   // ── The list of phases ────────────────────────────────────
   const drawList = root => {
@@ -99,43 +101,75 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
       ] : [el("div", {}, el("h2", { textContent: "Every lesson is crossed off" }), el("p", { textContent: "Retake lesson 200 now and then. The questions change every time." }))]));
     });
 
-    const levels = el("div", { className: "levels", role: "group" }, ...["All", "N5", "N4", "N3", "N2", "N1"].map(l => {
-      const b = el("button", { textContent: l, onclick: () => { level = l; save("lessons-level", l); draw(root); } });
-      b.setAttribute("aria-pressed", l === level);
-      return b;
-    }));
-    levels.setAttribute("aria-label", "Show lessons for a JLPT level");
+    // Filters. Typing redraws only the lessons, so the cursor stays in the box.
+    const kinds = [...new Set(all.map(l => l.category))], menu = (label, key, options) => {
+      if (!options.some(o => o[0] === filters[key])) filters[key] = "All";
+      const box = el("select", { onchange: () => { filters[key] = box.value; save("lessons-" + key, box.value); fill(); } },
+        ...options.map(([value, text]) => el("option", { value, textContent: text, selected: value === filters[key] })));
+      return { box, node: el("label", {}, el("span", { textContent: label }), box) };
+    };
+    const find = el("input", { type: "search", id: "find", value: filters.find, placeholder: "Try a word, a topic or a number", autocomplete: "off", autocapitalize: "none", spellcheck: false, oninput: () => { filters.find = find.value; fill(); } });
+    const menus = [menu("JLPT level", "level", [["All", "All"], ...["N5", "N4", "N3", "N2", "N1"].filter(l => all.some(x => x.jlpt === l)).map(l => [l, `${l} (${all.filter(x => x.jlpt === l).length})`])]),
+      menu("Category", "category", [["All", "All"], ...kinds.map(k => [k, `${k} (${all.filter(x => x.category === k).length})`])]),
+      menu("Completion", "state", [["All", "All"], ["open", "Not crossed off"], ["done", "Crossed off"], ["again", "Due for a refresh"]])];
+    const heading = el("h2"), clear = el("button", { className: "quiet", textContent: "Clear filters", onclick: () => {
+      Object.assign(filters, { level: "All", category: "All", state: "All", find: "" });
+      ["level", "category", "state"].forEach(k => save("lessons-" + k, "All"));
+      find.value = ""; menus.forEach(m => m.box.selectedIndex = 0); fill(); find.focus();
+    } });
+    const matches = l => {
+      if (filters.level !== "All" && l.jlpt !== filters.level) return false;
+      if (filters.category !== "All" && l.category !== filters.category) return false;
+      if (filters.state === "open" && done.has(l.id) || filters.state === "done" && !done.has(l.id) || filters.state === "again" && !(done.has(l.id) && progress.lessonDueIn(l.id) <= 0)) return false;
+      const q = filters.find.normalize("NFKC").trim().toLowerCase().replace(/^lesson\s+/, "");
+      return !q || (/^\d+$/.test(q) ? l.id === Number(q) : [l.title, l.category, l.learn, ...l.items.flatMap(i => [i.ja, i.en, i.romaji])].some(t => t.toLowerCase().includes(q)));
+    };
+    const hint = el("p", { className: "hint", textContent: "Tap a number to cross that lesson off, in any order. XP comes from passing its test." });
+    const list = el("div", { className: "phases" });
 
-    const blocks = phases.map(phase => {
-      const shown = phase.lessons.filter(l => level === "All" || l.jlpt === level);
-      if (!shown.length) return null;
-      const strip = el("span", { className: "strip" });
-      strip.setAttribute("aria-hidden", "true");
-      const tally = el("span", { className: "phase-tally" });
-      refreshers.push(() => {
-        strip.replaceChildren(...phase.lessons.map(l => el("span", { className: done.has(l.id) ? "on" : "" })));
-        tally.textContent = `${phase.lessons.filter(l => done.has(l.id)).length} of ${phase.lessons.length}`;
-      });
-      const box = el("details", { className: "phase", open: level !== "All" || openPhases.includes(String(phase.number)) },
-        el("summary", {}, el("span", { className: "phase-name" }, el("b", { textContent: `Phase ${phase.number}` }), el("span", { textContent: phase.title })), strip, tally),
-        el("p", { textContent: `${phase.level}. ${phase.intro}` }),
-        el("div", { className: "lesson-grid" }, ...shown.map(l => {
-          const row = el("div", { className: "lesson" });
-          const mark = () => row.classList.toggle("done", done.has(l.id));
-          row.append(stamp(l, () => { mark(); refresh(); }),
-            el("button", { className: "lesson-open", onclick: () => show(l.id) }, el("span", { textContent: l.title }), el("small", { textContent: l.jlpt })));
-          mark();
-          return row;
-        })));
-      box.addEventListener("toggle", () => {
-        if (level !== "All") return;
-        openPhases = openPhases.filter(n => n !== String(phase.number)).concat(box.open ? String(phase.number) : []);
-        save("phases-open", openPhases);
-      });
-      return box;
-    }).filter(Boolean);
+    let phaseMarks = [];
+    const fill = () => {
+      const filtered = filters.level !== "All" || filters.category !== "All" || filters.state !== "All" || !!filters.find.trim();
+      const found = all.filter(matches);
+      heading.textContent = filtered ? `Showing ${found.length} of ${all.length}` : "All lessons";
+      clear.hidden = !filtered;
+      phaseMarks = [];
+      list.replaceChildren(...phases.map(phase => {
+        const shown = phase.lessons.filter(l => found.includes(l));
+        if (!shown.length) return null;
+        const strip = el("span", { className: "strip" });
+        strip.setAttribute("aria-hidden", "true");
+        const tally = el("span", { className: "phase-tally" });
+        phaseMarks.push(() => {
+          strip.replaceChildren(...phase.lessons.map(l => el("span", { className: done.has(l.id) ? "on" : "" })));
+          tally.textContent = `${phase.lessons.filter(l => done.has(l.id)).length} of ${phase.lessons.length}`;
+        });
+        const box = el("details", { className: "phase", open: filtered || openPhases.includes(String(phase.number)) },
+          el("summary", {}, el("span", { className: "phase-name" }, el("b", { textContent: `Phase ${phase.number}` }), el("span", { textContent: phase.title })), strip, tally),
+          ...(filtered ? [] : [el("p", { textContent: `${phase.level}. ${phase.intro}` })]),
+          el("div", { className: "lesson-grid" }, ...shown.map(l => {
+            const row = el("div", { className: "lesson" });
+            const mark = () => row.classList.toggle("done", done.has(l.id));
+            row.append(stamp(l, () => { mark(); refresh(); }),
+              el("button", { className: "lesson-open", onclick: () => show(l.id) }, el("span", { textContent: l.title }), el("small", { textContent: l.jlpt })));
+            mark();
+            return row;
+          })));
+        box.addEventListener("toggle", () => {
+          if (filtered) return;
+          openPhases = openPhases.filter(n => n !== String(phase.number)).concat(box.open ? String(phase.number) : []);
+          save("phases-open", openPhases);
+        });
+        return box;
+      }).filter(Boolean));
+      if (!found.length) list.append(el("p", { textContent: filters.state === "again" ? "No crossed-off lesson is due for a refresh yet. The first one comes a week after you finish it." : "No lesson matches. Try fewer filters, or an English word like “food”." }));
+      phaseMarks.forEach(f => f());
+    };
+    refreshers.push(() => phaseMarks.forEach(f => f()));
 
-    root.replaceChildren(hero, el("div", { className: "tools" }, el("div", {}, counts, el("p", { className: "hint", textContent: "Tap a number to cross that lesson off, in any order." })), levels), ...blocks);
+    root.replaceChildren(hero, el("section", { className: "finder" }, el("h2", { textContent: "Find a lesson" }), el("div", { className: "filters" }, el("label", { className: "wide-field" }, el("span", { textContent: "Search" }), find), ...menus.map(m => m.node))),
+      el("section", {}, el("div", { className: "section-head" }, heading, clear, counts), hint, list));
+    fill();
     refresh();
   };
 
@@ -149,15 +183,16 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
     if (near.length < 3) add(item.lesson.phase.lessons.flatMap(l => l.items));
     return shuffle(near.sort((a, b) => Math.abs(a[field].length - item[field].length) - Math.abs(b[field].length - item[field].length)).slice(0, 5)).slice(0, 3);
   };
+  const about = item => ({ item, id: `l:${item.lesson.id}:${item.ja}`, area: areaOf(item.lesson), lesson: item.lesson.id });
   const make = {
-    toEnglish: item => ({ item, label: "What does this mean?", ja: item.ja, romaji: item.romaji,
+    toEnglish: item => ({ ...about(item), label: "What does this mean?", ja: item.ja, romaji: item.romaji,
       options: [item, ...others(item, "en")].map((o, i) => ({ text: o.en, right: !i })) }),
-    toJapanese: item => ({ item, label: "How do you say this in Japanese?", prompt: item.en,
+    toJapanese: item => ({ ...about(item), label: "How do you say this in Japanese?", prompt: item.en,
       options: [item, ...others(item, "ja")].map((o, i) => ({ text: o.ja, romaji: o.romaji, right: !i, ja: true })) }),
-    gap: item => ({ item, label: "Fill in the blank", ja: item.gap, prompt: item.en,
+    gap: item => ({ ...about(item), label: "Fill in the blank", ja: item.gap, prompt: item.en,
       options: item.choices.map((text, i) => ({ text, romaji: item.choicesRomaji?.[i], right: !i, ja: true })) }),
-    type: item => ({ item, label: "Type this in Japanese or romaji", prompt: item.en, typed: true }),
-    idea: q => ({ label: q.ask, options: q.options.map((text, i) => ({ text, right: !i })) }),
+    type: item => ({ ...about(item), label: "Type this in Japanese or romaji", prompt: item.en, typed: true }),
+    idea: q => ({ id: `i:${q.lesson.id}:${q.ask}`, area: areaOf(q.lesson), lesson: q.lesson.id, label: q.ask, options: q.options.map((text, i) => ({ text, right: !i })) }),
   };
   const canType = item => item.romaji && item.romaji.length <= 26 && /^[a-z' ,.?!-]+$/i.test(item.romaji);
 
@@ -185,83 +220,6 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
     return shuffle([...ideas, ...deal(items, ["toJapanese", "toEnglish", "type"], span.length ? 11 : 8)]);
   };
 
-  // Runs a set of questions one at a time inside `box`.
-  const run = (box, questions, finished) => {
-    let at = 0;
-    const results = [];
-    const squares = el("div", { className: "steps" });
-    squares.setAttribute("aria-hidden", "true");
-    const stage = el("div", { className: "stage", tabIndex: -1 });
-    const status = el("p", { className: "hint" });
-    box.replaceChildren(el("div", { className: "steps-row" }, squares, status), stage);
-
-    const ask = () => {
-      const q = questions[at];
-      squares.replaceChildren(...questions.map((_, i) => el("span", { className: results[i] === undefined ? (i === at ? "now" : "") : results[i] ? "on" : "off" })));
-      status.textContent = `${at + 1} of ${questions.length}`;
-      const answerArea = el("div");
-      stage.replaceChildren(el("h4", { textContent: q.label }),
-        ...(q.ja ? [line(q.ja, q.romaji, "")] : []), ...(q.prompt ? [el("p", { className: "prompt-en", textContent: q.prompt })] : []), answerArea);
-      stage.onkeydown = null;
-
-      const settle = (right, note, allowOverride) => {
-        results[at] = right;
-        play(right ? "right" : "miss");
-        stage.onkeydown = null;
-        squares.children[at].className = right ? "on" : "off";
-        const head = el("b", { textContent: right ? "Right" : "Not quite" });
-        const feedback = el("div", { className: "feedback " + (right ? "right" : "miss") }, head, ...(note ? [el("p", { textContent: note })] : []),
-          ...(q.item ? [line(q.item.ja, q.item.romaji, q.item.en)] : []));
-        feedback.setAttribute("role", "status");
-        const go = el("button", { className: "main", textContent: at + 1 < questions.length ? "Next" : "See how you did", onclick: () => { at++; at < questions.length ? ask() : finish(); } });
-        const acts = el("div", { className: "acts" }, go);
-        if (allowOverride) acts.append(el("button", { className: "quiet", textContent: "My answer means the same", onclick: e => {
-          results[at] = true; squares.children[at].className = "on"; head.textContent = "Counted as right"; feedback.className = "feedback right"; e.currentTarget.remove(); go.focus();
-        } }));
-        answerArea.after(feedback, acts);
-        go.focus({ preventScroll: true });
-        acts.scrollIntoView({ block: "nearest" });
-      };
-
-      if (q.typed) {
-        const input = el("input", { type: "text", className: "type-in", autocomplete: "off", autocapitalize: "none", spellcheck: false, enterKeyHint: "done" });
-        input.setAttribute("aria-label", "Your answer");
-        const form = el("form", { onsubmit: e => {
-          e.preventDefault();
-          if (!input.value.trim() || input.disabled) return;
-          input.disabled = true;
-          form.querySelector("button").remove();
-          const right = sameSpelling(input.value, q.item.romaji, q.item.ja);
-          settle(right, right ? "" : `You wrote: ${input.value.trim()}`, !right);
-        } }, input, el("button", { textContent: "Check" }));
-        answerArea.append(form);
-        input.focus({ preventScroll: true });
-      } else {
-        const options = shuffle(q.options);
-        const buttons = options.map((o, i) => el("button", { onclick: () => {
-          buttons.forEach((b, n) => { b.disabled = true; if (options[n].right) b.classList.add("was-right"); });
-          if (!o.right) buttons[i].classList.add("was-wrong");
-          settle(!!o.right, "");
-        } }, el("small", { textContent: i + 1 }), el("span", { className: "turn" }, el(o.ja ? "b" : "span", { lang: o.ja ? "ja" : "en", textContent: o.text }), ...(o.romaji ? [el("i", { textContent: o.romaji })] : []))));
-        answerArea.append(el("div", { className: "options" }, ...buttons));
-        stage.onkeydown = e => {
-          const b = buttons[Number(e.key) - 1];
-          if (b && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); b.click(); }
-        };
-        stage.focus({ preventScroll: true });
-      }
-    };
-
-    const finish = () => {
-      squares.parentElement.remove();
-      const right = results.filter(Boolean).length;
-      finished(stage, { right, total: questions.length, percent: Math.round(right / questions.length * 100) });
-      stage.scrollIntoView({ block: "nearest" });
-    };
-    ask();
-    box.scrollIntoView({ block: "nearest" });
-  };
-
   // ── One lesson's page ─────────────────────────────────────
   const drawLesson = (root, lesson) => {
     const i = all.indexOf(lesson), after = all[i + 1], before = all[i - 1];
@@ -283,21 +241,22 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
     const practice = el("div", { className: "box" });
     const practiceStart = text => el("button", { className: "main", textContent: text, onclick: () => run(practice, practiceSet(lesson), (stage, score) => {
       stage.replaceChildren(el("h4", { textContent: `${score.right} of ${score.total} right` }),
-        el("p", { textContent: score.percent >= 80 ? "You're ready for the test." : "Another round will help. The questions change each time." }), el("div", { className: "acts" }, practiceStart("Practice again")));
+        el("p", { textContent: score.percent >= 80 ? "You're ready for the test." : "Another round will help. The questions change each time." }), ...(score.right < score.total ? [el("p", { className: "hint", textContent: "What you missed is saved in your Review." })] : []), el("div", { className: "acts" }, practiceStart("Practice again")));
     }) });
-    practice.append(el("p", { textContent: "Up to eight mixed questions: choose, translate both ways and fill in blanks. Nothing here is graded." }), practiceStart("Start practice"));
+    practice.append(el("p", { textContent: "Up to eight mixed questions: choose, translate both ways and fill in blanks. What you miss comes back in your Review." }), practiceStart("Start practice"));
 
     // Test
     const test = el("div", { className: "box" });
     const testIntro = () => {
-      test.replaceChildren(el("p", { textContent: (lesson.review ? `This also covers lessons ${lesson.review[0]} to ${lesson.review[1]}. ` : "") + "Score 80% or more and the lesson is crossed off for you." }),
+      test.replaceChildren(el("p", { textContent: (lesson.review ? `This also covers lessons ${lesson.review[0]} to ${lesson.review[1]}. ` : "") + "Score 80% or more and the lesson is crossed off for you. Passing earns 40 XP, and 100% earns 60." }),
         ...(best[lesson.id] !== undefined ? [el("p", { className: "hint", textContent: `Your best so far: ${best[lesson.id]}%` })] : []), testStart(best[lesson.id] === undefined ? "Start the test" : "Take it again"));
     };
     const testStart = text => el("button", { className: "main", textContent: text, onclick: () => run(test, testSet(lesson), (stage, score) => {
       const passed = score.percent >= 80;
       best[lesson.id] = Math.max(best[lesson.id] ?? 0, score.percent);
       save("lessons-best", best);
-      if (passed) { setDone(lesson.id, true); refresh(); }
+      if (passed) { progress.touchLesson(lesson.id, true); setDone(lesson.id, true); refresh(); }
+      progress.passLesson(lesson.id, score.percent);
       const acts = el("div", { className: "acts" });
       if (passed && after) acts.append(el("button", { className: "main", textContent: `Next: ${after.title}`, onclick: () => show(after.id) }));
       acts.append(testStart("Take it again"));
@@ -322,7 +281,7 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
     root.replaceChildren(
       el("div", { className: "tools" }, el("button", { className: "quiet back", textContent: "All lessons", onclick: () => show(null) }),
         toggle("Romaji", romajiOn, on => { romajiOn = on; save("lessons-romaji", on); root.classList.toggle("no-romaji", !on); })),
-      el("div", { className: "lesson-head" }, head, el("div", {}, el("h2", { textContent: lesson.title }), el("p", { className: "hint", textContent: `Phase ${lesson.phase.number}, ${lesson.jlpt}, about ${lesson.minutes} minutes` }))),
+      el("div", { className: "lesson-head" }, head, el("div", {}, el("h2", { textContent: lesson.title }), el("p", { className: "hint", textContent: `Phase ${lesson.phase.number}, ${lesson.jlpt}, ${lesson.category.toLowerCase()}, about ${lesson.minutes} minutes` }))),
       ...(missing.length ? [el("p", { className: "needs" }, "This builds on ", ...missing.flatMap((l, n) => [n ? ", " : "", el("button", { className: "quiet", textContent: `${l.id}. ${l.title}`, onclick: () => show(l.id) })]), ". You can still go ahead.")] : []),
       step("Learn", el("p", { textContent: lesson.learn }), el("div", { className: "examples" }, ...lesson.items.map(item => line(item.ja, item.romaji, item.en)))),
       step("Understand", el("p", { textContent: lesson.understand })),
@@ -348,5 +307,13 @@ window.makeLessons = ({ $, el, load, save, play, pen, CIRCLE, FLOWER, sameSpelli
     draw(home);
     showTop();
   };
-  return { draw, problems, isOpen: () => !!openLesson, close: () => show(null) };
+  
+  // Finds a lesson question again from the id it was remembered under.
+  const find = id => {
+    const [, kind, number, text] = id.match(/^([li]):(\d+):(.*)$/s) || [], lesson = byId.get(Number(number));
+    const item = lesson && (kind === "l" ? lesson.items.find(i => i.ja === text) : lesson.questions.find(q => q.ask === text));
+    if (!item) return null;
+    return { lesson, item, make: () => kind === "i" ? make.idea(item) : deal([item], shuffle(["toEnglish", "toJapanese", "type"]), 1)[0] };
+  };
+  return { draw, problems, isOpen: () => !!openLesson, close: () => show(null), openAt: id => { openLesson = id; save("lesson-open", id); }, all, byId, done, areaOf, find, make, deal, practiceSet };
 };
