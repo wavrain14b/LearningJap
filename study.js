@@ -1,7 +1,7 @@
 // Studying by the clock (the Study page) and using the language (the Practice tab:
 // mixed quiz, reading, listening, writing and speaking).
 
-window.makeStudy = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner: { run, line }, lessons, questions, speech, writing, LEVELS, me, go }) => {
+window.makeStudy = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner: { run, line }, explain, lessons, questions, speech, writing, LEVELS, me, go }) => {
   const { texts, currentLevel, dealer, mixed, sentences, using, hearIt } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
   const head = (title, ...rest) => el("div", { className: "section-head" }, el("h2", { textContent: title }), ...rest);
@@ -199,9 +199,9 @@ window.makeStudy = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, r
   // One sentence at a time: tap it to see how it's read and what it means.
   const drawText = (root, text) => {
     const rows = text.lines.map(l => {
-      const node = el("button", { className: "sentence-row", onclick: () => { node.setAttribute("aria-expanded", node.classList.toggle("open")); } }, el("b", { lang: "ja", textContent: l.ja }), el("i", { textContent: l.romaji }), el("span", { textContent: l.en }));
+      const node = el("button", { className: "sentence-row", onclick: () => { node.setAttribute("aria-expanded", node.classList.toggle("open")); } }, el("b", { lang: "ja" }, ...explain.ruby(l.ja)), el("i", { textContent: l.romaji }), el("span", { textContent: l.en }));
       node.setAttribute("aria-expanded", false);
-      return el("div", { className: "sentence-line" }, node, speech.button(l.ja));
+      return el("div", { className: "sentence-line" }, node, el("div", { className: "sentence-acts" }, speech.button(l.ja), explain.button(l.ja, l.romaji, l.en)));
     });
     const box = el("div", { className: "box" }), all = button("Show every meaning", () => { const open = !rows.every(r => r.firstChild.classList.contains("open")); rows.forEach(r => { r.firstChild.classList.toggle("open", open); r.firstChild.setAttribute("aria-expanded", open); }); all.textContent = open ? "Hide every meaning" : "Show every meaning"; }, "quiet");
     const whole = text.lines.map(l => l.ja).join("");
@@ -215,8 +215,8 @@ window.makeStudy = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, r
     }), "main");
     box.append(el("p", { textContent: `${text.questions.length} questions about what you read.` }), ask());
     root.replaceChildren(el("div", { className: "tools" }, button("All texts", () => { view = { name: "read" }; speech.stop(); go("practice"); }, "quiet back"), back()),
-      el("div", {}, el("h2", { className: "page-title", textContent: text.title }), el("p", { textContent: `${text.level}. Read it through once for the main idea. You don't need every word. Tap a sentence only when you're stuck.` })),
-      el("div", { className: "acts" }, all, el("button", { className: "quiet needs-voice", textContent: "Listen to all of it", onclick: () => speech.say(whole) }), el("button", { className: "quiet needs-voice", textContent: "Stop", onclick: speech.stop })),
+      el("div", {}, el("h2", { className: "page-title", textContent: text.title }), el("p", { textContent: `${text.level}. Read it through once for the main idea. You don't need every word. Tap a sentence only when you're stuck, or Explain to take it apart.` })),
+      el("div", { className: "acts" }, all, explain.furiganaButton(), el("button", { className: "quiet needs-voice", textContent: "Listen to all of it", onclick: () => speech.say(whole) }), el("button", { className: "quiet needs-voice", textContent: "Stop", onclick: speech.stop })),
       el("div", { className: "reader" }, ...rows),
       el("section", { className: "new-words" }, head("Words that may be new"), el("div", { className: "examples" }, ...text.words.map(w => line(w.ja, w.romaji, w.en)))),
       el("section", {}, head("Did you get it?"), box));

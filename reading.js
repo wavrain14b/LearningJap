@@ -41,7 +41,7 @@ write: Describe your own morning in three sentences.
 write: Describe a pet or an animal you know. Say what it likes.
 # N5 | At the supermarket
 土曜日にスーパーへ行きました。 | doyoubi ni suupaa e ikimashita. | On Saturday I went to the supermarket.
-りんごを三つと、水を二本買いました。 | ringo o mittsu to, mizu o nipon kaimashita. | I bought three apples and two bottles of water.
+りんごを三つと、水を二本買いました。 | ringo o mittsu to, mizu o nihon kaimashita. | I bought three apples and two bottles of water.
 肉は高かったですから、買いませんでした。 | niku wa takakatta desu kara, kaimasen deshita. | The meat was expensive, so I didn't buy any.
 魚は安くて、おいしそうでした。 | sakana wa yasukute, oishi sou deshita. | The fish was cheap and looked good.
 全部で千五百円でした。 | zenbu de sen gohyaku en deshita. | It was 1,500 yen in total.

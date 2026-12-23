@@ -36,10 +36,10 @@ window.makeQuestions = ({ shuffle, progress, lessons, speech, LEVELS, kana, kanj
   };
   // What to show for it in a list.
   const describe = id => {
-    if (id.startsWith("w:")) { const q = drawIt(id.slice(2)); return q && { ja: q.item.ja, en: q.item.en || q.item.romaji, from: "Drawing" }; }
+    if (id.startsWith("w:")) { const q = drawIt(id.slice(2)); return q && { ja: q.item.ja, romaji: q.item.romaji, en: q.item.en || q.item.romaji, from: "Drawing" }; }
     const found = /^[li]:\d/.test(id) && lessons.find(id);
-    if (found) return { ja: found.item.ja || "", en: found.item.en || found.item.ask, lesson: found.lesson, from: `Lesson ${found.lesson.id}: ${found.lesson.title}` };
-    if (id.startsWith("v:")) { const w = glossary.get(id); return w && { ja: w.ja, en: w.en, from: w.picture ? "Sticker" : `Word from “${w.text.title}”` }; }
+    if (found) return { ja: found.item.ja || "", romaji: found.item.romaji || "", en: found.item.en || found.item.ask, lesson: found.lesson, from: `Lesson ${found.lesson.id}: ${found.lesson.title}` };
+    if (id.startsWith("v:")) { const w = glossary.get(id); return w && { ja: w.ja, romaji: w.romaji, en: w.en, from: w.picture ? "Sticker" : `Word from “${w.text.title}”` }; }
     const c = cardById.get(id);
     return c ? { ...asItem(c), en: asItem(c).en || c.answers[0], from: { Kana: "Kana", Kanji: "Kanji", Grammar: "Grammar", Reading: "Phrases", Vocabulary: "My cards" }[areaOf(c)] } : null;
   };
@@ -148,7 +148,7 @@ window.makeQuestions = ({ shuffle, progress, lessons, speech, LEVELS, kana, kanj
   // Each takes { id, area, item, lesson, why } and returns a question, or null if it doesn't suit the item.
   const typeIt = q => short(q.item) ? { ...q, label: "Type this in Japanese or romaji", prompt: q.item.en, typed: true } : null;
   const sayIt = q => q.item.ja.length <= 40 && !q.item.ja.includes("//") ? { ...q, label: "Say this in Japanese, out loud", prompt: q.item.en, say: true } : null;
-  const orderIt = q => { const tiles = pieces(q.item.ja, q.item.romaji); return tiles.length >= 3 && tiles.length <= 8 ? { ...q, label: "Put it in order", prompt: q.item.en, tiles } : null; };
+  const orderIt = q => { const tiles = /[→\/]/.test(q.item.ja) ? [] : pieces(q.item.ja, q.item.romaji); return tiles.length >= 3 && tiles.length <= 8 ? { ...q, label: "Put it in order", prompt: q.item.en, tiles } : null; };
   const hearIt = (q, options) => speech.can() ? { ...q, label: "Listen. What does it mean?", listen: q.item.ja, options } : null;
   const SMALL = lessons.all.flatMap(l => l.items.filter(i => !i.choices && [...i.ja].length <= 8 && i.en.length <= 28 && !/[。？！?、～〜]/.test(i.ja)));
   // The word blanked out of a sentence it wasn't taught in.

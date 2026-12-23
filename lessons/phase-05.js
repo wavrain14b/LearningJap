@@ -121,7 +121,7 @@ learn: Dictionary form plus つもりです means "I intend to".
 understand: つもり is a decision in your own head. つもりはない is stronger than ないつもり: it says you have no such plan at all. Asking a superior 〜つもりですか can sound like an accusation, so avoid it.
 ? Which says "I have no intention of going"? | 行くつもりはありません | 行くつもりです | 行きつもりないです | 行ったつもりです
 ? What form comes before つもり? | The dictionary form or ない-form | The ます form | The て-form | The past form only
-apply: Say something you intend to do next year. | 来年、N4の試験を受けるつもりです。 | rainen, n 4 no shiken o ukeru tsumori desu. | I intend to take the N4 exam next year.
+apply: Say something you intend to do next year. | 来年、N4の試験を受けるつもりです。 | rainen, enuyon no shiken o ukeru tsumori desu. | I intend to take the N4 exam next year.
 
 ## 88 | N4 | 10 | Expressing plans with 予定 | Grammar
 needs: 87

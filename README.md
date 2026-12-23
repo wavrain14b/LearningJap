@@ -14,6 +14,10 @@ A quiz app that looks like a Japanese practice notebook. Right answers get a red
 - **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
 - **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
 
+**Explain** is next to Japanese lines all over the app. It takes a line apart: every word, why each kanji is read the way it is there, how the sentence is put together, and when people say it. If a question looks too hard, **Explain it first** shows the same thing before you answer. That try isn't scored, and the question comes back later in the same run. In the Kanji, Grammar and My cards tabs, turn on **Tap to explain** and tap a card.
+
+Small kana above the kanji show how to read them. Turn them off with **Kana above kanji** inside any explanation. They stay hidden when the question asks for the reading.
+
 Turn on **Loop** to have any quiz reshuffle and start again by itself each time you finish.
 
 ## Change things yourself
@@ -40,6 +44,12 @@ Lessons are plain text in the `lessons` folder, one file per phase. The top of e
 Keep the numbers of existing lessons the same, because your crossed-off lessons are saved by number. The JLPT labels are estimates, since there is no official list.
 
 Each lesson's `##` line ends with its category, which the Category filter uses. Type a new category name there and it shows up in the filter by itself.
+
+## Add or change explanations
+
+[`background.js`](https://github.com/wavrain14b/LearningJap/edit/main/background.js) holds the notes written by hand, one per line: when people say a phrase, what a group of phrases has in common, and why some kanji are read in a surprising way. To add a note, copy a line and change the words.
+
+Cards you add yourself get a breakdown too. It matches the words it already knows, so a rare word may be missing its meaning.
 
 ## How progress works
 
@@ -86,6 +96,9 @@ Download the files and open `index.html`. There is nothing to install.
 | `edit-me.js` | Your cards, colors and settings |
 | `lessons/` | The lessons, one file per phase |
 | `lessons.js` | How the Lessons tab works |
+| `background.js` | The notes about when to say a line and why a kanji is read that way. Made for editing |
+| `breakdown.js` | The words, readings and meanings in every sentence. Built from dictionaries, so leave it as it is |
+| `explain.js` | Shows the explanations and the kana above kanji |
 | `progress.js` | XP, streak and review schedule, with the numbers you can change at the top |
 | `reading.js` | The short texts. The top of the file explains the format, so you can add your own |
 | `prompts.js` | Writing prompts and pairs of opposites |
@@ -120,6 +133,10 @@ Most grammar points are adapted from [Hanabira](https://hanabira.org), used unde
 ## Stroke order source
 
 Stroke order comes from [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, used under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Only the stroke paths were kept, with rounded coordinates, and `strokes.js` is shared under the same license.
+
+## Word breakdown source
+
+The word meanings and kanji readings in `breakdown.js` come from [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) and [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), property of the Electronic Dictionary Research and Development Group, used under its [CC BY-SA 4.0 license](https://www.edrdg.org/edrdg/licence.html). Meanings were shortened and matched to the app's sentences, and `breakdown.js` is shared under the same license.
 
 ## Kanji sources
 

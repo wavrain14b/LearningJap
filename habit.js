@@ -1,7 +1,7 @@
 // What keeps you coming back: Keshi the eraser, the daily goal, ranks, quests, capsules,
 // streak protection and reminders. Shown at the top of the Daily page and in the header.
 
-window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speech, me, go, busy }) => {
+window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speech, explain, me, go, busy }) => {
   const p = progress.p;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
   const count = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
@@ -181,13 +181,13 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speec
       if (times > 2) progress.give(3);
       const acts = el("div", { className: "acts" }, ...(p.capsules ? [button(`Open another (${p.capsules})`, () => openCapsule(box), "main")] : []), button("See your stickers", () => go("play", "album"), p.capsules ? "quiet" : ""));
       box.replaceChildren(el("div", { className: `sticker big ${s.rarity}` + (times > 1 ? " shiny" : "") }, el("span", { textContent: s.picture })),
-        el("div", { className: "got" }, el("b", { lang: "ja" }, s.ja, speech.button(s.ja)), el("p", { textContent: `${s.romaji}, ${s.en}` }), el("p", { className: "hint", textContent: times === 1 ? `New ${s.rarity} sticker. Its word joins your reviews tomorrow.` : times === 2 ? "You had this one. Now it's shiny." : "Already shiny, so you get 3 XP." }), acts));
+        el("div", { className: "got" }, el("b", { lang: "ja" }, s.ja, speech.button(s.ja)), el("p", { textContent: `${s.romaji}, ${s.en}` }), ...(/[一-龯]/.test(s.ja) ? [explain.button(s.ja, s.romaji, s.en)] : []), el("p", { className: "hint", textContent: times === 1 ? `New ${s.rarity} sticker. Its word joins your reviews tomorrow.` : times === 2 ? "You had this one. Now it's shiny." : "Already shiny, so you get 3 XP." }), acts));
       acts.firstChild.focus({ preventScroll: true });
     }, calm() ? 0 : 900);
   };
   const album = () => el("div", { className: "album" }, ...stickers.map(s => {
     const n = p.stickers[s.ja];
-    return el("div", { className: `sticker ${s.rarity}` + (n ? n > 1 ? " shiny" : "" : " missing"), title: n ? `${s.en}, ${s.rarity}` : `Not found yet, ${s.rarity}` }, el("span", { textContent: n ? s.picture : "？" }), el("b", { lang: "ja", textContent: n ? s.ja : "" }), el("small", { textContent: n ? s.en : s.rarity }));
+    return el("div", { className: `sticker ${s.rarity}` + (n ? n > 1 ? " shiny" : "" : " missing"), title: n ? `${s.en}, ${s.rarity}` : `Not found yet, ${s.rarity}` }, el("span", { textContent: n ? s.picture : "？" }), el("b", { lang: "ja" }, ...(n ? explain.ruby(s.ja) : [])), el("small", { textContent: n ? s.en : s.rarity }));
   }));
 
   // ── Reminders ─────────────────────────────────────────────

@@ -154,7 +154,7 @@ apply: Say what color something you're wearing is. | 私の靴は白いです。
 needs: 3
 learn: Ask about size with どのくらい. Metric units are borrowed from English and French.
 - 丸い | marui | round
-- 四角い | shikakii | square
+- 四角い | shikakui | square
 - 広い | hiroi | wide, spacious
 - 狭い | semai | narrow, cramped
 - 太い | futoi | thick

@@ -72,7 +72,7 @@ window.PHRASES = `
 私の名前はマイクです。 | watashi no namae wa maiku desu. | My name is Mike.
 どちらからいらっしゃいましたか。 | dochira kara irasshaimashita ka. | Where are you from? (polite)
 アメリカから来ました。 | amerika kara kimashita. | I'm from America.
-アメリカ人です。 | amerikanin desu. | I'm American.
+アメリカ人です。 | amerikajin desu. | I'm American.
 どこに住んでいますか。 | doko ni sunde imasu ka. | Where do you live?
 東京に住んでいます。 | toukyou ni sunde imasu. | I live in Tokyo.
 お仕事は何ですか。 | oshigoto wa nan desu ka. | What do you do for work?

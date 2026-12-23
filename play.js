@@ -1,6 +1,6 @@
 // The Play tab: an endless feed to scroll, two quick games, this week's race and friend challenges.
 
-window.makePlay = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner: { run, line }, questions, speech, play, kanji, LEVELS, me, habit, go }) => {
+window.makePlay = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner: { run, line }, explain, questions, speech, play, kanji, LEVELS, me, habit, go }) => {
   const p = progress.p, { kanaCards, words, sentences, currentLevel, choose, question, describe, dealer, stickers } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
   const head = (title, ...rest) => el("div", { className: "section-head" }, el("h2", { textContent: title }), ...rest);
@@ -197,26 +197,32 @@ window.makePlay = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, ru
       return b;
     };
     const card = (kind, ...kids) => el("article", { className: "feed-card " + kind }, ...kids);
+    // Kana above the kanji, unless you know the card by now or the reading is the question.
+    const above = q => /＿/.test(q.ja) ? explain.gap(q.ja, q.item?.ja) : progress.learned(q.id) || /\bread/.test(q.label) || [...q.ja].length < 2 ? [q.ja.replaceAll("//", "\n")] : explain.ruby(q.ja);
     const quizCard = () => {
       const q = ask(), foot = el("div", { className: "feed-foot" });
-      let done = false;
+      let done = false, looked = false;
+      const helper = q.item && explain.worth(q.item.ja) ? button("Explain it first", () => explain.show(q.item.ja, q.item.romaji, q.item.en, () => { looked = true; }), "quiet help-first") : null;
       const buttons = shuffle(q.options).map(o => { const b = el("button", { onclick: () => {
         if (done) return;
-        done = true; asked++;
+        done = true;
+        node.classList.toggle("answered", !!q.item && q.item.ja === q.ja);   // the answer below repeats the line
+        // Read about it first and it isn't scored. It comes back in Review instead.
+        if (looked) progress.enroll([q.id]); else asked++;
         play(o.right ? "right" : "miss");
-        progress.answer({ id: q.id, area: q.area, lesson: q.lesson, once: q.once, right: !!o.right });
-        if (o.right) right++;
+        if (!looked) { progress.answer({ id: q.id, area: q.area, lesson: q.lesson, once: q.once, right: !!o.right }); if (o.right) right++; }
         buttons.forEach(x => { x.disabled = true; if (x.right) x.classList.add("was-right"); });
         if (!o.right) b.classList.add("was-wrong");
         foot.replaceChildren(...(q.item ? [line(q.item.ja, q.item.romaji, q.item.en)] : []), el("div", { className: "acts" }, button("Next", () => move(1), "main"), heart(q.id)));
         if (asked >= 10) bank();
         if (o.right) setTimeout(() => node.isConnected && Math.abs(node.offsetTop - list.offsetTop - list.scrollTop) < 40 && move(1), 1100);
-      } }, el("span", { className: "turn" }, el(o.ja ? "b" : "span", { lang: o.ja ? "ja" : "en", textContent: o.text.replaceAll("//", "\n") }))); b.right = !!o.right; return b; });
-      const node = card("ask", el("p", { className: "hint", textContent: q.label }), ...(q.listen ? [button("Play it", () => speech.say(q.listen))] : []), ...(q.ja && !q.listen ? [el("p", { className: "feed-ja" + ([...q.ja].length > 6 ? " long" : ""), lang: "ja", textContent: q.ja.replaceAll("//", "\n") }), ...(q.romaji && !progress.learned(q.id) ? [el("p", { className: "hint", textContent: q.romaji.replaceAll("//", "\n") })] : [])] : []), ...(q.prompt ? [el("p", { className: "prompt-en", textContent: q.prompt })] : []), el("div", { className: "options" }, ...buttons), foot);
+      } }, el("span", { className: "turn" }, el(o.ja ? "b" : "span", { lang: o.ja ? "ja" : "en", }, ...(o.ja && o.romaji ? explain.ruby(o.text) : [o.text.replaceAll("//", "\n")])))); b.right = !!o.right; return b; });
+      if (helper) foot.append(helper);
+      const node = card("ask", el("p", { className: "hint", textContent: q.label }), ...(q.listen ? [button("Play it", () => speech.say(q.listen))] : []), ...(q.ja && !q.listen ? [el("p", { className: "feed-ja" + ([...q.ja].length > 6 ? " long" : ""), lang: "ja" }, ...above(q)), ...(q.romaji && !progress.learned(q.id) ? [el("p", { className: "hint", textContent: q.romaji.replaceAll("//", "\n") })] : [])] : []), ...(q.prompt ? [el("p", { className: "prompt-en", textContent: q.prompt })] : []), el("div", { className: "options" }, ...buttons), foot);
       return node;
     };
     const revealCard = () => {
-      const c = hearts[made % hearts.length], back = el("div", { hidden: true }, el("p", { textContent: c.romaji }), el("p", { className: "prompt-en", textContent: c.meaning }));
+      const c = hearts[made % hearts.length], back = el("div", { hidden: true }, el("p", { textContent: c.romaji }), el("p", { className: "prompt-en", textContent: c.meaning }), explain.button(c.show, c.romaji, c.meaning));
       const show_ = button("What does it say?", () => { back.hidden = false; show_.hidden = true; }, "main");
       return card("say", el("p", { className: "hint", textContent: "Read it out loud" }), el("p", { className: "feed-ja long", lang: "ja" }, c.show, speech.button(c.show)), show_, back, el("div", { className: "acts" }, heart(c.id)));
     };
@@ -239,7 +245,7 @@ window.makePlay = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, ru
   const savedPage = root => {
     const ids = Object.keys(saved()).filter(id => describe(id)), box = el("div", { className: "box" });
     root.replaceChildren(...top("Saved", ids.length ? `${ids.length} saved from the feed.` : "Tap Save on a card in Scroll and it's kept here."),
-      ...(ids.length ? [box, el("div", {}, ...ids.map(id => { const d = describe(id); return el("div", { className: "review-row" }, el("div", {}, el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") }), el("span", { textContent: d.en.replaceAll("//", " ") })), button("Remove", () => { delete saved()[id]; progress.keep(); go("play"); }, "quiet")); }))] : []));
+      ...(ids.length ? [box, el("div", {}, ...ids.map(id => { const d = describe(id); return el("div", { className: "review-row" }, el("div", {}, el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") }), el("span", { textContent: d.en.replaceAll("//", " ") })), ...(explain.worth(d.ja) ? [explain.button(d.ja, d.romaji, d.en)] : []), button("Remove", () => { delete saved()[id]; progress.keep(); go("play"); }, "quiet")); }))] : []));
     if (ids.length) box.append(button("Practice these", () => run(box, shuffle(ids).slice(0, 15).map(id => question(id)).filter(Boolean), (stage, score) => stage.replaceChildren(me.scoreCard(score, `${score.right} of ${score.total} right`, "Saved cards also come back in Review.")), { retry: true }), "main"));
   };
 

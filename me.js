@@ -1,6 +1,6 @@
 // Your own pages: Daily, Review and Profile, plus the achievements.
 
-window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub }) => {
+window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, explain, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub }) => {
   const p = progress.p;
   const { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, pieces, words, sentences, using, family, question, share, weakest, mixed } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
@@ -27,7 +27,10 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   const POOLS = {
     kanji: () => { const all = upward(l => kanji[l]); return [...all.filter(c => !progress.learned(c.id)), ...all].map(c => c.id); },
     word: () => words.map(w => `l:${w.lesson.id}:${w.ja}`),
-    sentence: () => { const max = 26 + LEVELS.indexOf(currentLevel()) * 12; return [...sentences.filter(c => c.romaji.length <= max), ...sentences].map(c => c.id); },
+    sentence: () => { const max = 26 + LEVELS.indexOf(currentLevel()) * 12; 
+      // Sentences with the fewest kanji you haven't learned come first.
+      const near = sentences.filter(c => c.romaji.length <= max).map(c => [Math.max(1, explain.unknown(c.show, char => progress.learned("k:" + char))), c]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      return [...near, ...sentences].map(c => c.id); },
     grammar: () => upward(l => grammar[l]).filter(g => g.examples.length).map(c => c.id),
   };
   const real = { kanji: id => cardById.get(id), word: id => lessons.find(id)?.item, sentence: id => cardById.get(id), grammar: id => cardById.get(id) };
@@ -52,31 +55,34 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     return groups.length ? el("div", { className: "family" }, ...groups.map(([title, list]) => el("div", {}, el("h5", { textContent: title }), el("div", { className: "examples" }, ...list.map(w => line(w.ja, w.romaji, w.en)))))) : null;
   };
 
+  const knows = char => progress.learned("k:" + char);
   const plan = {
     kanji: id => {
       const c = cardById.get(id);
-      return [study("Today's kanji", wide(c.show, el("p", { className: "prompt-en", textContent: c.meaning }), el("p", { textContent: `Read as ${c.all.join(", ")}` })), examples(using(c.show, [c.show]).slice(0, 3))),
+      return [study("Today's kanji", wide(c.show, el("p", { className: "prompt-en", textContent: c.meaning }), el("p", { textContent: "It has more than one sound. You don't need them all today. Read what each kind is for, then look at the words." })), explain.kanjiView(c.show), examples(using(c.show, [c.show]).slice(0, 3))),
         drawIt(c.show, "trace"), drawIt(c.show), meanIt(c), readIt(c)];
     },
     word: id => {
       const { item } = lessons.find(id), key = item.ja.replace(/[うくぐすつぬぶむるい]$/, "");
       const card = { ...item, meaning: item.en }, pool = words.map(w => ({ ...w, meaning: w.en })), about = { id, area: "Vocabulary", item };
-      return [study("Today's word", wide(item.ja, el("p", { className: "prompt-en", textContent: item.en }), el("p", { textContent: item.romaji })), examples(using([...key].length ? key : item.ja, [item.ja]).filter(i => [...i.ja].length > 4).slice(0, 2)), familyBox(item)),
+      return [study("Today's word", explain.worth(item.ja) ? explain.view(item.ja, item.romaji, item.en, { open: true }) : wide(item.ja, el("p", { className: "prompt-en", textContent: item.en }), el("p", { textContent: item.romaji })), examples(using([...key].length ? key : item.ja, [item.ja]).filter(i => [...i.ja].length > 4).slice(0, 2)), familyBox(item)),
         { ...about, label: "What does this mean?", ja: item.ja, options: choose(card, pool, "en") },
         { ...about, label: "How do you say this in Japanese?", prompt: item.en, options: choose(card, pool, "ja", (text, o) => ({ text, romaji: o.romaji, ja: true })) },
         { ...about, label: "Now type it in Japanese or romaji", prompt: item.en, typed: true }];
     },
     sentence: id => {
       const c = cardById.get(id), item = asItem(c), about = { id, area: "Reading", item };
-      // Guess first, then see the answer: trying to work it out makes it stick better.
-      return [{ ...meanIt(c), label: "Take a guess. What does this mean?", another: () => meanIt(c) }, study("Today's sentence", line(c.show, c.romaji, c.meaning), el("p", { className: "hint", textContent: "Say it out loud twice before you go on." })),
-        { ...about, label: "Put it in order", prompt: c.meaning, tiles: pieces(c.show, c.romaji) }, { ...readIt(c), label: "Type how you read it" }];
+      // With kanji you haven't learned it's taken apart first. Once you know them all, you guess first: trying makes it stick better.
+      const parts = study("Today's sentence", explain.view(c.show, c.romaji, c.meaning, { open: true }), el("p", { className: "hint", textContent: "Say it out loud twice before you go on." }));
+      const start = explain.unknown(c.show, knows) || currentLevel() === "N5" ? [parts, ...explain.checks(c.show, shuffle).map(q => ({ area: "Reading", item, ...q })), { ...meanIt(c), another: () => meanIt(c) }]
+        : [{ ...meanIt(c), label: "Take a guess. What does this mean?", another: () => meanIt(c) }, parts];
+      return [...start, { ...about, label: "Put it in order", prompt: c.meaning, tiles: pieces(c.show, c.romaji) }, { ...readIt(c), label: "Type how you read it" }];
     },
     grammar: id => {
       const c = cardById.get(id), pool = grammar[c.level], about = { id, area: "Grammar" };
       const shown = pool.flatMap(g => g.examples.map(([ja, romaji, en]) => ({ ja, romaji, en, meaning: en }))), own = c.examples.slice(0, 2).map(([ja, romaji, en]) => ({ ja, romaji, en, meaning: en }));
       const tiles = pieces(own[0].ja, own[0].romaji);
-      return [study("Today's grammar", line(c.show, c.romaji, c.meaning), el("p", { textContent: `How to build it: ${c.how}` }), el("p", { className: "hint", textContent: "Explain it to yourself in your own words, then go on." }), examples(c.examples.slice(0, 3).map(([ja, romaji, en]) => ({ ja, romaji, en })))),
+      return [study("Today's grammar", line(c.show, c.romaji, c.meaning), el("p", { textContent: `How to build it: ${c.how}` }), ...(own[0] ? [el("h5", { textContent: "In a sentence, piece by piece" }), explain.view(own[0].ja, own[0].romaji, own[0].en)] : []), el("p", { className: "hint", textContent: "Explain it to yourself in your own words, then go on." }), examples(c.examples.slice(1, 4).map(([ja, romaji, en]) => ({ ja, romaji, en })))),
         { ...about, item: asItem(c), label: "Which pattern means this?", prompt: c.meaning, options: choose(c, pool, "show", (text, o) => ({ text, romaji: o.romaji, ja: true })) },
         ...own.map(e => ({ ...about, item: e, label: "What does this mean?", ja: e.ja, romaji: e.romaji, options: choose(e, shown, "en") })),
         ...(tiles.length > 2 && tiles.length < 9 ? [{ ...about, item: own[0], label: "Put it in order", prompt: own[0].en, tiles }] : [])];
@@ -115,7 +121,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
       el("div", { className: "dailies" }, ...DAILIES.map(([kind, title, mins]) => {
         const score = today.done[kind], b = el("button", { className: "daily", onclick: () => startDaily(root, kind) },
           el("span", { className: "daily-name" }, el("span", { textContent: title }), el("small", { textContent: score === undefined ? `${mins} min` : `${score}%` }, ...(score === undefined ? [] : [pen(CIRCLE)]))),
-          el("b", { lang: "ja", textContent: face[kind][0], className: "size-" + Math.min(4, Math.ceil([...face[kind][0]].length / 3)) }), el("span", { className: "daily-meaning", textContent: face[kind][1] }));
+          el("b", { lang: "ja", className: "size-" + Math.min(4, Math.ceil([...face[kind][0]].length / 3)) }, ...(["word", "sentence"].includes(kind) ? explain.ruby(face[kind][0]) : [face[kind][0]])), el("span", { className: "daily-meaning", textContent: face[kind][1] }));
         if (score !== undefined) { b.classList.add("done"); b.setAttribute("aria-label", `${title}, done, ${score}%`); }
         return b;
       })));
@@ -151,7 +157,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     const openLesson = l => button("Open lesson", () => { lessons.openAt(l.id); go("lessons"); }, "quiet");
     const empty = text => el("p", { className: "hint", textContent: text });
     const chips = (ids, title) => el("div", { className: "weak-group" }, head(title, button("Practice these", () => review(root, title, shuffle(ids.map(question).filter(Boolean))), "quiet")),
-      el("div", { className: "chips" }, ...ids.map(id => { const d = describe(id); return el("div", { className: "chip" }, el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") }), el("span", { textContent: d.en.replaceAll("//", " ") }), el("small", { textContent: `${Math.round(share(id) * 100)}% right` + (id.startsWith("w:") ? ", drawing" : "") })); })));
+      el("div", { className: "chips" }, ...ids.map(id => { const d = describe(id); return el("div", { className: "chip" }, el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") }), el("span", { textContent: d.en.replaceAll("//", " ") }), ...(explain.worth(d.ja) ? [explain.button(d.ja, d.romaji, d.en)] : []), el("small", { textContent: `${Math.round(share(id) * 100)}% right` + (id.startsWith("w:") ? ", drawing" : "") })); })));
 
     const nextDay = Object.keys(p.review).filter(id => progress.until(p.review[id].due) > 0).sort((a, b) => p.review[a].due.localeCompare(p.review[b].due))[0];
     root.replaceChildren(
@@ -159,7 +165,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
         el("p", { textContent: queue.length ? `Today's review has ${count(queue.length, "question")} from what you missed, what you're about to forget and your weak spots, about ${count(Math.max(1, Math.round(queue.length / 4)), "minute")}.` : nextDay ? `The next one comes back ${when(progress.until(p.review[nextDay].due)).toLowerCase()}.` : "Answer questions anywhere in the app. Each one comes back here the next day." })),
         ...(queue.length ? [button("Start today's review", () => review(root, "Today's review", buildReview()), "main")] : [])),
       el("section", {}, head("Questions you missed", ...(waiting.length > 8 ? [button(showAll ? "Show fewer" : `Show all ${waiting.length}`, () => { showAll = !showAll; draw("review", root); }, "quiet")] : [])),
-        ...(waiting.length ? waiting.slice(0, showAll ? 200 : 8).map(id => { const d = describe(id); return row([...(d.ja ? [el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") })] : []), el("span", { textContent: d.en.replaceAll("//", " ") }), el("small", { textContent: `${d.from}. ${when(progress.until(p.review[id].due))}` })], ...(d.lesson ? [openLesson(d.lesson)] : [])); }) : [empty("Nothing waiting. Get one wrong and it lands here.")]),
+        ...(waiting.length ? waiting.slice(0, showAll ? 200 : 8).map(id => { const d = describe(id); return row([...(d.ja ? [el("b", { lang: "ja", textContent: d.ja.replaceAll("//", " ") })] : []), el("span", { textContent: d.en.replaceAll("//", " ") }), el("small", { textContent: `${d.from}. ${when(progress.until(p.review[id].due))}` })], ...(explain.worth(d.ja) ? [explain.button(d.ja, d.romaji, d.en)] : []), ...(d.lesson ? [openLesson(d.lesson)] : [])); }) : [empty("Nothing waiting. Get one wrong and it lands here.")]),
         empty(`Everything you answer comes back, not only misses. Each time you get one right it waits longer: ${progress.REVIEW_DAYS.slice(0, -1).join(", ")}, then ${progress.REVIEW_DAYS.at(-1)} days, and longer still if it's always easy. A miss starts it over.`)),
       el("section", {}, head("Lessons to refresh"), ...(old.length ? old.slice(0, 6).map(l => row([el("span", { textContent: `${l.id}. ${l.title}` }), el("small", { textContent: `Last seen ${count(Math.abs(progress.until(p.lessons[l.id].last)), "day")} ago` })],
         button("Refresh", () => review(root, `Refresh: ${l.title}`, lessons.practiceSet(l), score => { if (score.percent >= PASS) progress.touchLesson(l.id, true); })))) : [empty(lessons.done.size ? "None yet. A crossed-off lesson shows up here after a week, then after longer gaps." : "Cross off a lesson and it comes back here after a week.")])),
@@ -227,7 +233,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
       check();
       stage.replaceChildren(scoreCard(score, `${score.right} of ${score.total} right, ${score.percent}%`, won ? `You passed the ${level} assessment.` : `You need ${PASS}% to pass. What you missed is in your Review.`),
         el("div", { className: "acts" }, button("Back to profile", () => draw("profile", root), "main"), button("Take it again", () => assess(root, level), "quiet")));
-    });
+    }, { help: false });
   };
 
   // ── Profile ───────────────────────────────────────────────

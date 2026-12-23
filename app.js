@@ -117,9 +117,19 @@
     markPicked();
   };
 
+  // With "Tap to explain" on, a tap opens the breakdown instead of picking the card.
+  let explaining = false;
+  const tap = card => explaining && (card.kanji || explain.worth(card.show)) ? explain.show(card.show, card.romaji || "", card.meaning) : toggle([card.id]);
+  const explainSwitch = () => {
+    const b = el("button", { className: "quiet loop", textContent: "Tap to explain", title: "Tap a card to read about it instead of picking it", onclick: () => { explaining = !explaining; b.setAttribute("aria-pressed", explaining); } });
+    explaining = false;
+    b.setAttribute("aria-pressed", false);
+    return b;
+  };
+
   // One character: the glyph with its romaji underneath.
   const charButton = card => {
-    const b = el("button", { className: "char", onclick: () => toggle([card.id]) },
+    const b = el("button", { className: "char", onclick: () => card.kanji ? tap(card) : toggle([card.id]) },
       el("span", { lang: "ja", textContent: card.show }),
       ...(card.under || [card.answers[0]]).map(r => el("small", { textContent: r })));
     if (card.kanji) b.title = `${card.meaning}: ${card.all.join(", ")}`;
@@ -225,7 +235,7 @@
       markPicked();
     };
     find.oninput = fill;
-    $("groups").replaceChildren(el("div", { className: "tools" }, levels, find), box, el("p", { className: "credit" }, ...credit));
+    $("groups").replaceChildren(el("div", { className: "tools" }, levels, explainSwitch(), find), box, el("p", { className: "credit" }, ...credit));
     fill();
   };
 
@@ -240,12 +250,12 @@
 
   // Text in Japanese, romaji and English, one block per speaker.
   const lines = (card, parts) => turns(card.show).map((ja, i) => el("span", { className: "turn" },
-    ...parts.map(part => part === "show" ? el("b", { lang: "ja", textContent: ja })
+    ...parts.map(part => part === "show" ? el("b", { lang: "ja" }, ...(parts.includes("romaji") ? explain.ruby(ja) : [ja]))
       : el(part === "romaji" ? "i" : "span", { textContent: turns(card[part])[i] ?? "" }))));
 
   // A phrase, conversation or grammar point: the button picks it.
   const lineButton = card => {
-    const b = el("button", { className: "line", onclick: () => toggle([card.id]) }, ...lines(card, ["show", "romaji", "meaning"]));
+    const b = el("button", { className: "line", onclick: () => tap(card) }, ...lines(card, ["show", "romaji", "meaning"]));
     b.dataset.card = card.id;
     return b;
   };
@@ -254,7 +264,7 @@
     more.addEventListener("toggle", () => {
       if (more.childElementCount > 1) return;
       more.append(el("p", { textContent: card.how }), ...card.examples.map(([ja, romaji, en]) =>
-        el("p", { className: "turn" }, el("b", { lang: "ja", textContent: ja }), el("i", { textContent: romaji }), el("span", { textContent: en }))));
+        runner.line(ja, romaji, en)));
     });
     return el("div", { className: "point" }, lineButton(card), more);
   };
@@ -304,7 +314,7 @@
     const menu = el("select", { id: "topic", onchange: () => { topic[shelf] = menu.value; save("topic", topic); drawPicker(); $("topic").focus(); } },
       ...topics.map(t => el("option", { value: t.id, textContent: `${t.title} (${t.cards.length})`, selected: t === now })));
     menu.setAttribute("aria-label", "Topic");
-    $("groups").replaceChildren(el("div", { className: "tools" }, shelves, menu),
+    $("groups").replaceChildren(el("div", { className: "tools" }, shelves, menu, explainSwitch()),
       el("div", { className: "tools ask" }, el("p", { textContent: "In the quiz, I want to" }),
         switcher("How to quiz sentences", [["meaning", "Pick the meaning"], ["reading", "Type the romaji"]], ask, v => { ask = v; save("ask", v); drawPicker(); })),
       drawList(now.title, now.cards, lineButton));
@@ -486,7 +496,7 @@
     if (card.kind) {
       const prompt = el("div", { className: "prompt" }, ...lines(card, q.options ? ["show", "romaji"] : ["show"]));
       if (card.kind === "grammar" && card.examples[0]) prompt.append(el("span", { className: "turn example" },
-        el("span", { lang: "ja", textContent: card.examples[0][0] }), el("i", { textContent: card.examples[0][1] })));
+        el("span", { lang: "ja" }, ...explain.ruby(card.examples[0][0])), el("i", { textContent: card.examples[0][1] })));
       cell = el("div", { className: "cell sentence" }, prompt);
     } else {
       cell = el("div", { className: "cell" + (card.kanji ? " kan" : size > 5 ? " w3" : size > 2 ? " w2" : "") },
@@ -538,13 +548,17 @@
       const box = el("div", { className: "answer" }, ...turns(card.meaning).map((t, i) => el("span", { className: "turn" },
         ...(q.options ? [] : [el("i", { textContent: turns(card.romaji)[i] ?? "" })]), el("span", { textContent: t }))));
       if (q.state === "miss" && q.chose && cardById.has(q.chose)) box.append(el("small", { textContent: `You picked: ${cardById.get(q.chose).meaning.replaceAll("//", " ")}` }));
+      if (explain.worth(card.show)) box.append(explain.button(card.show, card.romaji, card.meaning));
       cell.append(box);
+      // The question hid how it's read. Now that it's answered, the kana can go above the kanji.
+      cell.querySelectorAll(".prompt > .turn > b").forEach((b, i) => b.replaceChildren(...explain.ruby(turns(card.show)[i] ?? "")));
       if (q.state === "right") cell.append(pen(CIRCLE));
       return;
     }
     const box = el("div", { className: "answer" }, el("span", { textContent: card.kanji ? card.all.join(", ") : card.answers[0] }));
     const note = card.kanji ? card.meaning : card.note;
     if (note) box.append(el("small", { textContent: note }));
+    if (card.kanji || explain.worth(card.show)) box.append(explain.button(card.show, card.answers[0], card.kanji ? card.meaning : card.note));
     cell.append(box);
     if (q.state === "right") cell.append(pen(CIRCLE));
   };
@@ -626,7 +640,11 @@
   const openTab = name => { tab = name; save("open-tab", tab); drawPicker(); };
   const drawing = makeDrawing({ el, load, save, play, pen, CIRCLE, shuffle, progress, kana: KANA, kanji, LEVELS, cueFor, starred, switcher });
   const speech = makeSpeech({ el });
-  const runner = makeRunner({ el, play, shuffle, sameSpelling, progress, drawing, speech });
+  const explain = makeExplain({
+    el, load, save, kana: KANA, speech, grammar: () => LEVELS.flatMap(l => grammar[l]), lessons: () => lessons.all,
+    topics: () => [...phrases, ...talks.map(t => ({ ...t, talk: true }))],
+  });
+  const runner = makeRunner({ el, play, shuffle, sameSpelling, progress, drawing, speech, explain });
   const lessons = makeLessons({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner });
   const questions = makeQuestions({
     shuffle, progress, lessons, speech, LEVELS, kana: KANA, kanji, grammar, phrases, talks, cardById, optionsFor, isRight,
@@ -637,12 +655,12 @@
     showTop();
   };
   const me = makeMe({
-    el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, lessons, questions, LEVELS, kanji, grammar, cardById, go: goTo,
+    el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, explain, lessons, questions, LEVELS, kanji, grammar, cardById, go: goTo,
     headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; }, hub: () => habit.hub(),
   });
-  const study = makeStudy({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, lessons, questions, speech, writing: window.WRITING, LEVELS, me: () => me, go: goTo });
-  const habit = makeHabit({ $, el, load, save, pen, CIRCLE, progress, questions, speech, me, go: goTo, busy: study.running });
-  const games = makePlay({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, questions, speech, play, kanji, LEVELS, me, habit, go: goTo });
+  const study = makeStudy({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, lessons, questions, speech, writing: window.WRITING, LEVELS, me: () => me, go: goTo });
+  const habit = makeHabit({ $, el, load, save, pen, CIRCLE, progress, questions, speech, explain, me, go: goTo, busy: study.running });
+  const games = makePlay({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, questions, speech, play, kanji, LEVELS, me, habit, go: goTo });
   progress.almost = habit.almost;
   if (lessons.problems.length) { $("problem").hidden = false; $("problem").append(...lessons.problems.map(p => el("p", { textContent: p }))); }
 

@@ -12,10 +12,14 @@
 //   listen: "…"        Japanese to hear instead of read
 //   why: "…"           an explanation offered after a miss
 //   another: () => q   a fresh question on the same thing, used when a miss is asked again
+//
+// "Explain it first" opens the breakdown before you answer. That try isn't scored, and the question
+// comes back later in the same run for real. `help: false` turns it off, for assessments.
 
-window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speech }) => {
-  const line = (ja, romaji, en, tag = "div") => el(tag, { className: "turn" },
-    el("b", { lang: "ja" }, ja.replaceAll("//", "\n"), ...(/[＿]/.test(ja) ? [] : [speech.button(ja)])), ...(romaji ? [el("i", { textContent: romaji.replaceAll("//", "\n") })] : []), ...(en ? [el("span", { textContent: en.replaceAll("//", "\n") })] : []));
+window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speech, explain }) => {
+  // A line of Japanese. With its romaji it gets kana above the kanji, and with its meaning a breakdown to open.
+  const line = (ja, romaji, en, tag = "div", kana = romaji && [...ja].length > 1 ? explain.ruby(ja) : null) => el(tag, { className: "turn" },
+    el("b", { lang: "ja" }, ...(kana ? kana : [ja.replaceAll("//", "\n")]), ...(/[＿]/.test(ja) ? [] : [speech.button(ja)]), ...(en && explain.worth(ja) ? [explain.button(ja, romaji, en)] : [])), ...(romaji ? [el("i", { textContent: romaji.replaceAll("//", "\n") })] : []), ...(en ? [el("span", { textContent: en.replaceAll("//", "\n") })] : []));
 
   // Finds what differs between a typed answer and the right one, so a miss teaches something.
   const compare = (typed, item) => {
@@ -46,7 +50,7 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
   };
 
   // `retry` asks missed questions once more at the end. Only first tries count toward the score.
-  const run = async (box, list, finished, { retry = false, left, more } = {}) => {
+  const run = async (box, list, finished, { retry = false, left, more, help = true } = {}) => {
     // In a timed run, `left()` gives the milliseconds remaining and `more()` deals more questions.
     let questions = [...list], at = 0;
     if (questions.some(q => q.draw)) {
@@ -67,15 +71,18 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
     const showStatus = () => { status.textContent = more ? `${results.filter(Boolean).length} right so far` : `${at + 1} of ${questions.length}`; };
     const last = () => more ? left() <= 0 : at + 1 >= questions.length;
 
+    // Kana above the kanji, unless how it's read is the question.
+    const reading = q => /\bread(ing)?\b/.test(q.label);
+    const above = q => reading(q) ? undefined : /＿/.test(q.ja) ? explain.gap(q.ja, q.item?.ja) : q.romaji || [...q.ja].length > 2 ? explain.ruby(q.ja) : null;
     const ask = () => {
       const q = questions[at];
       speech.stop();
       squares.replaceChildren(...questions.map((_, i) => el("span", { className: results[i] === undefined ? (i === at ? "now" : "") : results[i] ? "on" : "off" })));
       showStatus();
       const area = el("div");
-      stage.replaceChildren(el("h4", { textContent: q.again ? `Once more. ${q.label}` : q.label }),
-        ...(q.ja && !q.listen ? [line(q.ja, q.romaji, "")] : []), ...(q.prompt ? [el("p", { className: "prompt-en", textContent: q.prompt })] : []), area);
-      if (/\bread(ing)?\b/.test(q.label)) stage.querySelector(".hear")?.remove();   // hearing it would give the answer away
+      stage.replaceChildren(el("h4", { textContent: q.again ? `Once more. ${q.label}` : q.helped ? `Now without help. ${q.label}` : q.label }),
+        ...(q.ja && !q.listen ? [line(q.ja, q.romaji, "", "div", above(q))] : []), ...(q.prompt ? [el("p", { className: "prompt-en", textContent: q.prompt })] : []), area);
+      if (reading(q)) stage.querySelector(".hear")?.remove();   // hearing it would give the answer away
       stage.onkeydown = null;
       const next = () => {
         const stop = last();
@@ -87,7 +94,8 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
       if (q.ja && q.romaji && q.id && !q.study && progress.learned(q.id)) {
         const i = stage.querySelector(".turn i");
         i.hidden = true;
-        i.after(el("button", { className: "quiet show-romaji", type: "button", textContent: "Show romaji", onclick: e => { i.hidden = false; e.currentTarget.remove(); } }));
+        i.parentElement.classList.add("bare");   // the kana above the kanji would say the same thing
+        i.after(el("button", { className: "quiet show-romaji", type: "button", textContent: "Show romaji", onclick: e => { i.hidden = false; i.parentElement.classList.remove("bare"); e.currentTarget.remove(); } }));
       }
       if (q.listen) {
         const row = el("div", { className: "acts" }, el("button", { textContent: "Play it", onclick: () => speech.say(q.listen) }), el("button", { className: "quiet", textContent: "Slowly", onclick: () => speech.say(q.listen, { slow: true }) }));
@@ -102,18 +110,33 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
         return go.focus({ preventScroll: true });
       }
 
+      // Not sure what you're looking at? Read about it first, then get asked again later without help.
+      const about = q.item?.ja ? q.item : null, hold = q.helped;
+      let looked = false;
+      const helper = help && !hold && !q.again && !q.draw && about && explain.worth(about.ja) ? el("button", { className: "quiet help-first", type: "button", textContent: "Explain it first", onclick: () => explain.show(about.ja, about.romaji, about.en, () => {
+        if (looked) return;
+        looked = true;
+        helper.textContent = "Explain it again";
+        const later = { ...(q.another?.() || q), helped: true };
+        questions.splice(more ? Math.min(at + 4, questions.length) : questions.length, 0, later);
+        squares.append(el("span"));
+        showStatus();
+      }) }) : null;
+
       const settle = (right, note, allowOverride, typed) => {
         results[at] = right;
+        helper?.remove();
+        q.looked = looked;
         play(right ? "right" : "miss");
-        const forgive = q.id ? progress.answer({ id: q.id, area: q.area, lesson: q.lesson, once: q.once, right }) : null;
+        const forgive = looked ? (q.id && progress.enroll([q.id]), null) : q.id ? progress.answer({ id: q.id, area: q.area, lesson: q.lesson, once: q.once, right }) : null;
         stage.onkeydown = null;
         squares.children[at].className = right ? "on" : "off";
-        const repeat = !right && retry && !q.again ? { ...(q.another?.() || q), again: true } : null;
+        const repeat = !right && retry && !q.again && !looked ? { ...(q.another?.() || q), again: true } : null;
         if (repeat) { questions.splice(more ? Math.min(at + 4, questions.length) : questions.length, 0, repeat); squares.append(el("span")); }
         showStatus();
         const diff = !right && typed && q.item?.romaji ? compare(typed, q.item) : null;
         const head = el("b", { textContent: right ? "Right" : "Not quite" });
-        const feedback = el("div", { className: "feedback " + (right ? "right" : "miss") }, head, ...(note ? [el("p", { textContent: note })] : []),
+        const feedback = el("div", { className: "feedback " + (right ? "right" : "miss") }, head, ...(looked ? [el("p", { textContent: "This one didn't count, because you looked first. It comes back in a moment." })] : []), ...(note ? [el("p", { textContent: note })] : []),
           ...(diff?.tip ? [el("p", { textContent: diff.tip })] : []),
           ...(q.item ? [line(q.item.ja, q.item.romaji, q.item.en)] : []),
           ...(diff?.marked.some(([, ok]) => !ok) && diff.marked.length ? [el("p", { className: "diff" }, "Look at: ", ...diff.marked.map(([w, ok]) => ok ? w : el("mark", { textContent: w })))] : []),
@@ -121,6 +144,9 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
         feedback.setAttribute("role", "status");
         const go = el("button", { className: "main", textContent: last() ? "See how you did" : "Next", onclick: next });
         const acts = el("div", { className: "acts" }, go);
+        // After a miss the explanation gets a proper button next to Next.
+        const small = !right && feedback.querySelector(".explain-it");
+        if (small) { small.className = "explain-it"; small.textContent = "Explain this"; acts.append(small); }
         if (allowOverride) acts.append(el("button", { className: "quiet", textContent: "My answer means the same", onclick: e => {
           forgive?.();
           if (repeat) { questions.splice(questions.indexOf(repeat), 1); squares.lastChild.remove(); if (last()) go.textContent = "See how you did"; }
@@ -131,6 +157,7 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
         acts.scrollIntoView({ block: "nearest" });
       };
 
+      if (helper) area.after(el("div", { className: "acts" }, helper));
       if (q.draw) {
         let counted = false;
         const pad = drawing.makePad(q.draw, q.mode || "memory", result => {
@@ -146,13 +173,16 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
         const check = el("button", { className: "main", textContent: "Check", disabled: true });
         let mixed = shuffle(q.tiles);
         for (let i = 0; i < 5 && mixed.join("") === target; i++) mixed = shuffle(q.tiles);
+        // Kana above the kanji on each tile, cut from the whole sentence so the readings fit it.
+        const starts = q.tiles.map((_, i) => q.tiles.slice(0, i).join("").length), free = q.tiles.map((_, i) => i);
         const tiles = mixed.map(text => {
-          const b = el("button", { textContent: text, onclick: () => { (b.parentElement === bank ? slot : bank).append(b); check.disabled = !!bank.childElementCount; } });
+          const from = starts[free.splice(free.findIndex(i => q.tiles[i] === text), 1)[0]];
+          const b = el("button", { value: text, onclick: () => { (b.parentElement === bank ? slot : bank).append(b); check.disabled = !!bank.childElementCount; } }, ...explain.ruby(target, from, text));
           return b;
         });
         bank.append(...tiles);
         check.onclick = () => {
-          const said = [...slot.children].map(b => b.textContent).join(""), right = said === target;
+          const said = [...slot.children].map(b => b.value).join(""), right = said === target;
           tiles.forEach(b => b.disabled = true);
           check.remove(); bank.remove();
           settle(right, right ? "" : `You wrote: ${said}`, !right, said);
@@ -163,6 +193,7 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
       } else if (q.say) {
         const reveal = el("button", { className: "main", textContent: "I said it. Show the answer", onclick: () => {
           speech.say(q.item.ja);
+          helper?.remove();
           const judge = right => { acts.remove(); shown.remove(); settle(right, ""); };
           const shown = line(q.item.ja, q.item.romaji, ""), acts = el("div", { className: "acts" }, el("button", { className: "main", textContent: "I said that", onclick: () => judge(true) }), el("button", { textContent: "Not quite", onclick: () => judge(false) }));
           reveal.replaceWith(shown, acts);
@@ -189,7 +220,7 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
           buttons.forEach((b, n) => { b.disabled = true; if (options[n].right) b.classList.add("was-right"); });
           if (!o.right) buttons[i].classList.add("was-wrong");
           settle(!!o.right, "");
-        } }, el("small", { textContent: i + 1 }), el("span", { className: "turn" }, el(o.ja ? "b" : "span", { lang: o.ja ? "ja" : "en", textContent: o.text.replaceAll("//", "\n") }), ...(o.romaji ? [el("i", { textContent: o.romaji })] : []))));
+        } }, el("small", { textContent: i + 1 }), el("span", { className: "turn" }, el(o.ja ? "b" : "span", { lang: o.ja ? "ja" : "en" }, ...(o.ruby ? o.ruby.map(s => s.kind && s.kind !== "n" ? explain.above(s) : s.text) : o.ja && o.romaji && !o.plain ? explain.ruby(o.text) : [o.text.replaceAll("//", "\n")])), ...(o.romaji ? [el("i", { textContent: o.romaji })] : []))));
         area.append(el("div", { className: "options" }, ...buttons));
         stage.onkeydown = e => {
           const b = buttons[Number(e.key) - 1];
@@ -202,7 +233,7 @@ window.makeRunner = ({ el, play, shuffle, sameSpelling, progress, drawing, speec
     const finish = () => {
       squares.parentElement.remove();
       speech.stop();
-      const scored = results.filter((_, i) => questions[i] && !questions[i].study && !questions[i].again), right = scored.filter(Boolean).length;
+      const scored = results.filter((_, i) => questions[i] && !questions[i].study && !questions[i].again && !questions[i].looked), right = scored.filter(Boolean).length;
       const xp = progress.finish(right, scored.length);
       finished(stage, { right, total: scored.length, percent: scored.length ? Math.round(right / scored.length * 100) : 100, xp });
       const hint = progress.almost?.();   // the nearest reward, from habit.js
