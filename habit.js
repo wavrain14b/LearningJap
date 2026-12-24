@@ -1,4 +1,4 @@
-// What keeps you coming back: Keshi the eraser, the daily goal, ranks, quests, capsules,
+// What keeps you coming back: Keshi the eraser, the daily goal, XP levels, quests, capsules,
 // streak protection and reminders. Shown at the top of the Daily page and in the header.
 
 window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, questions, speech, explain, me, go, busy }) => {
@@ -30,10 +30,10 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     learned: [10, 25, 50, 100, 250, 500, 1000, 1500, 2000],
     lessons: [1, 5, 10, 25, 50, 75, 100, 125, 150, 175, 200],
   };
-  const RANKS = [[1, "新入生", "New student"], [3, "生徒", "Student"], [5, "常連", "Regular"], [8, "先輩", "Senpai"], [12, "職人", "Craftsperson"], [16, "達人", "Expert"], [20, "師匠", "Master"], [30, "伝説", "Legend"]];
-  const xpFor = rank => 25 * rank * (rank - 1);      // rank 2 at 50 XP, 3 at 150, 4 at 300, 5 at 500…
+  const TITLES = [[1, "新入生", "New student"], [3, "生徒", "Student"], [5, "常連", "Regular"], [8, "先輩", "Senpai"], [12, "職人", "Craftsperson"], [16, "達人", "Expert"], [20, "師匠", "Mentor"], [30, "伝説", "Legend"]];
+  const xpFor = rank => 25 * rank * (rank - 1);      // level 2 at 50 XP, 3 at 150, 4 at 300, 5 at 500…
   const rankAt = xp => Math.floor((1 + Math.sqrt(1 + 4 * xp / 25)) / 2);
-  const titleOf = rank => RANKS.filter(r => r[0] <= rank).at(-1);
+  const titleOf = rank => TITLES.filter(r => r[0] <= rank).at(-1);
 
   p.goal ??= 50;
   p.capsules ??= 1;                                  // everyone starts with one to open
@@ -106,8 +106,8 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     status.replaceChildren(...(style === "off" ? [] : [keshi(said.mood), el("span", { className: "says", textContent: said.text })]),
       el("span", { className: "stat streak" + (safe ? " safe" : ""), title: safe ? "Today is safe" : "Not safe yet today" }, el("span", { textContent: "🔥" }), el("b", { textContent: n })),
       el("span", { className: "stat goal" }, meter(xp, p.goal), el("span", { textContent: xp >= p.goal ? `${xp} XP, goal done` : `${xp} of ${p.goal} XP` })),
-      el("span", { className: "stat", textContent: `Rank ${rank}` }));
-    status.setAttribute("aria-label", `${said.text} Streak: ${count(n, "day")}. Today: ${xp} of ${p.goal} XP. Rank ${rank}. Open Daily.`);
+      el("span", { className: "stat", textContent: `Level ${rank}` }));
+    status.setAttribute("aria-label", `${said.text} Streak: ${count(n, "day")}. Today: ${xp} of ${p.goal} XP. Level ${rank}. Open Daily.`);
   };
   status.onclick = () => go("daily");
 
@@ -160,7 +160,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     }
     reachGoals();
     const rank = rankAt(p.xp);
-    if (rank > p.rank) { p.rank = rank; capsule(); petals(); me.celebrate("⭐", `Rank ${rank}: ${titleOf(rank)[1]}`, `${titleOf(rank)[2]}. You earned a capsule.`); }
+    if (rank > p.rank) { p.rank = rank; capsule(); petals(); me.celebrate("⭐", `Level ${rank}: ${titleOf(rank)[1]}`, `${titleOf(rank)[2]}. You earned a capsule.`); }
     progress.keep();
     drawStatus();
     if (hubBox?.isConnected && !hubBox.contains(document.activeElement)) fillHub();
@@ -314,7 +314,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     const text = open ? `You have ${count(p.capsules, "capsule")} to open.` : p.broken?.day === progress.today() ? `${Math.max(1, progress.REPAIR_XP - xp)} XP to get your ${p.broken.was}-day streak back.`
       : !rest && run >= 3 && to.n - run <= 5 ? `You're at ${run} in a row. ${to.n - run} more ${to.record ? "beats your best" : `makes ${to.n}`}.`
       : xp < p.goal && p.goal - xp <= 25 ? `Only ${p.goal - xp} XP to today's goal.`
-      : toRank <= 25 ? `Only ${toRank} XP to rank ${rank + 1}.`
+      : toRank <= 25 ? `Only ${toRank} XP to level ${rank + 1}.`
       : close && !rest ? `Almost there: ${close.name.toLowerCase()}, ${close.value}.`
       : near && near.now ? `${near.text}: ${near.now} of ${near.goal}.`
       : xp >= p.goal ? `Goal done. Come back tomorrow for day ${progress.streak() + 1}.` : `${p.goal - xp} XP to today's goal.`;
@@ -432,14 +432,14 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
       ...(broken ? [el("p", { textContent: `You missed yesterday and your ${p.broken.was}-day streak broke. Earn ${progress.REPAIR_XP} XP today and it's back.` }), meter(xp, progress.REPAIR_XP)] : [el("p", { textContent: safe ? `Today is safe. ${toNext === 1 ? `Almost at ${nextDay(n)}: one more day.` : `${toNext} more days to ${nextDay(n)}.`}` : n ? `Not safe yet. Five answers will do it, and you have about ${count(hoursLeft, "hour")}.` : "Five answers count as a day." })]),
       ...(broken || !n ? [] : [meter(n, nextDay(n))]), el("p", { className: "hint", textContent: tape }));
     const goalBox = el("div", { className: "hub-part" }, el("h3", { textContent: "🎯 Today's goal" }), el("p", { className: "big-number" }, el("b", { textContent: xp }), ` of ${p.goal} XP`), meter(xp, p.goal),
-      el("p", { textContent: `Rank ${rank}, ` }, el("span", { lang: "ja", textContent: title[1] }), ` (${title[2]})`), meter(p.xp - from, to - from), el("p", { className: "hint", textContent: `${to - p.xp} XP to rank ${rank + 1}` }));
+      el("p", { textContent: `Level ${rank}, ` }, el("span", { lang: "ja", textContent: title[1] }), ` (${title[2]})`), meter(p.xp - from, to - from), el("p", { className: "hint", textContent: `${to - p.xp} XP to level ${rank + 1}` }));
     const list = quests(), questBox = el("div", { className: "hub-part" }, el("h3", { textContent: "📜 Today's quests" }), ...list.map(q => {
       const done = q.now >= q.goal, tick = el("span", { className: "tick" });
       if (done) tick.append(pen(CIRCLE));
       return el("div", { className: "quest" + (done ? " done" : "") }, tick, el("div", {}, el("span", { textContent: q.text }), meter(q.now, q.goal), el("small", { textContent: done ? `Done, +${QUEST_XP} XP` : `${q.now} of ${q.goal}` })));
     }));
     const capsuleBox = el("div", { className: "capsule" });
-    capsuleBox.append(ball(), el("div", {}, el("b", { textContent: p.capsules ? `${count(p.capsules, "capsule")} to open` : "No capsules right now" }), el("p", { textContent: p.capsules ? "There's a sticker inside, and its word to learn." : "Reach your goal, finish all three quests, or go up a rank." }),
+    capsuleBox.append(ball(), el("div", {}, el("b", { textContent: p.capsules ? `${count(p.capsules, "capsule")} to open` : "No capsules right now" }), el("p", { textContent: p.capsules ? "There's a sticker inside, and its word to learn." : "Reach your goal, finish all three quests, or go up a level." }),
       el("div", { className: "acts" }, ...(p.capsules ? [button("Open one", () => openCapsule(capsuleBox), "main")] : []), button(`Stickers: ${owned()} of ${stickers.length}`, () => go("play", "album"), "quiet"))));
     hubBox.replaceChildren(...(style === "off" ? [] : [el("div", { className: "hello" }, pokeBox, words)]), el("div", { className: "hub-grid" }, streakBox, goalBox, questBox),
       el("div", {}, el("div", { className: "goals-head" }, el("h3", { textContent: "Goals for today" }), button("All-time goals", () => go("profile"), "quiet")), goalGrid(true)), capsuleBox, settings());
@@ -448,5 +448,22 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
 
   drawStatus();
   queued ||= setTimeout(settle, 0);
-  return { hub, goals, almost, album, owned, petals, keshi, odds: ODDS, rank: () => rankAt(p.xp), style: () => style };
+  // ── Skill ranks, from rankings.js ─────────────────────────
+  let emblem = () => "🏅";
+  const promote = (up, xp) => {
+    for (const _ of up) capsule();
+    petals();
+    const [skill, rank] = up.find(u => u[0] === "Overall") || up[0], others = up.filter(u => u[0] !== skill).map(u => `${u[0]} reached ${u[1].name}. `).join("");
+    me.celebrate(emblem(rank.i), `${skill === "Overall" ? "Overall rank" : skill}: ${rank.name}`, ...inWords(praise("goal")), `${rank.short}. ${others}You earned ${up.length === 1 ? "a capsule" : `${up.length} capsules`}. See Rankings on Profile.`);
+    progress.give(xp);
+  };
+  // Said once, when ranks first appear and you've already earned some.
+  const welcome = rankings => {
+    emblem = rankings.emblem;
+    if (!rankings.first) return;
+    const [skill, rank] = ["Grammar", "Vocabulary", "Kanji", "Reading", "Kana", "Writing"].map(s => [s, rankings.rankOf(s)]).sort((a, b) => b[1].i - a[1].i)[0];
+    me.celebrate(emblem(rank.i), "Your skills have ranks now", `${skill} starts at ${rank.name}. See Rankings on Profile.`);
+  };
+
+  return { promote, welcome, hub, goals, almost, album, owned, petals, keshi, odds: ODDS, rank: () => rankAt(p.xp), style: () => style };
 };

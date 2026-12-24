@@ -656,10 +656,12 @@
   };
   const me = makeMe({
     el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, explain, lessons, questions, LEVELS, kanji, grammar, cardById, go: goTo,
-    headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; }, hub: () => habit.hub(), goals: () => habit.goals(),
+    headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; }, hub: () => habit.hub(), goals: () => habit.goals(), ranks: () => rankings,
   });
   const study = makeStudy({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, lessons, questions, speech, writing: window.WRITING, LEVELS, me: () => me, go: goTo });
   const habit = makeHabit({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, questions, speech, explain, me, go: goTo, busy: study.running });
+  const rankings = makeRankings({ el, load, progress, questions, lessons, LEVELS, kanji, grammar, phrases, talks, FLOWER, go: goTo, promote: habit.promote });
+  habit.welcome(rankings);
   const games = makePlay({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, questions, speech, play, kanji, LEVELS, me, habit, go: goTo });
   progress.almost = habit.almost;
   if (lessons.problems.length) { $("problem").hidden = false; $("problem").append(...lessons.problems.map(p => el("p", { textContent: p }))); }

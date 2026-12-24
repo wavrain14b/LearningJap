@@ -9,7 +9,7 @@ A quiz app that looks like a Japanese practice notebook. Right answers get a red
 - **Daily:** your streak, goal, quests and capsules, plus a kanji, a word, a sentence, a grammar point and a ten-question challenge. All five together take about 5 to 10 minutes.
 - **Review:** everything you answer comes back just before you would forget it, with your misses first. It also lists lessons to refresh and the kanji, words and grammar you struggle with.
 - **Draw:** trace or draw 142 kana and the 1,000 kanji. Each stroke is checked for shape, direction and order.
-- **Profile:** your XP, streak, accuracy by category, achievements, and a 30-question assessment for each level.
+- **Profile:** your rank in each skill, XP, streak, accuracy by category, achievements, and a 30-question assessment for each level.
 - **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading. **How to remember** shows a picture and a memory cue for each kana.
 - **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
 - **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
@@ -60,7 +60,7 @@ Cards you add yourself get a breakdown too. It matches the words it already know
 - **Old material:** about a quarter of a mixed quiz comes from things you haven't seen for a week, or older lessons.
 - **Studied and remembered:** the profile counts these apart, and shows how often you were right after a day, a week, two weeks and a month.
 - **Streak:** a day counts after five answers or one daily. Correction tape covers a missed day by itself. You start with one, get another every 7 days, and can hold two. With no tape left, 40 XP the next day repairs the streak.
-- **Daily goal:** 20, 50, 100 or 200 XP. Reaching it earns a capsule. So do finishing all three quests, going up a rank and streak milestones.
+- **Daily goal:** 20, 50, 100 or 200 XP. Reaching it earns a capsule. So do finishing all three quests, going up a level, a new rank and streak milestones.
 - **Capsules:** each holds one of 60 stickers: about 70 in 100 are common, 24 rare and 6 special. Each new sticker adds its word to your reviews.
 - **In a row:** a counter names your next goal: 5, 10, 15, 20, 30, 40, 50, 75 and 100 right answers in a row, then every 50. Near your own record, that becomes the goal. Each round number earns bonus XP once a day. A miss ends the run.
 - **Cheers:** each goal brings a cheer in Japanese and English. The Profile page keeps the ones you've heard, with what they mean and when people say them.
@@ -69,6 +69,21 @@ Cards you add yourself get a breakdown too. It matches the words it already know
 - **Learned:** three right answers in a row.
 
 You can change all of these numbers at the top of `progress.js` and `habit.js`. The goals are the `DAY_GOALS` and `LONG_GOALS` lists in `habit.js`. The cheers are in [`rewards.js`](https://github.com/wavrain14b/LearningJap/edit/main/rewards.js), one per line, so you can add your own. The achievements are the `badges` list in `me.js`. The steps and minutes of each study session are the `SESSIONS` list at the top of `study.js`.
+
+## Rankings
+
+Grammar, Vocabulary, Kanji, Reading, Kana and Writing each have a rank on the Profile page. **Rankings explained** there says what each one means and what it takes.
+
+Unranked, Bronze, Silver, Gold (approaching N5), Platinum (N5), Emerald (approaching N4), Diamond (N4), Ruby (approaching N3), Master (N3), Grandmaster (approaching N2), Champion (N2), Legend (approaching N1), Mythic (N1), Fluent (everything completed).
+
+- **What a rank needs:** a share of that level's material learned, plus good accuracy over your last 50 answers in that skill. Ranks never go down. Each new one earns 25 XP and a capsule.
+- **Kana:** up to Platinum it's how many you've learned. After that it's how long you remember them.
+- **Overall rank:** the average of Grammar, Vocabulary, Kanji and Reading. Platinum, Diamond, Master, Champion and Mythic also need that level's assessment passed.
+- **Limits:** a rank shows how much of this app you know at that level. There are fewer words here than the real N4 to N1 tests expect, and very few N1 kanji.
+
+The names, numbers and descriptions are the list at the top of [`rankings.js`](https://github.com/wavrain14b/LearningJap/edit/main/rankings.js), one rank per line.
+
+The **level** next to your streak is separate. It comes from XP, so it shows how much you've studied.
 
 ## Friends and reminders
 
@@ -109,7 +124,8 @@ Download the files and open `index.html`. There is nothing to install.
 | `questions.js` | Makes the questions and decides how hard to ask them |
 | `speech.js` | Reads Japanese out loud |
 | `rewards.js` | What Keshi says, the cheers, the 60 stickers and the facts in the feed. Made for editing |
-| `habit.js` | Goals, runs, quests, ranks, capsules and reminders, with the numbers you can change at the top |
+| `rankings.js` | The ranks for each skill and the page that explains them. The list at the top is made for editing |
+| `habit.js` | Goals, runs, quests, levels, capsules and reminders, with the numbers you can change at the top |
 | `play.js` | The feed, Sprint, Match, the weekly race and friend codes |
 | `me.js` | The Daily, Review and Profile pages, and the achievements |
 | `draw.js` | The Draw tab and the stroke checker |

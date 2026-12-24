@@ -44,6 +44,8 @@ window.makeProgress = ({ load, save }) => {
     version: 0,
     tapes: 1, tapeAt: 0,   // correction tapes, and the streak that last earned one
     broken: null,  // { day, gap, was }: a streak that can still be repaired today
+    lately: {},    // Grammar, Kanji… → your last 50 answers there
+    ranks: null,   // Grammar, Kanji… → the highest rank you've reached, from rankings.js
     recent: "",    // your last 100 answers, 1 for right and 0 for a miss
     run: null, bestRun: 0,   // right answers in a row: today's { day, n, best } and the longest ever
     times: [],     // when you started on recent days, in minutes after midnight
@@ -92,13 +94,14 @@ window.makeProgress = ({ load, save }) => {
   // `once` is for questions that make no sense on their own later, such as ones about a text.
   const answer = ({ id, area, right, lesson, once }) => {
     const before = JSON.stringify([p.areas[area], p.cards[id], p.review[id], lesson && p.lessons[lesson], p.recall]);
-    const comboBefore = combo, recordBefore = bestBefore, recentBefore = p.recent;
+    const comboBefore = combo, recordBefore = bestBefore, recentBefore = p.recent, latelyBefore = p.lately[area];
     const count = ok => {
       if (ok && !combo) bestBefore = p.bestRun;
       combo = ok ? combo + 1 : 0;
       p.bestRun = Math.max(p.bestRun, combo);
       p.run = { day: today(), n: combo, best: bestBefore };
       p.recent = (p.recent + (ok ? 1 : 0)).slice(-100);
+      p.lately[area] = ((p.lately[area] || "") + (ok ? 1 : 0)).slice(-50);
       const d = day();
       if (ok) d.right = (d.right || 0) + 1;
       d.combo = Math.max(d.combo || 0, combo);
@@ -139,7 +142,7 @@ window.makeProgress = ({ load, save }) => {
       const put = (box, k, v) => { v ? box[k] = v : delete box[k]; };
       put(p.areas, area, a); put(p.cards, id, c); put(p.review, id, r); if (lesson) put(p.lessons, lesson, l);
       p.recall = recall;
-      combo = comboBefore; bestBefore = recordBefore; p.recent = recentBefore;
+      combo = comboBefore; bestBefore = recordBefore; p.recent = recentBefore; p.lately[area] = latelyBefore || "";
       count(true); keep(); changed();
       heard.forEach(f => f({ right: true, combo, area, was: comboBefore, best: bestBefore }));
       payCombo();

@@ -1,6 +1,6 @@
 // Your own pages: Daily, Review and Profile, plus the achievements.
 
-window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, explain, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub, goals }) => {
+window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, explain, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub, goals, ranks }) => {
   const p = progress.p;
   const { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, pieces, words, sentences, using, family, question, share, weakest, mixed } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
@@ -264,12 +264,6 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     const figure = (n, text) => el("div", {}, el("b", { textContent: n.toLocaleString("en-US") }), el("span", { textContent: text })), doneCount = lessons.all.filter(l => lessons.done.has(l.id)).length;
     const passedAll = LEVELS.every(passed);
 
-    const stats = el("table", { className: "stats" }, el("thead", {}, el("tr", {}, ...["Category", "Accuracy", "Answers"].map(t => el("th", { textContent: t, scope: "col" })))),
-      el("tbody", {}, ...["Grammar", "Vocabulary", "Kanji", "Reading", "Kana", "Writing"].map(area => {
-        const [right, total] = p.areas[area] || [0, 0], percent = progress.accuracy([right, total]);
-        return el("tr", {}, el("th", { textContent: area, scope: "row" }), el("td", {}, percent === null ? el("span", { className: "hint", textContent: "No answers yet" }) : el("span", { className: "bar-cell" }, el("span", { textContent: `${percent}%` }), meter(percent, 100))), el("td", { textContent: total.toLocaleString("en-US") }));
-      })));
-
     // The last twelve weeks, one square per day, Monday at the top.
     const today = progress.today(), weekday = (new Date(today + "T12:00").getDay() + 6) % 7, cells = [];
     for (let i = -(11 * 7 + weekday); i <= 0; i++) cells.push(progress.plus(today, i));
@@ -281,8 +275,8 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     root.replaceChildren(
       el("div", { className: "profile-head" }, el("b", { className: "genkou", lang: "ja", textContent: "日" }), el("div", {}, name, el("p", { textContent: `HyakuPacento member since ${since}` }), el("p", { textContent: passedAll ? "All five levels passed" : `${level} in progress` }))),
       el("div", { className: "figures" }, figure(doneCount, doneCount === 1 ? "Lesson" : "Lessons"), figure(p.xp, "XP"), figure(progress.streak(), "Day streak")),
+      el("section", {}, head("Rankings"), ranks().section(() => { root.replaceChildren(ranks().page(() => draw("profile", root))); showTop(); }, level => assess(root, level))),
       el("section", {}, head("Goals"), goals()),
-      el("section", {}, head("Learning statistics"), stats, el("p", { className: "hint", textContent: "XP shows how much you did. Accuracy shows how often you were right." })),
       el("section", {}, head("Studied and remembered"), ...remembered()),
       el("section", {}, head("Last 12 weeks"), calendar, el("p", { className: "hint", textContent: `${count(active, "active day")}. Best streak: ${count(progress.bestStreak(), "day")}. A day counts after five answers or one daily.` })),
       el("section", {}, head("Achievements"), el("div", { className: "badges" }, ...badges().map(b => {
@@ -299,5 +293,5 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   const draw = (page, root) => { root.classList.add("lessons"); pages[page](root); showTop(); };
   check();
   return { draw, toast: text => toast(el("p", { className: "toast", textContent: text }), 3500), scoreCard,
-    celebrate: (icon, title, ...text) => celebrate(el("div", { className: "toast badge-toast" }, el("span", { className: "badge-icon", lang: "ja", textContent: icon }), el("div", {}, el("b", { textContent: title }), el("p", {}, ...text)))) };
+    celebrate: (icon, title, ...text) => celebrate(el("div", { className: "toast badge-toast" }, el("span", { className: "badge-icon" + (icon.nodeType ? " plain" : ""), lang: "ja" }, icon), el("div", {}, el("b", { textContent: title }), el("p", {}, ...text)))) };
 };
