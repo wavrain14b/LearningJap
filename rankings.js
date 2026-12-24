@@ -54,7 +54,7 @@ Fluent | ペラペラ | perapera | all | 95 | 85 | Everything completed | You've
   const UNITS = { Grammar: "grammar items", Vocabulary: "words", Kanji: "kanji", Reading: "phrases and texts", Kana: "kana", Writing: "characters" };
   const COUNTS = {
     Grammar: "Grammar points and the sentences in grammar lessons.", Vocabulary: "Words from the lessons, the short texts and your stickers.", Kanji: "Kanji you can read or give the meaning of.",
-    Reading: "Phrases, conversations, reading lessons and the short texts. Phrases are sorted into levels by length and kanji.", Writing: "Kana and kanji you've drawn from memory in the Draw tab.",
+    Reading: "Phrases, conversations, reading lessons and the short texts. Phrases are sorted into levels by length and kanji.", Writing: "Kana and kanji you've traced or drawn with the strokes right, mostly in the Draw tab.",
     Kana: "Every level needs all the kana, so up to Platinum this is how many you've learned. After that it's how long they stay with you: right again after 1, 3, 7, 14 and 30 days.",
   };
   const PLACE = { Grammar: "grammar", Vocabulary: "lessons", Kanji: "kanji", Reading: "practice", Kana: "hiragana", Writing: "draw" };
