@@ -1,6 +1,6 @@
 // Your own pages: Daily, Review and Profile, plus the achievements.
 
-window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, explain, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub }) => {
+window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, explain, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub, goals }) => {
   const p = progress.p;
   const { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, pieces, words, sentences, using, family, question, share, weakest, mixed } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
@@ -195,10 +195,13 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   // Small notes in the corner for XP and achievements.
   const toasts = document.body.appendChild(el("div", { id: "toasts" }));
   toasts.setAttribute("role", "status");
-  const toast = (node, time, after) => { toasts.append(node); setTimeout(() => { node.remove(); after?.(); }, time); };
+  const toast = (node, time, after) => { const end = () => { if (!node.isConnected) return; node.remove(); after?.(); }; toasts.append(node); setTimeout(end, time); return end; };
+  // The next tap or key clears a note you've had time to read, so it doesn't cover the next question.
+  let clear = null, noteAt = 0;
+  for (const what of ["pointerdown", "keydown"]) addEventListener(what, () => { if (clear && Date.now() - noteAt > 1500) { const end = clear; clear = null; end(); } }, { capture: true });
   const waiting = [];   // achievements earned together are shown one after another
-  const celebrate = node => { if (node) waiting.push(node); if (waiting.length && document.querySelector(".game-stage, .match")) setTimeout(celebrate, 1000);   // not in the middle of a game
-    else if (waiting.length && !toasts.querySelector(".badge-toast")) toast(waiting.shift(), 3500, celebrate); };
+  const celebrate = node => { if (node) waiting.push(node); if (waiting.length && document.querySelector(".game-stage, .match, .cheer")) setTimeout(celebrate, 1000);   // not in the middle of a game or over a cheer
+    else if (waiting.length && !toasts.querySelector(".badge-toast")) { noteAt = Date.now(); clear = toast(waiting.shift(), 4000, celebrate); } };
   let gained = 0, timer = 0;
   progress.onGain(amount => {
     gained += amount;
@@ -278,6 +281,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
     root.replaceChildren(
       el("div", { className: "profile-head" }, el("b", { className: "genkou", lang: "ja", textContent: "日" }), el("div", {}, name, el("p", { textContent: `HyakuPacento member since ${since}` }), el("p", { textContent: passedAll ? "All five levels passed" : `${level} in progress` }))),
       el("div", { className: "figures" }, figure(doneCount, doneCount === 1 ? "Lesson" : "Lessons"), figure(p.xp, "XP"), figure(progress.streak(), "Day streak")),
+      el("section", {}, head("Goals"), goals()),
       el("section", {}, head("Learning statistics"), stats, el("p", { className: "hint", textContent: "XP shows how much you did. Accuracy shows how often you were right." })),
       el("section", {}, head("Studied and remembered"), ...remembered()),
       el("section", {}, head("Last 12 weeks"), calendar, el("p", { className: "hint", textContent: `${count(active, "active day")}. Best streak: ${count(progress.bestStreak(), "day")}. A day counts after five answers or one daily.` })),
@@ -295,5 +299,5 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   const draw = (page, root) => { root.classList.add("lessons"); pages[page](root); showTop(); };
   check();
   return { draw, toast: text => toast(el("p", { className: "toast", textContent: text }), 3500), scoreCard,
-    celebrate: (icon, title, text) => celebrate(el("div", { className: "toast badge-toast" }, el("span", { className: "badge-icon", lang: "ja", textContent: icon }), el("div", {}, el("b", { textContent: title }), el("p", { textContent: text })))) };
+    celebrate: (icon, title, ...text) => celebrate(el("div", { className: "toast badge-toast" }, el("span", { className: "badge-icon", lang: "ja", textContent: icon }), el("div", {}, el("b", { textContent: title }), el("p", {}, ...text)))) };
 };

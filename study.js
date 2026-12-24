@@ -135,7 +135,7 @@ window.makeStudy = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, r
 
   const drawStudy = root => {
     if (s) return drawStep(root);
-    const hour = new Date().getHours(), done = progress.p.days[progress.today()]?.sessions || {}, minutes = Math.round(progress.p.days[progress.today()]?.minutes || 0);
+    const hour = new Date().getHours(), done = progress.p.days[progress.today()]?.sessions || {}, minutes = Math.floor(progress.minutesOn(progress.p.days[progress.today()]));
     const now = hour < 12 ? "morning" : hour < 18 ? "afternoon" : hour < 21 ? "evening" : "bed";
     const detail = el("div", { className: "plan-box" });
     const lengths = el("div", { className: "lengths", role: "group" });

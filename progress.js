@@ -7,7 +7,9 @@ window.makeProgress = ({ load, save }) => {
   const LATER_DAYS = 120;                      // and then this often, so old material never disappears
   const EASY = 1.4, HARD = 0.6;                // waits get longer for cards you never miss, shorter for ones you often miss
   const REVIEWS_A_DAY = 40;                    // most cards that come back in one day, not counting ones you missed
-  const COMBO_XP = { 5: 2, 10: 5, 20: 10, 30: 10, 50: 20, 100: 50 };   // bonus for right answers in a row, each once a day
+  const COMBO_XP = { 5: 2, 10: 5, 15: 5, 20: 10, 30: 10, 40: 10, 50: 20, 75: 30, 100: 50 };   // goals for right answers in a row and their bonus, each once a day
+  const COMBO_LATER = 50;                      // after the last one, there's a goal every this many answers, worth as much as the last
+  const IDLE_AFTER = 90;                       // seconds without a tap or key before study time stops counting
   const TAPES = 2;                             // most correction tapes you can hold; each covers one missed day
   const TAPE_EVERY = 7;                        // you get one for every this many days of streak
   const REPAIR_XP = 40;                        // XP in one day that repairs a streak you broke the day before
@@ -42,6 +44,8 @@ window.makeProgress = ({ load, save }) => {
     version: 0,
     tapes: 1, tapeAt: 0,   // correction tapes, and the streak that last earned one
     broken: null,  // { day, gap, was }: a streak that can still be repaired today
+    recent: "",    // your last 100 answers, 1 for right and 0 for a miss
+    run: null, bestRun: 0,   // right answers in a row: today's { day, n, best } and the longest ever
     times: [],     // when you started on recent days, in minutes after midnight
   });
   const saved = load("progress", null);
@@ -64,9 +68,15 @@ window.makeProgress = ({ load, save }) => {
     keep();
   }
 
+  // Your longest run so far, from before it was kept on its own.
+  p.bestRun ||= Math.max(0, ...Object.values(p.days).map(d => d.combo || 0));
+
   // ── Answers ───────────────────────────────────────────────
-  const listeners = [], gains = [], heard = [];
-  let combo = 0;   // right answers in a row
+  const listeners = [], gains = [], heard = [], ends = [];
+  let combo = p.run?.day === today() ? p.run.n : 0;   // right answers in a row, kept when the page reloads
+  let bestBefore = p.run?.day === today() ? p.run.best : p.bestRun;   // the record this run has to beat
+  const RUNS = Object.keys(COMBO_XP).map(Number).sort((a, b) => a - b);
+  const nextRun = n => RUNS.find(t => t > n) ?? (Math.floor(n / COMBO_LATER) + 1) * COMBO_LATER;
   const changed = () => listeners.forEach(f => f());
 
   // Call when a quiz begins, so XP from an abandoned one doesn't carry over.
@@ -82,9 +92,13 @@ window.makeProgress = ({ load, save }) => {
   // `once` is for questions that make no sense on their own later, such as ones about a text.
   const answer = ({ id, area, right, lesson, once }) => {
     const before = JSON.stringify([p.areas[area], p.cards[id], p.review[id], lesson && p.lessons[lesson], p.recall]);
-    const comboBefore = combo;
+    const comboBefore = combo, recordBefore = bestBefore, recentBefore = p.recent;
     const count = ok => {
+      if (ok && !combo) bestBefore = p.bestRun;
       combo = ok ? combo + 1 : 0;
+      p.bestRun = Math.max(p.bestRun, combo);
+      p.run = { day: today(), n: combo, best: bestBefore };
+      p.recent = (p.recent + (ok ? 1 : 0)).slice(-100);
       const d = day();
       if (ok) d.right = (d.right || 0) + 1;
       d.combo = Math.max(d.combo || 0, combo);
@@ -118,16 +132,17 @@ window.makeProgress = ({ load, save }) => {
     count(right);
     keep();
     changed();
-    heard.forEach(f => f({ right, combo, area }));
+    heard.forEach(f => f({ right, combo, area, was: comboBefore, best: bestBefore }));
     if (right) payCombo();
     return () => {
       const [a, c, r, l, recall] = JSON.parse(before);
       const put = (box, k, v) => { v ? box[k] = v : delete box[k]; };
       put(p.areas, area, a); put(p.cards, id, c); put(p.review, id, r); if (lesson) put(p.lessons, lesson, l);
       p.recall = recall;
-      combo = comboBefore;
+      combo = comboBefore; bestBefore = recordBefore; p.recent = recentBefore;
       count(true); keep(); changed();
-      heard.forEach(f => f({ right: true, combo, area }));
+      heard.forEach(f => f({ right: true, combo, area, was: comboBefore, best: bestBefore }));
+      payCombo();
     };
   };
 
@@ -158,7 +173,7 @@ window.makeProgress = ({ load, save }) => {
   };
 
   const payCombo = () => {
-    const worth = COMBO_XP[combo], paid = day().comboPaid ??= {};
+    const worth = COMBO_XP[combo] ?? (combo > RUNS.at(-1) && combo % COMBO_LATER === 0 ? COMBO_XP[RUNS.at(-1)] : 0), paid = day().comboPaid ??= {};
     if (worth && !paid[combo]) { paid[combo] = 1; give(worth); }
   };
 
@@ -170,6 +185,7 @@ window.makeProgress = ({ load, save }) => {
     if (total >= 5 && right === total) day().perfect = (day().perfect || 0) + 1;
     keep();
     changed();
+    ends.forEach(f => f(right, total));
     return give(xp);
   };
 
@@ -252,7 +268,29 @@ window.makeProgress = ({ load, save }) => {
   };
   const weekday = () => (new Date(today() + "T12:00").getDay() + 6) % 7;
 
+  // ── Study time ────────────────────────────────────────────
+  // Counts the time between taps and keys while the app is open. A long pause isn't counted.
+  let lastTouch = 0, savedAt = 0, unsaved = false;
+  const touch = () => {
+    const now = Date.now(), gap = (now - lastTouch) / 1000;
+    if (lastTouch && gap < IDLE_AFTER) {
+      if (gap < 1) return;
+      const d = day(), before = Math.floor((d.seconds || 0) / 60);
+      d.seconds = (d.seconds || 0) + gap;
+      unsaved = true;
+      if (Math.floor(d.seconds / 60) !== before) { keep(); changed(); savedAt = now; unsaved = false; }
+      else if (now - savedAt > 15e3) { keep(); savedAt = now; unsaved = false; }
+    }
+    lastTouch = now;
+  };
+  for (const what of ["pointerdown", "keydown", "wheel", "touchmove"]) addEventListener(what, touch, { passive: true, capture: true });
+  addEventListener("pagehide", () => { if (unsaved) keep(); });   // only if something is waiting, so an old tab can't overwrite a newer one
+  // Study sessions time themselves, so a day counts whichever is longer.
+  const minutesOn = d => Math.max(d?.minutes || 0, (d?.seconds || 0) / 60);
+  const minutes = () => Object.values(p.days).reduce((n, d) => n + minutesOn(d), 0);
+
   return {
+    minutes, minutesOn, nextRun, RUNS, onFinish: f => ends.push(f),
     p, keep, today, plus, until, start, answer, finish, give, passLesson, touchLesson, lessonDueIn, streak, bestStreak, counts,
     REVIEW_DAYS, LEARNED_AFTER,
     learned: id => (p.cards[id]?.[2] || 0) >= LEARNED_AFTER,

@@ -54,6 +54,47 @@ poke | 消しゴム, keshigomu, means eraser.
 `,
 };
 
+// ── Cheers ──────────────────────────────────────────────────
+//   when | Japanese | romaji | English | when people say it
+// start: 5 in a row. good: 10 and 15. great: 20 to 40. legend: 50 and up. near: almost at the next goal.
+// record: your best run yet. ended: a run stopped. perfect: a quiz with no misses. goal: any goal reached. streak: another day.
+window.CHEERS = `
+start | いいね！ | ii ne | Nice! | いい is good, and ね shares the feeling with you. It's also the “Like” button on Japanese social media.
+start | その調子！ | sono choushi | That's the way! | 調子 is how well things are going. Said to keep someone going: stay just like that.
+start | いい感じ！ | ii kanji | Looking good! | 感じ is a feeling or impression. It sounds the same as 漢字, kanji, but it's a different word.
+start | やったね！ | yatta ne | You did it! | From やる, to do, in the past. On your own success, shout やった！
+good | すごい！ | sugoi | Amazing! | The everyday word for anything impressive. Friends often shorten it to すごっ.
+good | さすが！ | sasuga | I knew you could do it! | Praise for someone you already expected to be good.
+good | お見事！ | omigoto | Well done! | 見事 is splendid. A slightly old-fashioned cheer for a skillful move.
+good | 乗ってるね！ | notteru ne | You're on a roll! | 乗る is to ride. Here you're riding the wave. Casual, for friends.
+good | 調子がいいね！ | choushi ga ii ne | You're on form! | Said when someone is doing well today. The opposite is 調子が悪い.
+great | 絶好調！ | zekkouchou | You're on fire! | 絶好 is the very best and 調 is condition: in top form. Athletes say it about themselves.
+great | 燃えてるね！ | moeteru ne | You're fired up! | 燃える is to burn. About a person, it means full of energy. Casual.
+great | 止まらないね！ | tomaranai ne | You can't be stopped! | 止まる is to stop, and ない makes it negative: it doesn't stop.
+great | 素晴らしい！ | subarashii | Wonderful! | Stronger and a little more formal than すごい. Teachers use it.
+great | 最高！ | saikou | The best! | 最 is most and 高 is high. Said about people, food, concerts and good days.
+legend | 天才！ | tensai | Genius! | 天 is heaven and 才 is talent: a talent from heaven. Often said playfully between friends.
+legend | 信じられない！ | shinjirarenai | Unbelievable! | 信じる is to believe. This is “can't believe”, for good and bad surprises alike.
+legend | 無敵だ！ | muteki da | Unbeatable! | 無 is without and 敵 is enemy: nobody left who can beat you.
+legend | 伝説だ！ | densetsu da | Legendary! | 伝説 is a legend, a story people pass on.
+near | あと少し！ | ato sukoshi | Almost there! | あと is what's left, and 少し is a little: just a little left.
+near | もうちょっと！ | mou chotto | Just a little more! | もう before an amount means more, as in もう一つ, one more.
+near | もうすぐだ！ | mou sugu da | Nearly there! | もうすぐ is any moment now.
+near | 頑張れ！ | ganbare | You can do it! | From 頑張る, to keep at it. What people shout at races and games. The polite form is 頑張ってください.
+record | 新記録！ | shinkiroku | New record! | 新 is new and 記録 is a record. You'll hear it in sports news.
+ended | 惜しい！ | oshii | So close! | Said when something almost worked, such as a ball that just misses the goal.
+ended | ドンマイ！ | donmai | Don't worry about it! | From the English “don't mind”. Teammates call it out after a mistake.
+ended | もう一回！ | mou ikkai | One more time! | 一回 is one time, so with もう it's one more time.
+ended | 次があるよ！ | tsugi ga aru yo | There's always a next time! | 次 is next. Friends say it after a loss.
+perfect | 完璧！ | kanpeki | Perfect! | 完 is complete and 璧 is a flawless jewel.
+perfect | 満点！ | manten | Full marks! | 満 is full and 点 is points: every point on the test.
+goal | 目標達成！ | mokuhyou tassei | Goal reached! | 目標 is a goal and 達成 is reaching it. Seen in games, at work and on posters.
+goal | よく頑張ったね！ | yoku ganbatta ne | You worked hard! | Warm praise for effort. Parents and teachers say it, not someone younger to someone older.
+goal | お疲れ様！ | otsukaresama | Good work! | Said to someone who has finished working. It thanks them for the effort.
+streak | 続いてるね！ | tsuzuiteru ne | You're keeping it going! | 続く is to continue. Casual, short for 続いているね.
+streak | 今日もえらい！ | kyou mo erai | Good job again today! | えらい praises someone for doing the right thing. It's friendly and a little playful.
+`;
+
 // ── Stickers ────────────────────────────────────────────────
 //   picture | Japanese | romaji | English | how rare: common, rare or special
 // Each sticker you pull also adds its word to your reviews.

@@ -1,7 +1,7 @@
 // What keeps you coming back: Keshi the eraser, the daily goal, ranks, quests, capsules,
 // streak protection and reminders. Shown at the top of the Daily page and in the header.
 
-window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speech, explain, me, go, busy }) => {
+window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, questions, speech, explain, me, go, busy }) => {
   const p = progress.p;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
   const count = (n, one, many = one + "s") => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
@@ -14,6 +14,22 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speec
   const QUEST_XP = 10, COMEBACK_XP = 20;
   const MILESTONES = [3, 7, 14, 30, 50, 100, 150, 200, 300, 365];                       // streaks that earn a capsule
   const ODDS = { special: 6, rare: 24, common: 70 };                                    // out of 100
+  // Goals. Reach one and the next number becomes your goal. After the last, they keep growing by the same step.
+  const DAY_XP = 5, LONG_XP = 15;                                                       // a goal for today, and an all-time one, which also earns a capsule
+  const DAY_GOALS = {
+    minutes: [5, 10, 20, 30, 45, 60, 90, 120, 180],
+    answers: [20, 50, 100, 150, 200, 300, 400, 500],
+    right: [15, 40, 80, 120, 160, 250, 350],
+    accuracy: [[70, 20], [80, 30], [85, 50], [90, 75], [95, 100]],                      // percent right, over at least this many answers
+  };
+  const LONG_GOALS = {
+    minutes: [30, 60, 180, 300, 600, 1200, 1800, 3000, 6000],
+    answers: [50, 100, 250, 500, 1000, 2000, 3500, 5000, 7500, 10000],
+    right: [50, 100, 200, 400, 800, 1500, 3000, 4500, 6500, 9000],
+    accuracy: [60, 70, 80, 85, 90, 95],                                                 // over your last 100 answers
+    learned: [10, 25, 50, 100, 250, 500, 1000, 1500, 2000],
+    lessons: [1, 5, 10, 25, 50, 75, 100, 125, 150, 175, 200],
+  };
   const RANKS = [[1, "新入生", "New student"], [3, "生徒", "Student"], [5, "常連", "Regular"], [8, "先輩", "Senpai"], [12, "職人", "Craftsperson"], [16, "達人", "Expert"], [20, "師匠", "Master"], [30, "伝説", "Legend"]];
   const xpFor = rank => 25 * rank * (rank - 1);      // rank 2 at 50 XP, 3 at 150, 4 at 300, 5 at 500…
   const rankAt = xp => Math.floor((1 + Math.sqrt(1 + 4 * xp / 25)) / 2);
@@ -44,6 +60,20 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speec
     box.innerHTML = `<svg viewBox="0 0 120 108"><path class="arm" d="${ARMS[mood]}"/><path class="body" d="M28 26q-1-14 13-14l40 2q12 1 11 13v66q0 5-5 5H33q-5 0-5-5z"/><path class="sleeve" d="M25 58h70v38q0 6-6 6H31q-6 0-6-6z"/><text x="60" y="89" text-anchor="middle">消</text><g class="face">${FACES[mood]}</g></svg>`;
     return box;
   };
+
+  // ── Cheers ────────────────────────────────────────────────
+  const CHEERS = (window.CHEERS || "").split("\n").filter(l => l.includes(" | ")).map(l => { const [when, ja, romaji, en, note = ""] = l.split(" | ").map(s => s.trim()); return { when, ja, romaji, en, note }; });
+  p.cheers ??= {};                                   // Japanese → how many times you've heard it
+  let lastCheer = "";
+  // Ones you haven't heard yet come first, and never the same one twice in a row.
+  const praise = when => {
+    const all = CHEERS.filter(c => c.when === when), other = all.filter(c => c.ja !== lastCheer), fresh = other.filter(c => !p.cheers[c.ja]), from = fresh.length ? fresh : other.length ? other : all;
+    const c = from[Math.floor(Math.random() * from.length)] || { ja: "すごい！", romaji: "sugoi", en: "Amazing!" };
+    lastCheer = c.ja;
+    p.cheers[c.ja] = (p.cheers[c.ja] || 0) + 1;
+    return c;
+  };
+  const inWords = c => [el("span", { className: "praise", lang: "ja" }, ...explain.ruby(c.ja)), ` ${c.romaji}, ${c.en.replace(/[.!]$/, "").toLowerCase().replace(/\bi\b/g, "I")}. `];
 
   const seed = text => { let h = 7; for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 2654435761) ^ (h >>> 13); return h >>> 0; };
   const line = (when, n = 0, salt = "") => {
@@ -119,10 +149,16 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speec
       progress.give(QUEST_XP);
     }
     if (p.comeback?.day === day && !p.comeback.paid && (d.right || 0) >= 10) { p.comeback.paid = 1; me.celebrate("👋", "Welcome back", `${COMEBACK_XP} XP for returning.`); progress.give(COMEBACK_XP); }
-    if ((d.xp || 0) >= p.goal && p.goalDay !== day) { p.goalDay = day; capsule(); petals(); me.celebrate("🎯", "Daily goal reached", "You earned a capsule. Open it on Daily."); }
+    if ((d.xp || 0) >= p.goal && p.goalDay !== day) { p.goalDay = day; capsule(); petals(); me.celebrate("🎯", "Daily goal reached", ...inWords(praise("goal")), "You earned a capsule. Open it on Daily."); }
     const n = progress.streak();
-    if (progress.counts(d) && MILESTONES.includes(n) && p.milestone !== n) { p.milestone = n; capsule(); petals(); me.celebrate("🔥", `${n} days in a row`, "You earned a capsule."); }
-    if (n < (p.milestone || 0)) p.milestone = 0;
+    if (progress.counts(d) && p.streakDay !== day) {
+      p.streakDay = day;
+      if (n === 1) p.oldBest = progress.bestStreak();   // what this streak has to beat
+      const next = nextDay(n), left = next - n, big = nextDay(n - 1) === n, record = p.oldBest >= 3 && n === p.oldBest + 1 ? "Your longest yet. " : "";
+      if (big) { capsule(); petals(); }
+      me.celebrate("🔥", n === 1 ? "Day 1. Your streak is on" : `${n} days in a row`, ...inWords(praise("streak")), `${record}${big ? "You earned a capsule. " : ""}${left === 1 ? `Almost at ${next}: one more day.` : `Next goal: ${next} days, ${left} to go.`}`);
+    }
+    reachGoals();
     const rank = rankAt(p.xp);
     if (rank > p.rank) { p.rank = rank; capsule(); petals(); me.celebrate("⭐", `Rank ${rank}: ${titleOf(rank)[1]}`, `${titleOf(rank)[2]}. You earned a capsule.`); }
     progress.keep();
@@ -131,28 +167,155 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speec
   };
   progress.onChange(() => { queued ||= setTimeout(settle, 0); });
 
-  // The running count of right answers in a row.
+  // ── Right answers in a row ────────────────────────────────
+  // A small counter names the next goal. Reach it and there's a cheer, then a new goal.
   const chip = document.body.appendChild(el("div", { id: "combo", hidden: true }));
   chip.setAttribute("aria-hidden", "true");
-  let fade = 0;
-  progress.onAnswer(({ right, combo }) => {
+  let fade = 0, near = { at: 0 };
+  // The next goal is the next round number, or your own record when that comes first and isn't right beside one.
+  const aim = (n, best) => {
+    const next = progress.nextRun(n), from = progress.RUNS.filter(t => t <= n).at(-1) || 0, last = n > progress.RUNS.at(-1) ? progress.nextRun(n - 1) === n ? n : next - 50 : from;
+    return best >= 5 && n <= best && best + 1 - last > 2 && next - best > 2 ? { n: best + 1, record: true, from: last } : { n: next, from: last };
+  };
+  const showRun = (n, best) => {
+    const goal = aim(n, best), left = goal.n - n, close = left <= (goal.n >= 20 ? 3 : 2);
+    if (close && near.at !== goal.n) near = { at: goal.n, cheer: praise("near") };
+    chip.replaceChildren(el("div", {}, el("b", { textContent: n }), el("span", { textContent: n >= 10 ? "in a row 🔥" : "in a row" })), meter(n - goal.from, goal.n - goal.from),
+      ...(close ? [el("span", { lang: "ja", className: "praise" }, ...explain.ruby(near.cheer.ja)), el("span", { textContent: goal.record ? `${near.cheer.en} ${left} more beats your best` : `Almost at ${goal.n}: ${left} left` })]
+        : [el("span", { textContent: goal.record ? `Beat your best: ${goal.n}` : `Next goal: ${goal.n}` })]));
+    chip.className = (n >= 20 ? "hot" : n >= 10 ? "warm" : "") + (close ? " close" : "");
+    showChip(8000);
+  };
+  const showChip = time => {
     clearTimeout(fade);
-    if (!right || combo < 3) { chip.hidden = true; return; }
-    chip.replaceChildren(el("b", { textContent: combo }), el("span", { textContent: "in a row" }));
     chip.hidden = false;
-    chip.className = combo % 5 ? "" : "big";
     chip.style.animation = "none"; void chip.offsetWidth; chip.style.animation = "";
-    fade = setTimeout(() => { chip.hidden = true; }, 5000);
+    fade = setTimeout(() => { chip.hidden = true; }, time);
+  };
+
+  // The big cheer at the top of the screen. The next tap or key clears it, so it never holds you up.
+  let slip = null, shownAt = 0, after = null, slipTimer = 0;
+  const hideCheer = () => { clearTimeout(slipTimer); slip?.remove(); slip = null; const then = after; after = null; then?.(); };
+  const cheer = (when, mark, what, then) => {
+    clearTimeout(slipTimer); slip?.remove();
+    const c = praise(when), quick = !!document.querySelector(".game-stage, .match");
+    const seal = el("div", { className: "seal" }, pen(mark === "" ? FLOWER : CIRCLE), ...(mark === "" ? [] : [el("b", { textContent: mark })]));
+    slip = el("div", { className: "cheer" + (quick ? " quick" : "") }, seal, el("div", {}, el("b", { className: "praise", lang: "ja" }, ...explain.ruby(c.ja)), el("i", { textContent: c.romaji }), el("strong", { textContent: c.en }), el("p", { textContent: what })));
+    $("toasts").prepend(slip);
+    chip.hidden = true;
+    shownAt = Date.now(); after = then;
+    slipTimer = setTimeout(hideCheer, quick ? 1500 : 4000);
+    progress.keep();
+  };
+  for (const what of ["pointerdown", "keydown"]) addEventListener(what, () => { if (slip && Date.now() - shownAt > 1200) hideCheer(); }, { capture: true });
+
+  progress.onAnswer(({ right, combo, was, best }) => {
+    if (!right) {
+      if (was < 5) { chip.hidden = true; return; }
+      const goal = aim(was, best), close = goal.n - was <= 3, all = CHEERS.filter(c => c.when === "ended"), c = close ? all[0] : all[1 + was % Math.max(1, all.length - 1)] || all[0];
+      if (c) p.cheers[c.ja] = (p.cheers[c.ja] || 0) + 1;
+      chip.className = "ended";
+      chip.replaceChildren(...(c ? [el("span", { lang: "ja", className: "praise" }, ...explain.ruby(c.ja)), el("span", { textContent: c.en })] : []),
+        el("span", { textContent: `You got ${was} in a row${was > best ? ", your best yet" : close ? `, ${goal.n - was} short of ${goal.n}` : ""}.` }));
+      return showChip(6000);
+    }
+    if (combo < 2) { chip.hidden = true; return; }
+    const goal = aim(combo - 1, best);
+    if (combo !== goal.n) return slip ? 0 : showRun(combo, best);
+    const next = aim(combo, best), record = goal.record || combo > best && best >= 5;
+    if (combo >= 20) petals();
+    cheer(record && goal.record ? "record" : combo >= 50 ? "legend" : combo >= 20 ? "great" : combo >= 10 ? "good" : "start", combo,
+      `${combo} in a row${record ? ", your best yet" : ""}. ${next.record ? `Next goal: beat your best with ${next.n}.` : `Next goal: ${next.n}.`}`, () => { if (progress.combo() >= 2) showRun(progress.combo(), best); });
   });
+  progress.onFinish((right, total) => { if (total >= 5 && right === total) cheer("perfect", "", `${right} of ${total} right.`); });
+
+  // ── Goals that move up ────────────────────────────────────
+  const nextDay = n => MILESTONES.find(m => m > n) ?? (Math.floor(n / 100) + 1) * 100;
+  const rung = (list, i) => list[i] ?? list.at(-1) + (i - list.length + 1) * (list.at(-1) - list.at(-2));
+  const span = m => m < 60 ? `${Math.floor(m)} min` : m % 60 < 1 || m >= 600 ? count(Math.floor(m / 60), "hour") : `${Math.floor(m / 60)} h ${Math.floor(m % 60)} min`;
+  const sum = i => Object.values(p.areas).reduce((n, a) => n + a[i], 0);
+  const recent = () => [...p.recent].filter(x => x === "1").length;
+  // name, how many so far, how to write a number, and the words for a goal that was reached
+  const DAY = {
+    minutes: ["Study time", d => progress.minutesOn(d), span, n => `${span(n)} of study today`],
+    answers: ["Questions answered", d => d.answers || 0, String, n => `${n} questions today`],
+    right: ["Right answers", d => d.right || 0, String, n => `${n} right answers today`],
+  };
+  const LONG = {
+    minutes: ["Study time", () => progress.minutes(), span, n => `${span(n)} of study in all`],
+    answers: ["Questions answered", () => sum(1), n => n.toLocaleString("en-US"), n => `${n.toLocaleString("en-US")} questions answered`],
+    right: ["Right answers", () => sum(0), n => n.toLocaleString("en-US"), n => `${n.toLocaleString("en-US")} right answers`],
+    learned: ["Cards learned", () => Object.values(p.cards).filter(c => c[2] >= progress.LEARNED_AFTER).length, n => n.toLocaleString("en-US"), n => `${n.toLocaleString("en-US")} cards learned`],
+    lessons: ["Lessons finished", () => Object.values(p.lessons).filter(l => l.last).length, String, n => count(n, "lesson") + " finished"],
+  };
+  const dayAt = () => p.dayGoals?.day === progress.today() ? p.dayGoals.at : (p.dayGoals = { day: progress.today(), at: {} }).at;
+  // Moves each goal up past everything you've reached, and says what that was.
+  const climb = () => {
+    const d = today(), at = dayAt(), long = p.longGoals ??= {}, got = [];
+    const up = (box, id, list, passed, say, isDay) => {
+      let i = box[id] || 0; const from = i;
+      while ((typeof list[0] === "number" && id !== "accuracy" && !(id === "lessons" && i >= list.length) || i < list.length) && passed(id === "accuracy" ? list[i] : rung(list, i))) i++;
+      if (i > from) { box[id] = i; const next = id === "accuracy" || id === "lessons" ? list[i] : rung(list, i); got.push({ isDay, say: say(id === "accuracy" ? list[i - 1] : rung(list, i - 1)), next, id }); }
+    };
+    for (const id in DAY) up(at, id, DAY_GOALS[id], n => DAY[id][1](d) >= n, DAY[id][3], true);
+    up(at, "accuracy", DAY_GOALS.accuracy, ([percent, n]) => (d.answers || 0) >= n && (d.right || 0) / d.answers * 100 >= percent, ([percent, n]) => `${percent}% right over ${n} answers today`, true);
+    for (const id in LONG) { const now = LONG[id][1](); up(long, id, LONG_GOALS[id], n => now >= n, LONG[id][3], false); }
+    up(long, "accuracy", LONG_GOALS.accuracy, n => p.recent.length >= 100 && recent() >= n, n => `${n}% right over your last 100 answers`, false);
+    return got;
+  };
+  const nextText = ({ id, isDay, next }) => next === undefined ? "" : id === "accuracy" ? isDay ? `Next goal: ${next[0]}% over ${next[1]} answers.` : `Next goal: ${next}%.` : `Next goal: ${(isDay ? DAY : LONG)[id][2](next)}.`;
+  // What you had already done before goals existed counts as reached, without a pile of rewards.
+  if (!p.longGoals) { climb(); progress.keep(); }
+  p.streakDay ??= progress.counts(today()) ? progress.today() : "";
+  const reachGoals = () => {
+    const got = climb();
+    if (!got.length) return;
+    const long = got.filter(g => !g.isDay), first = long[0] || got[0], rest = got.length - 1;
+    if (long.length) { capsule(); petals(); }
+    me.celebrate(long.length ? "🏆" : "🎯", first.say, ...inWords(praise("goal")), `${rest ? `You reached ${rest === 1 ? "another goal" : `${rest} more goals`} too. ` : ""}${long.length ? "You earned a capsule. " : ""}${nextText(first)}`);
+    progress.give(long.length * LONG_XP + (got.length - long.length) * DAY_XP);
+  };
+
+  // One line per goal: where you are, the next number, and how far it is.
+  const goalRows = isDay => {
+    const d = today(), at = isDay ? dayAt() : p.longGoals, set = isDay ? DAY : LONG, lists = isDay ? DAY_GOALS : LONG_GOALS;
+    const rows = Object.entries(set).map(([id, [name, now, write]]) => {
+      const i = at[id] || 0, have = now(d), goal = id === "lessons" && i >= lists[id].length ? null : rung(lists[id], i);
+      return goal === null ? { name, value: write(have), now: 1, goal: 1, left: "All of them. Amazing." } : { id, name, value: `${id === "minutes" && goal < 60 ? Math.floor(have) : write(have)} of ${write(goal)}`, now: have, goal, left: `${write(id === "minutes" ? Math.ceil(goal - have) : goal - have)} to go` };
+    });
+    const i = at.accuracy || 0, next = lists.accuracy[i], total = isDay ? d.answers || 0 : p.recent.length, right = isDay ? d.right || 0 : recent(), percent = total ? Math.round(right / total * 100) : null, need = next && (isDay ? next[1] : 100), want = next && (isDay ? next[0] : next);
+    const name = isDay ? "Accuracy" : "Accuracy, last 100 answers", value = percent === null ? "No answers yet" : `${percent}% right`;
+    rows.push(!next ? { name, value, now: 1, goal: 1, left: "Every goal reached. Keep it up." }
+      : total < need ? { id: "accuracy", name, value, now: total, goal: need, left: `${want}% counts after ${need - total} more answers`, slow: true }
+      : { id: "accuracy", name, value, now: percent, goal: want, left: `Next goal: ${want}%` });
+    if (!isDay) {
+      const n = progress.streak(), to = nextDay(n), run = p.bestRun, far = progress.nextRun(run);
+      rows.unshift({ name: "Day streak", value: `${n} of ${to}`, now: n, goal: to, left: `${count(to - n, "day")} to go` }, { name: "Best run of right answers", value: `${run} of ${far}`, now: run, goal: far, left: `${far - run} more in a row` });
+    }
+    return rows;
+  };
+  const isNear = r => !r.slow && r.now < r.goal && r.now / r.goal >= .8;
+  const goalGrid = isDay => el("div", { className: "goals" + (isDay ? " today-goals" : "") }, ...goalRows(isDay).map(r => el("div", { className: "goal-row" + (isNear(r) ? " near" : "") },
+    el("span", { textContent: r.name }), el("b", { textContent: r.value }), meter(r.now, r.goal), el("small", { textContent: isNear(r) ? `Almost! ${r.left}` : r.left }))));
+  // The Goals part of the Profile page, with every cheer you've heard and what it means.
+  const goals = () => {
+    const heard = CHEERS.filter(c => p.cheers[c.ja]), missing = CHEERS.length - heard.length;
+    return el("div", { className: "goals-page" }, el("p", { className: "hint", textContent: "Reach one and the next number becomes your goal. Each earns 15 XP and a capsule. Today's goals are on Daily." }), goalGrid(false),
+      el("details", { className: "cheers" }, el("summary", { textContent: `Cheers you've heard: ${heard.length} of ${CHEERS.length}` }), el("p", { className: "hint", textContent: heard.length ? `The Japanese you see when you do well, and when people really say it.${missing ? " Longer runs bring new ones." : ""}` : "Get five right in a row to hear your first one." }),
+        ...heard.map(c => el("div", {}, runner.line(c.ja, c.romaji, c.en), ...(c.note ? [el("p", { className: "hint", textContent: c.note })] : [])))));
+  };
 
   // The nearest thing within reach, shown when a round ends.
   const almost = () => {
     if (busy()) return null;
     const d = today(), xp = d.xp || 0, rank = rankAt(p.xp), toRank = xpFor(rank + 1) - p.xp, near = quests().filter(q => q.now < q.goal).sort((a, b) => b.now / b.goal - a.now / a.goal)[0];
     const rest = xp >= p.goal && !p.broken, open = rest && p.capsules > 0;   // goal done: offer the capsule, not more work
+    const run = progress.combo(), to = aim(run, p.run?.best || 0), close = goalRows(true).filter(isNear).sort((a, b) => b.now / b.goal - a.now / a.goal)[0];
     const text = open ? `You have ${count(p.capsules, "capsule")} to open.` : p.broken?.day === progress.today() ? `${Math.max(1, progress.REPAIR_XP - xp)} XP to get your ${p.broken.was}-day streak back.`
+      : !rest && run >= 3 && to.n - run <= 5 ? `You're at ${run} in a row. ${to.n - run} more ${to.record ? "beats your best" : `makes ${to.n}`}.`
       : xp < p.goal && p.goal - xp <= 25 ? `Only ${p.goal - xp} XP to today's goal.`
       : toRank <= 25 ? `Only ${toRank} XP to rank ${rank + 1}.`
+      : close && !rest ? `Almost there: ${close.name.toLowerCase()}, ${close.value}.`
       : near && near.now ? `${near.text}: ${near.now} of ${near.goal}.`
       : xp >= p.goal ? `Goal done. Come back tomorrow for day ${progress.streak() + 1}.` : `${p.goal - xp} XP to today's goal.`;
     return el("div", { className: "almost" }, el("p", { textContent: text }), open ? button("Open it", () => go("daily"), "quiet") : button("One more minute", () => go("play", "sprint"), "quiet"));
@@ -264,10 +427,10 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speec
     }));
     week.setAttribute("aria-label", `${Array.from({ length: 7 }, (_, i) => progress.counts(p.days[progress.plus(monday, i)])).filter(Boolean).length} days studied this week`);
     const safe = progress.counts(d), hoursLeft = 24 - new Date().getHours(), tape = `${count(p.tapes, "correction tape")} left. ${p.tapes ? "Each one covers a missed day by itself." : `You get one every ${progress.TAPE_EVERY} days of streak.`}`;
-    const broken = p.broken?.day === progress.today();
+    const broken = p.broken?.day === progress.today(), toNext = nextDay(n) - n;
     const streakBox = el("div", { className: "hub-part" }, el("h3", { textContent: n ? `🔥 ${count(n, "day")} in a row` : "🔥 Start a streak today" }), week,
-      ...(broken ? [el("p", { textContent: `You missed yesterday and your ${p.broken.was}-day streak broke. Earn ${progress.REPAIR_XP} XP today and it's back.` }), meter(xp, progress.REPAIR_XP)] : [el("p", { textContent: safe ? "Today is safe." : n ? `Not safe yet. Five answers will do it, and you have about ${count(hoursLeft, "hour")}.` : "Five answers count as a day." })]),
-      el("p", { className: "hint", textContent: tape }));
+      ...(broken ? [el("p", { textContent: `You missed yesterday and your ${p.broken.was}-day streak broke. Earn ${progress.REPAIR_XP} XP today and it's back.` }), meter(xp, progress.REPAIR_XP)] : [el("p", { textContent: safe ? `Today is safe. ${toNext === 1 ? `Almost at ${nextDay(n)}: one more day.` : `${toNext} more days to ${nextDay(n)}.`}` : n ? `Not safe yet. Five answers will do it, and you have about ${count(hoursLeft, "hour")}.` : "Five answers count as a day." })]),
+      ...(broken || !n ? [] : [meter(n, nextDay(n))]), el("p", { className: "hint", textContent: tape }));
     const goalBox = el("div", { className: "hub-part" }, el("h3", { textContent: "🎯 Today's goal" }), el("p", { className: "big-number" }, el("b", { textContent: xp }), ` of ${p.goal} XP`), meter(xp, p.goal),
       el("p", { textContent: `Rank ${rank}, ` }, el("span", { lang: "ja", textContent: title[1] }), ` (${title[2]})`), meter(p.xp - from, to - from), el("p", { className: "hint", textContent: `${to - p.xp} XP to rank ${rank + 1}` }));
     const list = quests(), questBox = el("div", { className: "hub-part" }, el("h3", { textContent: "📜 Today's quests" }), ...list.map(q => {
@@ -278,11 +441,12 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, progress, questions, speec
     const capsuleBox = el("div", { className: "capsule" });
     capsuleBox.append(ball(), el("div", {}, el("b", { textContent: p.capsules ? `${count(p.capsules, "capsule")} to open` : "No capsules right now" }), el("p", { textContent: p.capsules ? "There's a sticker inside, and its word to learn." : "Reach your goal, finish all three quests, or go up a rank." }),
       el("div", { className: "acts" }, ...(p.capsules ? [button("Open one", () => openCapsule(capsuleBox), "main")] : []), button(`Stickers: ${owned()} of ${stickers.length}`, () => go("play", "album"), "quiet"))));
-    hubBox.replaceChildren(...(style === "off" ? [] : [el("div", { className: "hello" }, pokeBox, words)]), el("div", { className: "hub-grid" }, streakBox, goalBox, questBox), capsuleBox, settings());
+    hubBox.replaceChildren(...(style === "off" ? [] : [el("div", { className: "hello" }, pokeBox, words)]), el("div", { className: "hub-grid" }, streakBox, goalBox, questBox),
+      el("div", {}, el("div", { className: "goals-head" }, el("h3", { textContent: "Goals for today" }), button("All-time goals", () => go("profile"), "quiet")), goalGrid(true)), capsuleBox, settings());
   };
   const hub = () => { hubBox = el("div", { className: "hub" }); fillHub(); return hubBox; };
 
   drawStatus();
   queued ||= setTimeout(settle, 0);
-  return { hub, almost, album, owned, petals, keshi, odds: ODDS, rank: () => rankAt(p.xp), style: () => style };
+  return { hub, goals, almost, album, owned, petals, keshi, odds: ODDS, rank: () => rankAt(p.xp), style: () => style };
 };

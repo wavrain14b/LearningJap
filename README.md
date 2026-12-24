@@ -62,10 +62,13 @@ Cards you add yourself get a breakdown too. It matches the words it already know
 - **Streak:** a day counts after five answers or one daily. Correction tape covers a missed day by itself. You start with one, get another every 7 days, and can hold two. With no tape left, 40 XP the next day repairs the streak.
 - **Daily goal:** 20, 50, 100 or 200 XP. Reaching it earns a capsule. So do finishing all three quests, going up a rank and streak milestones.
 - **Capsules:** each holds one of 60 stickers: about 70 in 100 are common, 24 rare and 6 special. Each new sticker adds its word to your reviews.
-- **In a row:** 5, 10, 20, 30, 50 and 100 right answers in a row earn bonus XP, each once a day.
+- **In a row:** a counter names your next goal: 5, 10, 15, 20, 30, 40, 50, 75 and 100 right answers in a row, then every 50. Near your own record, that becomes the goal. Each round number earns bonus XP once a day. A miss ends the run.
+- **Cheers:** each goal brings a cheer in Japanese and English. The Profile page keeps the ones you've heard, with what they mean and when people say them.
+- **Goals:** study time, questions, right answers and accuracy, for today (Daily page) and all time (Profile page, with streak, best run, cards learned and lessons too). Reach one and the next number becomes your goal. A goal for today earns 5 XP. An all-time one earns 15 XP and a capsule.
+- **Study time:** counts the time between taps and keys while the app is open. A pause of more than 90 seconds isn't counted.
 - **Learned:** three right answers in a row.
 
-You can change all of these numbers at the top of `progress.js`. The achievements are the `badges` list in `me.js`. The steps and minutes of each study session are the `SESSIONS` list at the top of `study.js`.
+You can change all of these numbers at the top of `progress.js` and `habit.js`. The goals are the `DAY_GOALS` and `LONG_GOALS` lists in `habit.js`. The cheers are in [`rewards.js`](https://github.com/wavrain14b/LearningJap/edit/main/rewards.js), one per line, so you can add your own. The achievements are the `badges` list in `me.js`. The steps and minutes of each study session are the `SESSIONS` list at the top of `study.js`.
 
 ## Friends and reminders
 
@@ -105,8 +108,8 @@ Download the files and open `index.html`. There is nothing to install.
 | `study.js` | The Study page and the Practice tab |
 | `questions.js` | Makes the questions and decides how hard to ask them |
 | `speech.js` | Reads Japanese out loud |
-| `rewards.js` | What Keshi says, the 60 stickers and the facts in the feed. Made for editing |
-| `habit.js` | Goal, quests, ranks, capsules and reminders, with the numbers you can change at the top |
+| `rewards.js` | What Keshi says, the cheers, the 60 stickers and the facts in the feed. Made for editing |
+| `habit.js` | Goals, runs, quests, ranks, capsules and reminders, with the numbers you can change at the top |
 | `play.js` | The feed, Sprint, Match, the weekly race and friend codes |
 | `me.js` | The Daily, Review and Profile pages, and the achievements |
 | `draw.js` | The Draw tab and the stroke checker |

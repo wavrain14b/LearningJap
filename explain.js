@@ -54,6 +54,7 @@ window.makeExplain = ({ el, load, save, kana, speech, topics, grammar, lessons }
     const patterns = rows(B.patterns).map(parts => { const [name, text] = parts.splice(-2); return { find: new RegExp(parts.join("|")), name, text }; });
     const notes = rows(window.READING_NOTES, " | ").map(([text, reading, note]) => ({ text, reading, note }));
     const background = new Map(rows(window.BACKGROUND, " | ").map(([ja, note]) => [bare(ja), note]));
+    for (const [, ja, , , note] of rows(window.CHEERS)) if (note) background.set(bare(ja), note);
     const settings = new Map(rows(window.SETTINGS, " | "));
     return D = { words, forms, sentences, first, used, kanji, patterns, notes, background, settings, longest: Math.max(...[...first.keys()].map(k => k.length)) };
   };
