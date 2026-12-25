@@ -639,7 +639,7 @@
   const showTop = () => scrollTo(0, 0);
   const openTab = name => { tab = name; save("open-tab", tab); drawPicker(); };
   const drawing = makeDrawing({ el, load, save, play, pen, CIRCLE, shuffle, progress, kana: KANA, kanji, LEVELS, cueFor, starred, switcher });
-  const speech = makeSpeech({ el });
+  const speech = makeSpeech({ el, volume: () => sound ? Math.min(1, volume * 1.6) : 0 });   // a voice is quieter than the answer sounds
   const explain = makeExplain({
     el, load, save, kana: KANA, speech, grammar: () => LEVELS.flatMap(l => grammar[l]), lessons: () => lessons.all,
     topics: () => [...phrases, ...talks.map(t => ({ ...t, talk: true }))],
@@ -656,7 +656,7 @@
   };
   const me = makeMe({
     el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, runner, explain, lessons, questions, LEVELS, kanji, grammar, cardById, go: goTo,
-    headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; }, hub: () => habit.hub(), goals: () => habit.goals(), ranks: () => rankings,
+    headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; }, hub: () => habit.hub(), goals: () => habit.goals(), cheered: () => habit.cheered("goal"), ranks: () => rankings,
   });
   const study = makeStudy({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, lessons, questions, speech, writing: window.WRITING, LEVELS, me: () => me, go: goTo });
   const habit = makeHabit({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, questions, speech, explain, me, go: goTo, busy: study.running });

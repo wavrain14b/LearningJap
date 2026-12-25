@@ -73,7 +73,22 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     p.cheers[c.ja] = (p.cheers[c.ja] || 0) + 1;
     return c;
   };
-  const inWords = c => [el("span", { className: "praise", lang: "ja" }, ...explain.ruby(c.ja)), ` ${c.romaji}, ${c.en.replace(/[.!]$/, "").toLowerCase().replace(/\bi\b/g, "I")}. `];
+  // Saying them out loud. The English comes along until you know the cheer.
+  const ENGLISH_UNTIL = 5;                            // times heard
+  let aloud = load("cheer-voice", "both");            // both, ja or off
+  const sayCheer = (c, count = null) => {
+    if (aloud === "off") return;
+    speech.cheer([...(count ? [count.ja + "！"] : []), c.ja], aloud === "both" && (p.cheers[c.ja] || 0) <= ENGLISH_UNTIL ? `${count ? count.en + ". " : ""}${c.en}` : "");
+  };
+  // Numbers with their counter: 10問連続, ten questions in a row, and 3日連続, three days in a row.
+  const DIGIT = ["", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"], ODD = { 300: "さんびゃく", 600: "ろっぴゃく", 800: "はっぴゃく", 3000: "さんぜん", 8000: "はっせん" };
+  const inKana = n => [1000, 100, 10, 1].map(unit => { const d = Math.floor(n / unit) % 10; return !d ? "" : ODD[d * unit] ?? (unit === 1 ? DIGIT[d] : (d === 1 ? "" : DIGIT[d]) + { 1000: "せん", 100: "ひゃく", 10: "じゅう" }[unit]); }).join("");
+  const DAY_NAMES = { 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか", 7: "なのか", 8: "ようか", 9: "ここのか", 10: "とおか", 14: "じゅうよっか", 17: "じゅうしちにち", 19: "じゅうくにち", 20: "はつか", 24: "にじゅうよっか", 27: "にじゅうしちにち", 29: "にじゅうくにち" };
+  const inARow = (n, days) => days && n === 1 ? { ja: "1日目", kana: "いちにちめ", en: "Day one" } : { ja: `${n}${days ? "日" : "問"}連続`, kana: (days ? DAY_NAMES[n] ?? inKana(n) + "にち" : inKana(n) + "もん") + "れんぞく", en: `${n} ${days ? "days " : ""}in a row` };
+  const counted = c => [el("span", { className: "counted", lang: "ja" }, el("ruby", {}, c.ja, el("rt", { textContent: c.kana }))), ` ${explain.roman(c.kana).replace(/renzoku$/, " renzoku")}`];
+
+  // The words for a note. It's said out loud when the note appears, not while it waits its turn.
+  const inWords = (c, count) => [...(count ? [...counted(count), ". "] : []), el("span", { className: "praise", lang: "ja", aloud: () => sayCheer(c, count) }, ...explain.ruby(c.ja)), ` ${c.romaji}, ${c.en.replace(/[.!]$/, "").toLowerCase().replace(/\bi\b/g, "I")}. `];
 
   const seed = text => { let h = 7; for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 2654435761) ^ (h >>> 13); return h >>> 0; };
   const line = (when, n = 0, salt = "") => {
@@ -145,7 +160,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
       p.quests.paid[q.id] = 1;
       const all = quests().every(x => x.paid);
       if (all) capsule();
-      me.celebrate("📜", all ? "All three quests done" : "Quest done", all ? "You earned a capsule. Open it on Daily." : q.text);
+      me.celebrate("📜", all ? "All three quests done" : "Quest done", ...inWords(praise("goal")), all ? "You earned a capsule. Open it on Daily." : q.text);
       progress.give(QUEST_XP);
     }
     if (p.comeback?.day === day && !p.comeback.paid && (d.right || 0) >= 10) { p.comeback.paid = 1; me.celebrate("👋", "Welcome back", `${COMEBACK_XP} XP for returning.`); progress.give(COMEBACK_XP); }
@@ -156,11 +171,11 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
       if (n === 1) p.oldBest = progress.bestStreak();   // what this streak has to beat
       const next = nextDay(n), left = next - n, big = nextDay(n - 1) === n, record = p.oldBest >= 3 && n === p.oldBest + 1 ? "Your longest yet. " : "";
       if (big) { capsule(); petals(); }
-      me.celebrate("🔥", n === 1 ? "Day 1. Your streak is on" : `${n} days in a row`, ...inWords(praise("streak")), `${record}${big ? "You earned a capsule. " : ""}${left === 1 ? `Almost at ${next}: one more day.` : `Next goal: ${next} days, ${left} to go.`}`);
+      me.celebrate("🔥", n === 1 ? "Day 1. Your streak is on" : `${n} days in a row`, ...inWords(praise("streak"), inARow(n, true)), `${record}${big ? "You earned a capsule. " : ""}${left === 1 ? `Almost at ${next}: one more day.` : `Next goal: ${next} days, ${left} to go.`}`);
     }
     reachGoals();
     const rank = rankAt(p.xp);
-    if (rank > p.rank) { p.rank = rank; capsule(); petals(); me.celebrate("⭐", `Level ${rank}: ${titleOf(rank)[1]}`, `${titleOf(rank)[2]}. You earned a capsule.`); }
+    if (rank > p.rank) { p.rank = rank; capsule(); petals(); me.celebrate("⭐", `Level ${rank}: ${titleOf(rank)[1]}`, `${titleOf(rank)[2]}. `, ...inWords(praise("goal")), `You earned a capsule.`); }
     progress.keep();
     drawStatus();
     if (hubBox?.isConnected && !hubBox.contains(document.activeElement)) fillHub();
@@ -198,9 +213,10 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
   const hideCheer = () => { clearTimeout(slipTimer); slip?.remove(); slip = null; const then = after; after = null; then?.(); };
   const cheer = (when, mark, what, then) => {
     clearTimeout(slipTimer); slip?.remove();
-    const c = praise(when), quick = !!document.querySelector(".game-stage, .match");
+    const c = praise(when), quick = !!document.querySelector(".game-stage, .match"), row = mark === "" ? null : inARow(mark);
     const seal = el("div", { className: "seal" }, pen(mark === "" ? FLOWER : CIRCLE), ...(mark === "" ? [] : [el("b", { textContent: mark })]));
-    slip = el("div", { className: "cheer" + (quick ? " quick" : "") }, seal, el("div", {}, el("b", { className: "praise", lang: "ja" }, ...explain.ruby(c.ja)), el("i", { textContent: c.romaji }), el("strong", { textContent: c.en }), el("p", { textContent: what })));
+    slip = el("div", { className: "cheer" + (quick ? " quick" : "") }, seal, el("div", {}, el("b", { className: "praise", lang: "ja" }, ...explain.ruby(c.ja)), el("i", { textContent: c.romaji }), el("strong", { textContent: c.en }), el("p", {}, ...(row ? [...counted(row), ". "] : []), what)));
+    quick ? sayCheer(c) : sayCheer(c, row);
     $("toasts").prepend(slip);
     chip.hidden = true;
     shownAt = Date.now(); after = then;
@@ -302,6 +318,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     const heard = CHEERS.filter(c => p.cheers[c.ja]), missing = CHEERS.length - heard.length;
     return el("div", { className: "goals-page" }, el("p", { className: "hint", textContent: "Reach one and the next number becomes your goal. Each earns 15 XP and a capsule. Today's goals are on Daily." }), goalGrid(false),
       el("details", { className: "cheers" }, el("summary", { textContent: `Cheers you've heard: ${heard.length} of ${CHEERS.length}` }), el("p", { className: "hint", textContent: heard.length ? `The Japanese you see when you do well, and when people really say it.${missing ? " Longer runs bring new ones." : ""}` : "Get five right in a row to hear your first one." }),
+        ...[inARow(10), inARow(3, true)].map((c, i) => el("div", {}, el("p", {}, ...counted(c), `, ${c.en}`), el("p", { className: "hint", textContent: i ? "日 counts days, and 連続 is one after another. The days have their own sounds up to ten: 2 is ふつか, 3 is みっか. That's why it isn't さんにち." : "問 counts questions, and 連続 is one after another. You hear this before a cheer, with the number you reached." }))),
         ...heard.map(c => el("div", {}, runner.line(c.ja, c.romaji, c.en), ...(c.note ? [el("p", { className: "hint", textContent: c.note })] : [])))));
   };
 
@@ -346,6 +363,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
       box.replaceChildren(el("div", { className: `sticker big ${s.rarity}` + (times > 1 ? " shiny" : "") }, el("span", { textContent: s.picture })),
         el("div", { className: "got" }, el("b", { lang: "ja" }, s.ja, speech.button(s.ja)), el("p", { textContent: `${s.romaji}, ${s.en}` }), ...(/[一-龯]/.test(s.ja) ? [explain.button(s.ja, s.romaji, s.en)] : []), el("p", { className: "hint", textContent: times === 1 ? `New ${s.rarity} sticker. Its word joins your reviews tomorrow.` : times === 2 ? "You had this one. Now it's shiny." : "Already shiny, so you get 3 XP." }), acts));
       acts.firstChild.focus({ preventScroll: true });
+      if (aloud !== "off") speech.cheer([s.ja], aloud === "both" && times <= ENGLISH_UNTIL ? s.en : "");
     }, calm() ? 0 : 900);
   };
   const album = () => el("div", { className: "album" }, ...stickers.map(s => {
@@ -403,13 +421,17 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     moods.setAttribute("aria-label", "How Keshi talks to you");
     const goals = el("div", { className: "levels", role: "group" }, ...GOALS.map(([n, name]) => { const b = button(`${name}, ${n}`, () => { p.goal = n; if ((today().xp || 0) >= n) p.goalDay = progress.today(); progress.keep(); drawStatus(); goals.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }); b.setAttribute("aria-pressed", n === p.goal); return b; }));
     goals.setAttribute("aria-label", "XP a day");
-    return el("details", { className: "habit-settings" }, el("summary", { textContent: "Goal, reminders and Keshi" }), el("div", {},
+    const voices = el("div", { className: "levels", role: "group" }, ...[["both", "Japanese, then English"], ["ja", "Japanese only"], ["off", "Off"]].map(([k, name]) => { const b = button(name, () => { aloud = k; save("cheer-voice", k); voices.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (k === "off") return; const c = CHEERS.find(c => c.when === "great"); if (c) speech.cheer([c.ja], k === "both" ? c.en : ""); }); b.setAttribute("aria-pressed", k === aloud); return b; }));
+    voices.setAttribute("aria-label", "Say cheers out loud");
+    return el("details", { className: "habit-settings" }, el("summary", { textContent: "Goal, reminders, cheers and Keshi" }), el("div", {},
       el("div", {}, el("h3", { textContent: "XP a day" }), goals),
       el("div", {}, el("h3", { textContent: "Remind me at" }), el("p", { className: "hint", textContent: p.times.length ? `You usually start around ${clock(usual())}, so that's the suggestion.` : "Pick a time you're usually free." }), el("div", { className: "acts" }, time, file, google, here), note),
+      el("div", {}, el("h3", { textContent: "Say cheers out loud" }), el("p", { className: "hint", textContent: `Tap one to hear it. The English stops once you've met a cheer ${ENGLISH_UNTIL} times. The Sound button turns cheers off too.` }), el("p", { className: "needs no-voice", textContent: NO_VOICE }), voices),
       el("div", {}, el("h3", { textContent: "How Keshi talks to you" }), moods)));
   };
 
   // ── The top of the Daily page ─────────────────────────────
+  const NO_VOICE = "Your browser has no Japanese voice yet, so cheers stay silent. On Windows, open the app in Chrome or Edge while you're online, or add Japanese under Settings, Time and language, Speech.";
   let hubBox = null;
   const fillHub = () => {
     const d = today(), n = progress.streak(), xp = d.xp || 0, rank = rankAt(p.xp), title = titleOf(rank), [from, to] = [xpFor(rank), xpFor(rank + 1)], said = says();
@@ -465,5 +487,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     me.celebrate(emblem(rank.i), "Your skills have ranks now", `${skill} starts at ${rank.name}. See Rankings on Profile.`);
   };
 
-  return { promote, welcome, hub, goals, almost, album, owned, petals, keshi, odds: ODDS, rank: () => rankAt(p.xp), style: () => style };
+  const cheered = when => { const words = inWords(praise(when)); progress.keep(); return words; };   // for achievements
+
+  return { cheered, promote, welcome, hub, goals, almost, album, owned, petals, keshi, odds: ODDS, rank: () => rankAt(p.xp), style: () => style };
 };

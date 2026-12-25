@@ -1,12 +1,13 @@
 // Reads Japanese out loud with the voice built into your browser or device.
 // Buttons that need it stay hidden when there is no Japanese voice.
 
-window.makeSpeech = ({ el }) => {
+window.makeSpeech = ({ el, volume = () => 1 }) => {
   const synth = window.speechSynthesis;
-  let voice = null, turn = 0;
+  let voice = null, english = null, turn = 0, cheering = 0, latest = 0;
   const pick = () => {
-    const japanese = (synth?.getVoices?.() || []).filter(v => /^ja/i.test(v.lang));
+    const all = synth?.getVoices?.() || [], japanese = all.filter(v => /^ja/i.test(v.lang)), speaksEnglish = all.filter(v => /^en/i.test(v.lang));
     voice = japanese.find(v => /natural|google|nanami|o-ren|kyoko/i.test(v.name)) || japanese[0] || null;
+    english = speaksEnglish.find(v => /natural|google us|aria|samantha/i.test(v.name)) || speaksEnglish.find(v => /^en.us/i.test(v.lang)) || speaksEnglish[0] || null;
     document.documentElement.classList.toggle("can-hear", !!voice);
   };
   pick();
@@ -28,7 +29,25 @@ window.makeSpeech = ({ el }) => {
       });
     }
   };
-  const stop = () => { turn++; synth?.cancel(); };
+  // A cheer keeps going when you move on to the next question. Playing something else still ends it.
+  const stop = () => { if (cheering && cheering === turn) return; turn++; synth?.cancel(); };
+
+  // Says a cheer after the answer sound: the Japanese, then its English if you give one.
+  // It waits for anything already being said, and gives up if that takes too long.
+  const pause = ms => new Promise(done => setTimeout(done, ms));
+  const cheer = async (ja, en = "") => {
+    if (!voice || !volume()) return;
+    const mine = ++latest;
+    await pause(450);
+    for (let i = 0; i < 40 && synth.speaking && mine === latest; i++) await pause(150);
+    if (mine !== latest || synth.speaking) return;   // a newer cheer is waiting, or it's too late
+    const now = cheering = ++turn;
+    for (const [text, v] of [...ja.map(t => [t, voice]), ...(en && english ? [[en, english]] : [])]) {
+      if (now !== turn) break;
+      await new Promise(done => synth.speak(Object.assign(new SpeechSynthesisUtterance(text), { voice: v, lang: v.lang, rate: v === voice ? .95 : 1, pitch: 1.1, volume: volume(), onend: done, onerror: done })));
+    }
+    if (cheering === now) cheering = 0;
+  };
 
   const icon = () => {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -44,5 +63,5 @@ window.makeSpeech = ({ el }) => {
     b.setAttribute("aria-label", "Listen");
     return b;
   };
-  return { say, stop, button, can: () => !!voice };
+  return { say, stop, cheer, button, can: () => !!voice };
 };

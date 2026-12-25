@@ -463,7 +463,7 @@ textarea { font: inherit; color: inherit; background: none; border: 2px solid va
 .hear svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .can-hear .hear { display: inline-grid; place-items: center; }
 .sentence-line .hear { margin-block: 4px 0; }
-html:not(.can-hear) .needs-voice { display: none; }
+html:not(.can-hear) .needs-voice, .can-hear .no-voice { display: none; }
 
 /* Extra help inside questions */
 .diff mark { background: var(--pen); color: light-dark(#ffffff, #17352c); padding: 0 4px; border-radius: 2px; }
@@ -679,6 +679,7 @@ section > form .type-in { flex: 1 1 200px; width: auto; }
   .race li button { grid-column: 2 / -1; justify-self: start; }
   .feed-foot { min-height: 104px; }
   #combo { width: 168px; right: 10px; top: 10px; }
+  body:has(.badge-toast) #combo { visibility: hidden; }   /* one thing at a time on a small screen */
   .badge-toast { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 10px 12px; line-height: 1.35; }
   .badge-toast .badge-icon { width: 48px; height: 48px; font-size: 24px; }
   .badge-toast > .maru { inset: 9px auto auto 11px; width: 50px; height: 50px; }
@@ -814,3 +815,6 @@ rt { font-size: max(.5em, 13px); line-height: 1.1; font-weight: 600; color: var(
   .ranks-page dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .ranks-page dd { margin-bottom: 10px; }
 }
+
+/* The counted part of a cheer, such as 10問連続 */
+.counted { font-weight: 600; white-space: nowrap; }

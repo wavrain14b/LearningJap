@@ -1,6 +1,6 @@
 // Your own pages: Daily, Review and Profile, plus the achievements.
 
-window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, explain, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub, goals, ranks }) => {
+window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progress, explain, runner: { run, line }, lessons, questions, LEVELS, kanji, grammar, cardById, go, headerChanged, hub, goals, cheered, ranks }) => {
   const p = progress.p;
   const { kanaCards, PASS, passed, currentLevel, choose, asItem, areaOf, readIt, meanIt, drawIt, describe, pieces, words, sentences, using, family, question, share, weakest, mixed } = questions;
   const button = (textContent, onclick, className = "") => el("button", { textContent, onclick, className });
@@ -201,7 +201,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
   for (const what of ["pointerdown", "keydown"]) addEventListener(what, () => { if (clear && Date.now() - noteAt > 1500) { const end = clear; clear = null; end(); } }, { capture: true });
   const waiting = [];   // achievements earned together are shown one after another
   const celebrate = node => { if (node) waiting.push(node); if (waiting.length && document.querySelector(".game-stage, .match, .cheer")) setTimeout(celebrate, 1000);   // not in the middle of a game or over a cheer
-    else if (waiting.length && !toasts.querySelector(".badge-toast")) { noteAt = Date.now(); clear = toast(waiting.shift(), 4000, celebrate); } };
+    else if (waiting.length && !toasts.querySelector(".badge-toast")) { const note = waiting.shift(); noteAt = Date.now(); clear = toast(note, 4000, celebrate); note.querySelector(".praise")?.aloud?.(); } };
   let gained = 0, timer = 0;
   progress.onGain(amount => {
     gained += amount;
@@ -215,7 +215,7 @@ window.makeMe = ({ el, load, save, pen, CIRCLE, FLOWER, shuffle, showTop, progre
       for (const b of badges()) if (b.now >= b.goal && !p.badges[b.id]) {
         p.badges[b.id] = progress.today();
         progress.keep();
-        celebrate(el("div", { className: "toast badge-toast" }, el("span", { className: "badge-icon", lang: "ja", textContent: b.icon }), el("div", {}, el("b", { textContent: b.name }), el("p", { textContent: b.what })), pen(CIRCLE)));
+        celebrate(el("div", { className: "toast badge-toast" }, el("span", { className: "badge-icon", lang: "ja", textContent: b.icon }), el("div", {}, el("b", { textContent: b.name }), el("p", {}, ...cheered(), b.what)), pen(CIRCLE)));
       }
       headerChanged(dueNow().length);
     }, 0);

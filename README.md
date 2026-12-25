@@ -63,7 +63,7 @@ Cards you add yourself get a breakdown too. It matches the words it already know
 - **Daily goal:** 20, 50, 100 or 200 XP. Reaching it earns a capsule. So do finishing all three quests, going up a level, a new rank and streak milestones.
 - **Capsules:** each holds one of 60 stickers: about 70 in 100 are common, 24 rare and 6 special. Each new sticker adds its word to your reviews.
 - **In a row:** a counter names your next goal: 5, 10, 15, 20, 30, 40, 50, 75 and 100 right answers in a row, then every 50. Near your own record, that becomes the goal. Each round number earns bonus XP once a day. A miss ends the run.
-- **Cheers:** each goal brings a cheer in Japanese and English. The Profile page keeps the ones you've heard, with what they mean and when people say them.
+- **Cheers:** each goal brings a cheer in Japanese and English. The Profile page keeps the ones you've heard, with what they mean and when people say them. They're said out loud, first in Japanese, then in English until you've met that cheer five times. So are the words on new stickers. Choose Japanese only or Off on the Daily page, under **Goal, reminders, cheers and Keshi**. Hearing them needs a Japanese voice in your browser, which Chrome and Edge have while you're online.
 - **Goals:** study time, questions, right answers and accuracy, for today (Daily page) and all time (Profile page, with streak, best run, cards learned and lessons too). Reach one and the next number becomes your goal. A goal for today earns 5 XP. An all-time one earns 15 XP and a capsule.
 - **Study time:** counts the time between taps and keys while the app is open. A pause of more than 90 seconds isn't counted.
 - **Learned:** three right answers in a row.
@@ -89,7 +89,7 @@ The **level** next to your streak is separate. It comes from XP, so it shows how
 
 There is no server and no account. A challenge or a weekly score travels inside a code that you send to a friend, so the race works on trust. If the app is online, the code becomes a link.
 
-A web page can't send notifications while it is closed. On the Daily page, open "Goal, reminders and Keshi" to add daily reminders to your calendar instead.
+A web page can't send notifications while it is closed. On the Daily page, open "Goal, reminders, cheers and Keshi" to add daily reminders to your calendar instead.
 
 ## Listening
 
