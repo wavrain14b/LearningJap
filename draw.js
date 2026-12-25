@@ -206,6 +206,7 @@ window.makeDrawing = ({ $, el, load, save, play, pen, CIRCLE, shuffle, progress,
           if (progress.learned("w:" + c.show)) { b.classList.add("learned"); b.append(pen(CIRCLE)); }
           return b;
         }))),
+      el("p", { className: "hint" }, "A few characters look different by hand. In print, the last strokes of ", el("b", { lang: "ja", textContent: "さ" }), " (sa) and ", el("b", { lang: "ja", textContent: "き" }), " (ki) join up. When you write them, lift the pen and leave a gap before the bottom curve. It's still the same character."),
       el("p", { className: "credit" }, "Stroke order: ", el("a", { href: "https://kanjivg.tagaini.net", textContent: "KanjiVG" }), " by Ulrich Apel, CC BY-SA 3.0."));
   };
 

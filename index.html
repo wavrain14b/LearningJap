@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning Japanese</title>
-<meta name="claude:search" content="A Japanese course and quiz app drawn as a practice notebook, with an eraser mascot. Timed study sessions, 200 short lessons, 31 graded texts, word-by-word sentence breakdowns, kana, 1,000 kanji and grammar quizzes, stroke-checked drawing, dailies and spaced review. Streaks, right-answer runs with bilingual cheers, climbing goals, quests, Bronze-to-Fluent skill ranks, sticker capsules, a scrolling feed, a 60-second sprint, a matching game, a weekly race and friend challenge codes. Profile tracks accuracy and long-term recall. Also a kana trainer, romaji quiz or flashcard game.">
+<meta name="claude:search" content="A Japanese course and quiz app drawn as a practice notebook, with an eraser mascot. Timed study sessions, 200 short lessons, 250 short stories with English under each line, read vertically or horizontally, word-by-word sentence breakdowns, kana, 1,000 kanji and grammar quizzes, stroke-checked drawing, dailies and spaced review. Streaks, right-answer runs with bilingual cheers, climbing goals, quests, Bronze-to-Fluent skill ranks, capsules, a scrolling feed, sprint, matching game and friend codes. Profile tracks accuracy and long-term recall. Also a kana trainer, romaji quiz or flashcard game.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,6 +29,7 @@
   <div class="tabs" role="group" aria-label="What to practice">
     <button data-tab="lessons"><span lang="ja">一</span> Lessons</button>
     <button data-tab="play"><span lang="ja">遊</span> Play</button>
+    <button data-tab="reading"><span lang="ja">読</span> Reading</button>
     <button data-tab="hiragana"><span lang="ja">あ</span> Hiragana</button>
     <button data-tab="katakana"><span lang="ja">ア</span> Katakana</button>
     <button data-tab="kanji"><span lang="ja">字</span> Kanji</button>
@@ -66,6 +67,13 @@
 <script src="phrases.js"></script>
 <script src="grammar.js"></script>
 <script src="reading.js"></script>
+<!-- The short stories, one file per level. -->
+<script src="stories/pre-n5.js"></script>
+<script src="stories/n5.js"></script>
+<script src="stories/n4.js"></script>
+<script src="stories/n3.js"></script>
+<script src="stories/n2.js"></script>
+<script src="stories/n1.js"></script>
 <script src="breakdown.js"></script>
 <script src="background.js"></script>
 <script src="prompts.js"></script>
@@ -92,6 +100,7 @@
 <script src="me.js"></script>
 <script src="rankings.js"></script>
 <script src="study.js"></script>
+<script src="reader.js"></script>
 <script src="habit.js"></script>
 <script src="play.js"></script>
 <script src="app.js"></script>

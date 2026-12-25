@@ -10,6 +10,7 @@ A quiz app that looks like a Japanese practice notebook. Right answers get a red
 - **Review:** everything you answer comes back just before you would forget it, with your misses first. It also lists lessons to refresh and the kanji, words and grammar you struggle with.
 - **Draw:** trace or draw 142 kana and the 1,000 kanji. Each stroke is checked for shape, direction and order.
 - **Profile:** your rank in each skill, XP, streak, accuracy by category, achievements, and a 30-question assessment for each level.
+- **Reading:** 250 short stories, from five-line ones for beginners to long N1 ones, with the English under every sentence. Read them **Vertical (tategaki)** or **Horizontal (yokogaki)**, and switch English, romaji and the kana above kanji on or off. **Explain** takes a sentence apart, and **Check yourself** asks a few questions if you want them. **Other reading** has the short texts and conversations. Manga is coming later.
 - **Hiragana, Katakana, Kanji:** pick single characters or whole rows and type the reading. **How to remember** shows a picture and a memory cue for each kana.
 - **Grammar:** over 900 points from N5 to N1. Open "How to use it" for the pattern and examples, then quiz yourself on the meanings.
 - **My cards:** 750 phrases, 250 short conversations and your own decks. Pick the meaning or type the romaji.
@@ -118,6 +119,8 @@ Download the files and open `index.html`. There is nothing to install.
 | `breakdown.js` | The words, readings and meanings in every sentence. Built from dictionaries, so leave it as it is |
 | `explain.js` | Shows the explanations and the kana above kanji |
 | `progress.js` | XP, streak and review schedule, with the numbers you can change at the top |
+| `stories/` | The short stories, one file per level. Made for editing: each sentence is one line, Japanese then English |
+| `reader.js` | How the Reading tab works, with the XP for each level at the top |
 | `reading.js` | The short texts. The top of the file explains the format, so you can add your own |
 | `prompts.js` | Writing prompts and pairs of opposites |
 | `study.js` | The Study page and the Practice tab |
@@ -139,7 +142,13 @@ Download the files and open `index.html`. There is nothing to install.
 | `app.js` | How the quiz works |
 | `style.css` | How it looks |
 | `sounds/` | `right.mp3` and `wrong.mp3`. Replace either file, keeping its name, to change a sound |
-| `fonts/` | Klee One, under the SIL Open Font License |
+| `fonts/` | Klee One for the English and Zen Kaku Gothic New for the Japanese, both under the SIL Open Font License |
+
+## Stories
+
+All 250 stories were written for this app: 100 before N5, 50 for N5 and 25 each for N4, N3, N2 and N1. The levels are a judgment, because the JLPT publishes no official word lists. No native speaker has checked them yet, so if a line looks wrong, it may be.
+
+To change one, open its file in `stories/` and edit the line. If you add new words, their kana comes from words the app already knows, so a rare kanji may show without a reading.
 
 ## Sounds
 

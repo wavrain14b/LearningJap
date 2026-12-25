@@ -29,6 +29,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     accuracy: [60, 70, 80, 85, 90, 95],                                                 // over your last 100 answers
     learned: [10, 25, 50, 100, 250, 500, 1000, 1500, 2000],
     lessons: [1, 5, 10, 25, 50, 75, 100, 125, 150, 175, 200],
+    stories: [1, 5, 10, 25, 50, 75, 100, 150, 200, 250],
   };
   const TITLES = [[1, "新入生", "New student"], [3, "生徒", "Student"], [5, "常連", "Regular"], [8, "先輩", "Senpai"], [12, "職人", "Craftsperson"], [16, "達人", "Expert"], [20, "師匠", "Mentor"], [30, "伝説", "Legend"]];
   const xpFor = rank => 25 * rank * (rank - 1);      // level 2 at 50 XP, 3 at 150, 4 at 300, 5 at 500…
@@ -131,7 +132,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
   const QUESTS = [
     [["combo5", "Get 5 right in a row", 5, d => d.combo], ["right15", "Get 15 answers right", 15, d => d.right], ["daily1", "Finish one daily", 1, d => d.daily], ["feed10", "Go through 10 cards in Scroll", 10, d => d.feed]],
     [["combo12", "Get 12 right in a row", 12, d => d.combo], ["right40", "Get 40 answers right", 40, d => d.right], ["daily5", "Finish all five dailies", 5, d => d.daily], ["perfect", "Finish a quiz of five or more with no misses", 1, d => d.perfect], ["review10", "Bring back 10 cards that are due", 10, d => d.reviews, () => progress.due().filter(id => p.review[id].step).length >= 10]],
-    [["sprint12", "Score 12 in a Sprint", 12, d => d.sprint], ["match", "Clear a round of Match", 1, d => d.match], ["draw5", "Draw 5 characters", 5, d => d.kinds?.Writing], ["text", "Read a short text and answer its questions", 1, d => d.texts], ["write", "Write a sentence of your own", 1, d => d.written], ["kanji10", "Answer 10 kanji questions", 10, d => d.kinds?.Kanji]],
+    [["sprint12", "Score 12 in a Sprint", 12, d => d.sprint], ["match", "Clear a round of Match", 1, d => d.match], ["draw5", "Draw 5 characters", 5, d => d.kinds?.Writing], ["text", "Read a short text and answer its questions", 1, d => d.texts], ["story2", "Read 2 short stories", 2, d => d.stories], ["write", "Write a sentence of your own", 1, d => d.written], ["kanji10", "Answer 10 kanji questions", 10, d => d.kinds?.Kanji]],
   ];
   const ALL_QUESTS = new Map(QUESTS.flat().map(q => [q[0], q]));
   const quests = () => {
@@ -257,11 +258,13 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     answers: ["Questions answered", d => d.answers || 0, String, n => `${n} questions today`],
     right: ["Right answers", d => d.right || 0, String, n => `${n} right answers today`],
   };
+  const FIXED = new Set(["lessons", "stories"]);     // there is a last one, so these goals stop there
   const LONG = {
     minutes: ["Study time", () => progress.minutes(), span, n => `${span(n)} of study in all`],
     answers: ["Questions answered", () => sum(1), n => n.toLocaleString("en-US"), n => `${n.toLocaleString("en-US")} questions answered`],
     right: ["Right answers", () => sum(0), n => n.toLocaleString("en-US"), n => `${n.toLocaleString("en-US")} right answers`],
     learned: ["Cards learned", () => Object.values(p.cards).filter(c => c[2] >= progress.LEARNED_AFTER).length, n => n.toLocaleString("en-US"), n => `${n.toLocaleString("en-US")} cards learned`],
+    stories: ["Stories read", () => Object.keys(p.stories || {}).length, String, n => count(n, "story", "stories") + " read"],
     lessons: ["Lessons finished", () => Object.values(p.lessons).filter(l => l.last).length, String, n => count(n, "lesson") + " finished"],
   };
   const dayAt = () => p.dayGoals?.day === progress.today() ? p.dayGoals.at : (p.dayGoals = { day: progress.today(), at: {} }).at;
@@ -270,8 +273,8 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
     const d = today(), at = dayAt(), long = p.longGoals ??= {}, got = [];
     const up = (box, id, list, passed, say, isDay) => {
       let i = box[id] || 0; const from = i;
-      while ((typeof list[0] === "number" && id !== "accuracy" && !(id === "lessons" && i >= list.length) || i < list.length) && passed(id === "accuracy" ? list[i] : rung(list, i))) i++;
-      if (i > from) { box[id] = i; const next = id === "accuracy" || id === "lessons" ? list[i] : rung(list, i); got.push({ isDay, say: say(id === "accuracy" ? list[i - 1] : rung(list, i - 1)), next, id }); }
+      while ((typeof list[0] === "number" && id !== "accuracy" && !(FIXED.has(id) && i >= list.length) || i < list.length) && passed(id === "accuracy" ? list[i] : rung(list, i))) i++;
+      if (i > from) { box[id] = i; const next = id === "accuracy" || FIXED.has(id) ? list[i] : rung(list, i); got.push({ isDay, say: say(id === "accuracy" ? list[i - 1] : rung(list, i - 1)), next, id }); }
     };
     for (const id in DAY) up(at, id, DAY_GOALS[id], n => DAY[id][1](d) >= n, DAY[id][3], true);
     up(at, "accuracy", DAY_GOALS.accuracy, ([percent, n]) => (d.answers || 0) >= n && (d.right || 0) / d.answers * 100 >= percent, ([percent, n]) => `${percent}% right over ${n} answers today`, true);
@@ -296,7 +299,7 @@ window.makeHabit = ({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, 
   const goalRows = isDay => {
     const d = today(), at = isDay ? dayAt() : p.longGoals, set = isDay ? DAY : LONG, lists = isDay ? DAY_GOALS : LONG_GOALS;
     const rows = Object.entries(set).map(([id, [name, now, write]]) => {
-      const i = at[id] || 0, have = now(d), goal = id === "lessons" && i >= lists[id].length ? null : rung(lists[id], i);
+      const i = at[id] || 0, have = now(d), goal = FIXED.has(id) && i >= lists[id].length ? null : rung(lists[id], i);
       return goal === null ? { name, value: write(have), now: 1, goal: 1, left: "All of them. Amazing." } : { id, name, value: `${id === "minutes" && goal < 60 ? Math.floor(have) : write(have)} of ${write(goal)}`, now: have, goal, left: `${write(id === "minutes" ? Math.ceil(goal - have) : goal - have)} to go` };
     });
     const i = at.accuracy || 0, next = lists.accuracy[i], total = isDay ? d.answers || 0 : p.recent.length, right = isDay ? d.right || 0 : recent(), percent = total ? Math.round(right / total * 100) : null, need = next && (isDay ? next[1] : 100), want = next && (isDay ? next[0] : next);

@@ -289,5 +289,5 @@ window.makeStudy = ({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, r
 
   const draw = (page, root) => { root.classList.add("lessons"); page === "study" ? drawStudy(root) : drawPractice(root); };
   drawStrip();
-  return { draw, home: () => { view = null; speech.stop(); finished = null; }, running: () => !!s };
+  return { draw, textsRead: () => read, openText: text => { view = { name: "read", text }; go("practice"); }, home: () => { view = null; speech.stop(); finished = null; }, running: () => !!s };
 };

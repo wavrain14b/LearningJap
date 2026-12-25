@@ -1,3 +1,7 @@
+zen-kana.woff2 and zen-kanji.woff2 are parts of Zen Kaku Gothic New, cut down to the characters this app uses:
+Copyright 2022 The Zen Project Authors (https://github.com/googlefonts/zen-kakugothic)
+
+klee-latin.woff2 is part of Klee One:
 Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee) KleeOne-SemiBold.ttf: Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

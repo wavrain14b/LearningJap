@@ -1,7 +1,7 @@
 // Ranks for each skill, from Unranked to Fluent, and the page that explains them.
 // A rank shows how much of a JLPT level's material you've learned here. The list and the numbers are safe to edit.
 
-window.makeRankings = ({ el, load, progress, questions, lessons, LEVELS, kanji, grammar, phrases, talks, FLOWER, go, promote }) => {
+window.makeRankings = ({ el, load, stories, progress, questions, lessons, LEVELS, kanji, grammar, phrases, talks, FLOWER, go, promote }) => {
   const p = progress.p;
 
   // ── The ranks, lowest first ───────────────────────────────
@@ -54,7 +54,7 @@ Fluent | ペラペラ | perapera | all | 95 | 85 | Everything completed | You've
   const UNITS = { Grammar: "grammar items", Vocabulary: "words", Kanji: "kanji", Reading: "phrases and texts", Kana: "kana", Writing: "characters" };
   const COUNTS = {
     Grammar: "Grammar points and the sentences in grammar lessons.", Vocabulary: "Words from the lessons, the short texts and your stickers.", Kanji: "Kanji you can read or give the meaning of.",
-    Reading: "Phrases, conversations, reading lessons and the short texts. Phrases are sorted into levels by length and kanji.", Writing: "Kana and kanji you've traced or drawn with the strokes right, mostly in the Draw tab.",
+    Reading: "Phrases, conversations, reading lessons and the short texts. Phrases are sorted into levels by length and kanji. Stories from the Reading tab count as extra credit.", Writing: "Kana and kanji you've traced or drawn with the strokes right, mostly in the Draw tab.",
     Kana: "Every level needs all the kana, so up to Platinum this is how many you've learned. After that it's how long they stay with you: right again after 1, 3, 7, 14 and 30 days.",
   };
   const PLACE = { Grammar: "grammar", Vocabulary: "lessons", Kanji: "kanji", Reading: "practice", Kana: "hiragana", Writing: "draw" };
@@ -69,8 +69,8 @@ Fluent | ペラペラ | perapera | all | 95 | 85 | Everything completed | You've
       return { size: all.length, share: all.reduce((n, id) => n + (i ? (p.review[id]?.step || 0) > i ? 1 : 0 : known(id)), 0) / all.length };
     }
     const ids = pools()[skill][level], read = skill === "Reading" ? load("texts-read", {}) : null, texts = read ? questions.texts.filter(t => t.level === level) : [];
-    const size = ids.length + texts.length * TEXT, got = ids.reduce((n, id) => n + known(id), 0) + texts.reduce((n, t) => n + (read[t.title] || 0) / 100 * TEXT, 0);
-    return { size, share: size ? got / size : 1 };
+    const size = ids.length + texts.length * TEXT, got = ids.reduce((n, id) => n + known(id), 0) + texts.reduce((n, t) => n + (read[t.title] || 0) / 100 * TEXT, 0) + (read ? stories.credit(level) : 0);   // stories only ever help
+    return { size, share: size ? Math.min(1, got / size) : 1 };
   };
   const shareFor = (skill, rank) => {
     if (rank.level !== "all") return measure(skill, rank.level);

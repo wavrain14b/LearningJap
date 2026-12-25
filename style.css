@@ -1,8 +1,8 @@
 /* By day a kana practice notebook, by night a classroom blackboard. */
-@font-face { font-family: Klee; src: url(fonts/klee-kana.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+3000-30FF, U+FF00-FFEF; }
-/* Large, so the browser only fetches it when a card uses kanji. */
-@font-face { font-family: Klee; src: url(fonts/klee-kanji.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+4E00-9FFF; }
+/* Klee writes the English. Japanese is in Zen Kaku Gothic New, a plain print face, so characters look the way they do in books and on screens. */
 @font-face { font-family: Klee; src: url(fonts/klee-latin.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0-2FF, U+2000-206F; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url(fonts/zen-kana.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+3000-30FF, U+FF00-FFEF; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url(fonts/zen-kanji.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+4E00-9FFF; }
 
 :root {
   color-scheme: light dark;
@@ -20,7 +20,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--cover); color: var(--ink); font: 600 17px/1.5 Klee, "Klee One", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; background: var(--cover); color: var(--ink); font: 600 17px/1.5 Klee, "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; overflow-x: clip; }
 header, main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 header { padding-top: 32px; padding-bottom: 20px; }
 h1 { margin: 0; font-size: clamp(34px, 7vw, 52px); line-height: 1.05; overflow-wrap: anywhere; }
@@ -377,7 +377,7 @@ section > .hint { margin-top: 10px; }
 .badge > div > * { display: block; }
 .badge b, .badge-toast b { font-weight: 600; font-size: 19px; line-height: 1.3; }
 .badge .meter { height: 8px; margin: 6px 0 4px; border-width: 1px; }
-.badge-icon { position: relative; width: 64px; height: 64px; display: grid; place-items: center; font-size: 30px; line-height: 1; font-family: Klee, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; border: 1.5px solid var(--lines); }
+.badge-icon { position: relative; width: 64px; height: 64px; display: grid; place-items: center; font-size: 30px; line-height: 1; font-family: Klee, "Zen Kaku Gothic New", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; border: 1.5px solid var(--lines); }
 .badge:not(.won) .badge-icon { filter: grayscale(1); opacity: .6; }
 .badge-icon .maru { inset: 1px; width: 59px; height: 59px; stroke-width: 5; }
 #toasts { position: fixed; z-index: 5; inset: 14px 0 auto; display: grid; gap: 8px; justify-items: center; pointer-events: none; }
@@ -656,7 +656,9 @@ section > form .type-in { flex: 1 1 200px; width: auto; }
 .feed-foot .turn b { font-size: 21px; }
 .heart[aria-pressed=true] { background: var(--mark); }
 
-@media (max-width: 1100px) { .tabs button { padding-inline: 12px; } }
+.tabs { gap: 0; }
+.tabs button { padding-inline: 11px; }
+@media (max-width: 1100px) { .tabs button { padding-inline: 9px; font-size: 16px; } }
 @media (max-width: 860px) {
   .hub-grid { grid-template-columns: minmax(0, 1fr); }
   .today-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -759,7 +761,7 @@ rt { font-size: max(.5em, 13px); line-height: 1.1; font-weight: 600; color: var(
 .emblem .mark { fill: #ffffff; stroke-width: 1.5; }
 .emblem .empty, .emblem.r0 .cut { stroke: var(--soft); stroke-dasharray: 5 6; }
 .emblem .flower { stroke: #df3127; stroke-width: 4.5; }
-.emblem text { font: 600 20px Klee, sans-serif; fill: #1b2340; }
+.emblem text { font: 600 20px Klee, "Zen Kaku Gothic New", sans-serif; fill: #1b2340; }
 .emblem.r1 { --metal: #d99a66; } .emblem.r2 { --metal: #cfd6de; } .emblem.r3 { --metal: #ffcd33; } .emblem.r4 { --metal: #b9e3df; } .emblem.r5 { --metal: #4fc08d; } .emblem.r6 { --metal: #8fd0ff; } .emblem.r7 { --metal: #ff6b7d; }
 .emblem.r8 { --metal: #a98be8; } .emblem.r9 { --metal: #e5574d; } .emblem.r10 { --metal: #3f7fd6; } .emblem.r11 { --metal: #ff9a3d; } .emblem.r12 { --metal: #ef7fc4; } .emblem.r13 { --metal: #ffffff; }
 .rank-top { display: flex; align-items: center; gap: 24px; background: var(--mark); padding: 18px 22px; }
@@ -818,3 +820,46 @@ rt { font-size: max(.5em, 13px); line-height: 1.1; font-weight: 600; color: var(
 
 /* The counted part of a cheer, such as 10問連続 */
 .counted { font-weight: 600; white-space: nowrap; }
+
+/* Reading */
+.story-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 14px 18px; background: var(--mark); }
+.reading section { display: grid; gap: 10px; }
+.reading h3 { font-size: 18px; margin-top: 8px; }
+.story-one > span { display: grid; gap: 2px; }
+.story-one b { font-weight: 600; font-size: 21px; line-height: 1.6; }
+.story-one span span { font-size: 15px; color: var(--soft); }
+@media (hover: hover) { .story-one:hover span span, .story-one:hover rt { color: inherit; } }
+.story-title .page-title { line-height: 1.6; }
+.story-set { display: grid; gap: 10px; }
+.directions { display: flex; flex-wrap: wrap; gap: 8px; }
+.directions button[aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
+.reading .acts .loop { text-decoration: none; }
+.story { display: grid; gap: 22px; max-width: 760px; }
+.story-line { display: grid; gap: 4px; padding-left: 12px; border-left: 4px solid transparent; }
+.story-line.now { border-color: var(--pen); }
+.story-ja { font-size: 25px; line-height: 2; }
+.story-romaji { font-size: 15px; color: var(--soft); }
+.story.no-en .story-en, .story.no-ro .story-romaji { display: none; }
+.story .sentence-acts { margin-left: -8px; flex-direction: row; }
+/* Tategaki: each sentence is a block of columns, and the blocks run from right to left. */
+.story.tategaki { max-width: none; display: flex; flex-flow: row-reverse wrap; gap: 34px 20px; align-items: flex-start; }
+.tategaki .story-line { width: max-content; min-width: 148px; padding: 6px 0 0; border-left: 0; border-top: 4px solid transparent; gap: 10px; }
+.tategaki .story-ja { writing-mode: vertical-rl; max-height: 14em; justify-self: end; font-size: 26px; background: repeating-linear-gradient(to left, transparent 0 calc(2em - 1px), var(--lines) calc(2em - 1px) 2em); }
+.tategaki .story-under { width: 0; min-width: 100%; }
+.tategaki .story-en { font-size: 16px; line-height: 1.4; }
+.tategaki .sentence-acts { flex-wrap: wrap; }
+.story-end { max-width: 760px; outline: none; }
+.manga-soon { grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 28px !important; }
+.manga-soon > div:last-child { display: grid; gap: 10px; justify-items: start; }
+.manga-page { display: grid; grid-template: 1.2fr 1fr 1.3fr / 1fr 1.4fr; gap: 6px; aspect-ratio: 5 / 7; border: 1.5px solid var(--lines); padding: 10px; transform: rotate(-2deg); }
+.manga-page i { border: 2px solid var(--ink); }
+.manga-page i:first-child, .manga-page i:last-child { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .story-ja { font-size: 23px; }
+  .tategaki .story-ja { font-size: 23px; }
+  .story.tategaki { gap: 30px 12px; }
+  .tategaki .story-line { min-width: 140px; }
+  .directions button { flex: 1 1 auto; padding-inline: 8px; font-size: 15px; }
+  .manga-soon { grid-template-columns: minmax(0, 1fr); }
+  .manga-page { width: 130px; }
+}

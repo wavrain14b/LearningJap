@@ -95,7 +95,7 @@
 
   let tab = load("open-tab", "lessons");
   const CARD_TABS = ["hiragana", "katakana", "kanji", "grammar", "mine"], PAGES = ["daily", "review", "profile"], STUDY = ["study", "practice"];   // Play has its own file too
-  if (!["lessons", "draw", "play", ...CARD_TABS, ...PAGES, ...STUDY].includes(tab)) tab = "lessons";
+  if (!["lessons", "draw", "play", "reading", ...CARD_TABS, ...PAGES, ...STUDY].includes(tab)) tab = "lessons";
   const progress = makeProgress({ load, save });
   let level = load("level", "N5");
   if (!LEVELS.includes(level)) level = "N5";
@@ -325,6 +325,7 @@
     draw: "Draw with a finger, a pen or the mouse. Every stroke is checked as you go.",
     study: "Pick a length and follow the steps. Each one is there for a reason.",
     play: "Quick rounds, a feed that teaches, and someone to beat.",
+    reading: "Read without pressure. The meaning is under every sentence.",
     practice: "Put it to use: mix, read, listen, write and speak.",
     daily: "Five small things a day, about 5 to 10 minutes for all of them.",
     review: "What you've learned, brought back just before you'd forget it.",
@@ -337,10 +338,11 @@
     // Only the card tabs use the quiz bar; the other pages have their own buttons.
     document.querySelector("#pick .bar").hidden = !CARD_TABS.includes(tab);
     $("lead").textContent = LEADS[tab] || "Tap anything you want to practice, then start the quiz. The box beside a row takes the whole row.";
-    $("groups").classList.remove("lessons", "no-romaji", "no-english");
+    $("groups").classList.remove("lessons", "reading", "no-romaji", "no-english");
     if (tab === "lessons") return lessons.draw($("groups"));
     if (tab === "draw") { $("groups").classList.add("lessons"); return drawing.draw($("groups")); }
     if (tab === "play") return games.draw($("groups"));
+    if (tab === "reading") return reader.draw($("groups"));
     if (STUDY.includes(tab)) return study.draw(tab, $("groups"));
     if (PAGES.includes(tab)) return me.draw(tab, $("groups"));
     if (tab === "kanji") return drawKanji();
@@ -659,18 +661,22 @@
     headerChanged: due => { $("due").textContent = due > 99 ? "99+" : due || ""; $("due").hidden = !due; }, hub: () => habit.hub(), goals: () => habit.goals(), cheered: () => habit.cheered("goal"), ranks: () => rankings,
   });
   const study = makeStudy({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, lessons, questions, speech, writing: window.WRITING, LEVELS, me: () => me, go: goTo });
+  const reader = makeReader({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, speech, study, questions, LEVELS, switcher, me: () => me,
+    go: name => openTab(name), openTalks: () => { shelf = "talks"; save("shelf", shelf); goTo("mine"); } });
   const habit = makeHabit({ $, el, load, save, pen, CIRCLE, FLOWER, progress, runner, questions, speech, explain, me, go: goTo, busy: study.running });
-  const rankings = makeRankings({ el, load, progress, questions, lessons, LEVELS, kanji, grammar, phrases, talks, FLOWER, go: goTo, promote: habit.promote });
+  const rankings = makeRankings({ el, load, stories: reader, progress, questions, lessons, LEVELS, kanji, grammar, phrases, talks, FLOWER, go: goTo, promote: habit.promote });
   habit.welcome(rankings);
   const games = makePlay({ el, load, save, pen, CIRCLE, shuffle, showTop, progress, runner, explain, questions, speech, play, kanji, LEVELS, me, habit, go: goTo });
   progress.almost = habit.almost;
-  if (lessons.problems.length) { $("problem").hidden = false; $("problem").append(...lessons.problems.map(p => el("p", { textContent: p }))); }
+  const wrong = [...lessons.problems, ...reader.problems];
+  if (wrong.length) { $("problem").hidden = false; $("problem").append(...wrong.map(p => el("p", { textContent: p }))); }
 
   // ── Buttons ───────────────────────────────────────────────
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
     if (tab === "lessons" && b.dataset.tab === "lessons" && lessons.isOpen()) return lessons.close();   // tapping Lessons again goes back to the list
     drawing.close();
     study.home();
+    reader.home();
     games.home();
     if (quiz) { tab = b.dataset.tab; save("open-tab", tab); return showPicker(); }                   // from inside a quiz
     openTab(b.dataset.tab);

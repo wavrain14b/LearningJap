@@ -14,7 +14,7 @@ window.makeExplain = ({ el, load, save, kana, speech, topics, grammar, lessons }
       const c = text[i];
       if (c === "っ" || c === "ッ") { twice = true; continue; }
       if (c === "ー") { out += out.at(-1) ?? ""; continue; }
-      let r = sound.get(c + (text[i + 1] ?? ""));
+      let r = sound.get(c + (text[i + 1] ?? "")) ?? { "ぢゃ": "ja", "ぢゅ": "ju", "ぢょ": "jo" }[c + text[i + 1]];
       if (r) i++;
       else {
         r = sound.get(c) ?? extra[c] ?? c;
@@ -141,9 +141,9 @@ window.makeExplain = ({ el, load, save, kana, speech, topics, grammar, lessons }
   };
   // `ends` come after the word: 行き + たい + です.
   const wordRow = (f, open) => {
-    const has = f.segs.some(s => s.kind && s.kind !== "n"), said = f.particle && { "は": "wa", "へ": "e", "を": "o" }[f.text] || roman(f.reading).replace(/^(konnichi|konban|arui)ha$/, "$1wa");
+    const has = f.segs.some(s => s.kind && s.kind !== "n"), spoken = said(f);
     const row = el("div", { className: "word" + (f.particle ? " particle" : "") },
-      el("div", { className: "word-ja" }, el("b", { lang: "ja" }, ...f.segs.map(s => s.kind && s.kind !== "n" ? above(s) : s.text)), el("i", { textContent: said })),
+      el("div", { className: "word-ja" }, el("b", { lang: "ja" }, ...f.segs.map(s => s.kind && s.kind !== "n" ? above(s) : s.text)), el("i", { textContent: spoken })),
       el("div", { className: "word-en" }, el("p", { textContent: f.particle ? f.particle.short : f.word?.gloss || "A name, or a word that isn't in the dictionary here." })));
     const about = row.lastChild;
     if (f.particle) about.append(el("p", { className: "hint", textContent: f.particle.long }));
@@ -283,5 +283,8 @@ window.makeExplain = ({ el, load, save, kana, speech, topics, grammar, lessons }
     return b;
   };
   const unknown = (ja, knows) => new Set([...ja].filter(c => KANJI.test(c) && !knows(c))).size;
-  return { ruby, gap, checks, above, view, kanjiView, button, show, worth, unknown, furiganaButton, read, roman };
+  // A whole line in romaji, one word at a time.
+  const said = f => f.particle && { "は": "wa", "へ": "e", "を": "o" }[f.text] || roman(f.reading.replace(/[んン](?=[あいうえおやゆよアイウエオヤユヨ])/g, "$&'")).replace(/^(konnichi|konban|arui)ha$/, "$1wa").replace(/deha$/, "dewa");
+  const romaji = text => read(text).map(said).join(" ");
+  return { romaji, ruby, gap, checks, above, view, kanjiView, button, show, worth, unknown, furiganaButton, read, roman };
 };

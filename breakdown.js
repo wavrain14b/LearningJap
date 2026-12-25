@@ -89,7 +89,16 @@ particles: `
 たる/*|who is (literary)|“Someone who is…”, with expectations attached.
 とて/格助詞|since, being|An old-fashioned “since it is”.
 さ/終助詞|(casual filler)|A casual filler, like “you know”.
-にない/*|not|Part of a negative.`,
+にない/*|not|Part of a negative.
+ぞ/*|I tell you; right here|Adds force. At the end of a line it's rough and mostly said by men. ここぞ means “this is the moment”.
+わ/*|(soft emphasis)|Adds a feeling to the end of a line. In Tokyo it sounds feminine, or old-fashioned in stories.
+い/*|(softens a question)|かい is a gentle, casual か, often said by older people.
+になかった/*|didn't look likely to|From そうにない: there's no sign that it will happen.
+らしかった/*|it seemed|The past of らしい: a guess from what you saw or heard.
+らしからぬ/*|unlike, not typical of|An old, written form: “not what you'd expect of”.
+なる/*|called, known as|An old, written form of である. Xなるもの means “a thing called X”.
+なり/断定|is; in one's own way|An old, written “is”. After a person, なり means “in their own way”.
+なれば/*|because it is|An old, written “because it is”.`,
 // Endings a verb or adjective can take: ending|short meaning|what it does
 endings: `
 ます|polite|Makes the verb polite. Use it with strangers, staff and at work.
@@ -136,7 +145,9 @@ endings: `
 めく|becoming like|Starts to feel like.
 しゃる|(respectful)|Respectful form.
 う|let's; I will|The “let's” form, or deciding to do it.
-命令|do it!|A command. Blunt: heard in sports, signs and emergencies.`,
+命令|do it!|A command. Blunt: heard in sports, signs and emergencies.
+たがる|wants to|How you say someone else wants to do something.
+めかす|making it sound like|Acting or speaking as if it were that.`,
 // Patterns worth pointing out: what to look for|name|what it means
 patterns: `
 てください|〜てください|“Please do it.” The て form plus ください is the everyday polite request.
@@ -2816,7 +2827,2531 @@ CD||CD
 春|はる|spring
 秋|あき|autumn
 安全|あんぜん|safe
-危険|きけん|dangerous`,
+危険|きけん|dangerous
+モモ||Momo, a cat's name
+私|わたくし|I, me
+ボール||ball
+あ||oh, ah
+くつ||shoe, shoes, boots
+ケン||Ken, a name
+ちがう||to be wrong, to be different
+友だち|ともだち|friend, companion
+ユキ||Yuki, a name
+おもちゃ||toy, plaything
+お茶|お|tea
+ふくろ||bag
+では||well then
+リー||Lee, a name
+中国人|ちゅうごくじん|Chinese person
+マリア||Maria, a name
+ブラジル人|ぶらじるじん|Brazilian person
+おみやげ||local specialty or souvenir bought as a gift while travelling
+おかしい||funny, amusing, comical
+とても||very
+あまい||sweet-tasting, sweet, sugary
+かるい||light, feeling light
+あつい||hot, warm, sultry
+つめたい||cold, chilly, icy
+アイス||ice
+ただ||free of charge
+とけい||clock, watch, timepiece
+おじいさん||grandfather, old man
+くろ||Kuro, a dog's name (black)
+する||Shiro, a dog's name (white)
+二ひき|に|two (small animals)
+クロ||Kuro, a dog's name (black)
+シロ||Shiro, a dog's name (white)
+スープ||soup
+まつ||to wait
+あたたかい||warm
+しずか||quiet, silent
+まど||window
+五千円|ごせん|5,000 yen
+千円|せん|1,000 yen
+しっぽ||tail
+みじかい||short
+からい||spicy, hot
+におい||smell
+めがね||glasses, eyeglasses, spectacles
+つくえ||desk
+あたま||head
+はこ||box
+いす||chair, stool
+おばあさん||grandmother, old woman
+エレベーター||elevator, lift
+冷蔵庫|れいぞう|refrigerator, fridge
+ぎゅうにゅう||milk
+たまご||eggs, egg, spawn
+クリーム||cream
+パン屋|ぱん|bakery, baker, pastry shop
+うしろ||back, behind, rear
+むし||insect, bug, cricket
+かぎ||key
+手|て|hand
+動物園|どうぶつ|zoo, zoological gardens
+動物|どうぶつ|animal
+ぞう||elephant
+ライオン||lion
+ふね||ship, boat, watercraft
+にわ||garden, yard, courtyard
+くだもの||fruit
+すし||sushi, anything made with vinegared rice
+黄色|きいろ|yellow, amber
+やさい||vegetable
+にんじん||carrot
+きらい||disliked, hated, disagreeable
+トマト||tomato
+やさしい||tender, kind, gentle
+うたう||to sing
+おもしろい||amusing, funny, comical
+二つ|ふた|2 things
+両方|りょうほう|both, both sides, both parties
+は||teeth
+みがく||to brush, to polish
+五時|ご|5 o'clock
+のる||to get on, to get in, to board
+おもしろい||interesting, fascinating, intriguing
+バスてい||bus stop
+しゅくだい||homework
+聞く|きく|to hear, to listen, to ask
+おふろ||bath
+十一時|じゅう|11 o'clock
+ねる||to go to bed, to lie in bed
+ねる||to sleep
+昼ごはん|ひるごはん|lunch, midday meal
+そうじ||cleaning, sweeping, dusting
+すてる||to throw away, to cast away, to dump
+ごはん||cooked rice
+チョコレート||chocolate
+しごと||work, job, labor
+四さい|よん|4 years old
+やる||to give (to plants, animals)
+おかし||confections, sweets, candy
+おべんとう||bento, Japanese box lunch
+はく||to put on, to wear (on feet or legs)
+ぼうし||hat, cap
+かぶる||to put on, to wear (on the head)
+げんかん||entrance, front door, entryway
+かかる||to take (time)
+三さつ|さん|three (books)
+かりる||to borrow, to have a loan
+五さつ|ご|five (books)
+肉まん|にくまん|manjū with meat filling
+私たち|わたしたち|we, us
+のぼる||to ascend, to go up, to climb
+二時間|に|2 hours
+いたい||painful, sore
+うどん||udon, thick Japanese wheat noodles
+日本|にっぽん|Japan
+ふる||to wave, to shake, to swing
+こわい||scary, frightening, eerie
+おす||to push, to press
+字|じ|letter, character, writing
+引く|ひく|to pull, to tug, to lead
+さとう||sugar
+スマホ||smartphone, smart phone
+ライト||light
+星|ほし|star, planet, heavenly body
+ぴったり||perfectly, ideally
+おそい||late, slow
+四百円|よんひゃく|400 yen
+さいふ||purse, handbag, wallet
+三百円|さんびゃく|300 yen
+一つ|ひと|one thing
+二百円|にひゃく|200 yen
+むずかしい||difficult, hard, troublesome
+文|ぶん|sentence
+おくる||to send, to dispatch, to despatch
+三時|さん|3 o'clock
+二時|に|2 o'clock
+二時半|に|half past 2
+さら||plate
+クッキー||cookie, biscuit
+八月|はち|August
+電話番号|でんわばんごう|telephone number
+ゼロ||zero, nought, nil
+百五十円|ひゃくごじゅうえん|150 yen
+七百円|ななひゃく|700 yen
+テニス||tennis
+いそがしい||busy, occupied, hectic
+十四分|じゅうよんぷん|14 minutes
+八時半|はち|half past 8
+三びき|さん|three (small animals or fish)
+一、二|いちに|one, two
+ソファ||sofa, couch
+三びき目|さん|the third (fish)
+石|いし|stone
+何さい|なんさい|how old
+二十五さい|にじゅう|25 years old
+五十さい|ごじゅっさい|50 years old
+十さい|じゅっさい|10 years old
+七さい|なな|7 years old
+算数|さんすう|arithmetic
+十二月|じゅう|December
+三日|み|the 3rd of the month, or 3 days
+とまる||to stay the night
+五か月|ご|5 months
+ねる||to train, to drill, to exercise
+はじめ||beginning, first
+まぐろ||tuna, tunny
+みどり色|みどりいろ|green, emerald green
+わさび||wasabi, Japanese horseradish
+手ぶくろ|てぶくろ|glove, mitten, mitt
+さがす||to search for, to look for, to hunt for
+台所|だいどころ|kitchen
+なべ||saucepan, pot
+さいご||last, final, latest
+とる||to take (a photo)
+雪だるま|ゆきだるま|snowman
+昼|ひる|noon, midday
+うれしい||happy, glad, pleased
+六十年|ろくじゅう|60 years
+しめる||to close, to shut
+はやい||fast, quick, hasty
+は||feather, plume, down
+タワー||tower
+指|ゆび|finger, toe, digit
+すわる||to sit, to squat
+子ども|こども|child
+おみず||water
+ごちそうさまでした||thank you for the meal
+宿|やど|lodging, inn, hotel
+おにぎり||onigiri, rice ball
+ない||there wasn't; そうになかった: didn't look like it would
+ココア||cocoa, hot chocolate
+三十分後|さんじゅっぷん|30 minutes later
+毎晩|まいばん|every night
+匂い|におい|odour, odor, scent
+アルバイト||part-time job, side job
+店長|てんちょう|shop manager
+あいさつ||greeting, greetings, salutation
+お客さん|おきゃくさん|customer, client, shopper
+女の子|おんなのこ|girl, daughter, baby girl
+えきちょう||station master
+連れる|つれる|to take with one, to bring along
+三回|さん|3 times
+考える|かんがえる|to think, to think up
+花見|はなみ|cherry blossom viewing, flower viewing
+吹く|ふく|to blow
+ひも||string, cord
+夏祭り|なつまつり|summer festival
+お祭り|お|festival, feast, carnival
+ゆかた||yukata
+たこ焼き|たこやき|takoyaki, octopus dumplings
+金魚|きんぎょ|goldfish
+八時|はち|8 o'clock
+花火|はなび|fireworks
+わあ||wow!, oh!, eek!
+毛糸|けいと|knitting wool, woolen yarn, woollen yarn
+マフラー||muffler, scarf, comforter
+編む|あむ|to knit, to plait, to braid
+履く|はく|to put on, to wear
+鏡|かがみ|mirror, looking-glass
+砂|すな|sand, grit
+汚れる|よごれる|to get dirty, to become dirty
+トントントン||chop chop chop (sound of cutting)
+ジュー||sizzle (sound of frying)
+焼く|やく|to roast, to broil, to grill
+みそ汁|みそしる|miso soup
+迷う|まよう|to hesitate, to be unsure
+おまわり||policeman, cop
+二つ目|ふた|second
+ラーメン屋|らーめん|ramen restaurant, noodle restaurant
+さ||difference, variation
+walk||the English word
+一人暮らし|ひとりぐらし|living by oneself, living alone
+おかゆ||thin rice porridge, watery cooked rice
+夜遅く|よるおそく|late at night, at a late hour
+汚い|きたない|disordered, messy, untidy
+十二時|じゅう|12 o'clock
+料理教室|りょうりきょうしつ|cooking class, cookery school
+餃子|ぎょうざ|gyoza, pot sticker
+形|かたち|form, shape, figure
+皮|かわ|skin, hide, pelt
+十時|じゅう|10 o'clock
+自動販売機|じどうはんばいき|vending machine
+冷たい|つめたい|cold, chilly, icy
+コーン||corn
+両手|りょうて|both hands, both arms
+小学校|しょう|primary school, elementary school
+一年生|いち|first-year student
+毎年|まいとし|every year, yearly, annually
+撮る|とる|to take (a photo or video)
+二十年ぶり|にじゅう|for the first time in twenty years
+恋|こい|love
+お風呂|お|bath
+お先|お|ahead, before
+お湯|お|hot water
+五分後|ご|5 minutes later
+流す|ながす|to drain, to pour, to spill
+ずっと||continuously in some state, throughout
+閉じる|とじる|to close, to shut
+光|ひかり|light
+床|ゆか|floor
+ガラス||glass, pane
+すし屋|すしや|sushi shop, sushi restaurant, sushi bar
+湯飲み|ゆのみ|teacup
+鮭|さけ|salmon
+鯛|たい|sea bream, porgy
+鮪|まぐろ|tuna, tunny
+その後|そのご|after that, afterwards, thereafter
+布団|ふとん|futon
+花屋|はなや|florist, flower shop
+ニャー||meow, miaow
+小学生|しょうがく|elementary school student
+向く|むく|to turn toward, to look
+夕方|ゆうがた|evening, dusk
+ゼリー||jello, jelly
+広げる|ひろげる|to unfold, to open, to unroll
+まわり||around, surroundings
+タブレット||tablet (computer)
+画面|がめん|screen
+五歳|ご|5 years old
+母さん|かあさん|mother
+旅館|りょかん|ryokan, traditional inn
+敷く|しく|to spread out, to lay out
+畳|たたみ|tatami mat, Japanese straw floor coverings
+六歳|ろく|6 years old
+何回|なんかい|how many times; many times
+膝|ひざ|lap, knee and thigh
+図書カード|としょかーど|pre-paid card for purchasing books
+一九六〇年|せんきゅうひゃくろくじゅうねん|the year 1960
+五月|ご|May
+六十年後|ろくじゅう|60 years later
+子どもたち|こどもたち|children
+ベンチ||bench
+将棋|しょうぎ|shogi, Japanese chess
+盤|ばん|board (for a game)
+勝ち|かち|win, victory
+ポスト||postbox, mailbox, mail box
+国|くに|country, home country
+切手|きって|stamp, merchandise certificate
+二週間|に|2 weeks
+お弁当|お|bento, Japanese box lunch
+サンドイッチ||sandwich
+ハル||Haru, a name
+梅|うめ|Japanese apricot, Japanese plum, ume
+すっぱい||sour, acid
+男の子|おとこのこ|boy, son, baby boy
+貼る|はる|to stick on, to put up
+丸|まる|circle
+指す|さす|to point
+ラジオ体操|らじおたいそう|radio calisthenics
+六時半|ろく|half past 6
+ラジオ||radio
+体操|たいそう|gymnastics, physical exercises
+曲げる|まげる|to bend, to crook, to bow
+腕|うで|arm
+回す|まわす|to turn, to use
+八十歳|はちじゅっさい|80 years old
+判子|はんこ|seal, stamp, chop
+押す|おす|to stamp, to apply a seal
+描く|かく|to draw
+お前|おまえ|you
+麺|めん|noodles
+そうめん||fine white noodles
+竹|たけ|bamboo
+流れる|ながれる|to stream, to flow, to run
+はし||chopsticks
+取れる|とれる|to be caught, to be harvested
+わざと||on purpose, deliberately, intentionally
+動ける|うごける|to be able to move
+カタカナ||katakana
+舞|まい|まい, as said in the story
+句|く|く, as said in the story
+踊り|おどり|dance
+運転手|うんてん|driver, chauffeur
+お年寄り|お|old person, elderly person
+黒板|こくばん|blackboard
+上げる|あげる|to raise, to elevate
+大晦日|おおみそか|New Year's Eve, December 31
+十二月三十一日|じゅうにがつさんじゅういちにち|December 31st
+お寺|お|temple
+鐘|かね|bell, chime
+百八回|ひゃくはっかい|108 times
+数える|かぞえる|to count, to enumerate
+六十|ろくじゅう|60
+年|とし|year
+最後|さいご|last, final, latest
+ページ||page
+一ページ目|いち|the first page
+一月|いち|January
+きょう||today, this day
+さむい||cold
+プリン||pudding
+ふた||cover, lid, cap
+ちゃんと||diligently, seriously, earnestly
+そらす||to turn away, to avert, to divert
+ゴミ箱|ごみばこ|garbage can, rubbish bin, trash can
+容器|ようき|container, receptacle, vessel
+四個|よん|4 small things
+分|ぶん|amount, worth, enough
+神様|かみさま|God
+孫|まご|grandchild
+運動会|うんどうかい|athletic meet, sports day
+大きな|おおきな|big, large, great
+雲|くも|cloud
+お礼|お|thanks, gratitude
+携帯電話|けいたいでんわ|mobile telephone, cellular telephone
+天気予報|てんきよほう|weather forecast, weather report
+十分|じゅうぶん|10 minutes
+さす||to point
+二か月|に|2 months
+たつ||to pass, to elapse
+外国人|がいこくじん|foreigner
+話しかける|はなしかける|to address, to accost a person, to talk
+レシピ||recipe
+煮物|にもの|nimono, food cooked by boiling or stewing
+適当|てきとう|suitable, proper, appropriate
+しょうゆ||soy sauce, shoyu
+夢中|むちゅう|forgetting oneself, daze, trance
+映る|うつる|to be reflected, to harmonize with
+放送|ほうそう|broadcast, broadcasting
+流れる|ながれる|to be heard, to be played
+いらいら||to get irritated, to get annoyed
+くもる||to get cloudy, to cloud over
+煙|けむり|smoke, fumes
+描き足す|かきたす|to draw in, to add to a drawing
+太陽|たいよう|sun
+線路|せんろ|railway track, railway line, railroad
+猫語|ねこご|cat language
+翻訳|ほんやく|translation
+さっそく||at once, immediately, without delay
+おなか||belly, abdomen, stomach
+出る|でる|to appear, to come out, to emerge
+なでる||to stroke, to caress, to brush gently
+大笑い|おおわらい|great laughter, burst of laughter
+ぶつかる||to strike against, to collide with
+二人とも|ふたり|both
+譲り合う|ゆずりあう|to give and take
+二週間後|に|two weeks later
+渡す|わたす|to hand over, to hand in, to pass
+はさむ||to hold between, to grip
+より||than
+裏|うら|rear, back, behind
+今でも|いまでも|even now, still
+一人旅|ひとりたび|traveling alone
+旅|たび|travel, trip, journey
+湖|みずうみ|lake
+食堂|しょくどう|restaurant, eatery, snack bar
+うなぎ||eel
+三日ぶり|み|for the first time in three days
+昔話|むかしばなし|old tale, folk tale, legend
+夕日|ゆうひ|evening sun, setting sun
+金色|きんいろ|golden
+細工|さいく|work, workmanship, craftsmanship
+北|きた|north
+また||on the other hand, while
+帽子|ぼうし|hat, cap
+持つ|もつ|to maintain, to keep
+翌朝|よくあさ|next morning
+すっかり||all, completely, totally
+隠す|かくす|to hide, to conceal
+囲む|かこむ|to surround, to encircle, to enclose
+近づける|ちかづける|to bring near, to bring close
+十年後|じゅう|10 years later
+同窓会|どうそうかい|alumni association, graduates' association
+思い切る|おもいきる|to give up all thoughts of, to abandon
+渡せる|わたせる|to be able to hand over
+二通|に|two letters
+引き出し|ひきだし|drawer
+先輩|せんぱい|senior, superior, elder
+七十歳|ななじゅっさい|70 years old
+新人|しんじん|new face, newcomer, rookie
+三十年|さんじゅう|30 years
+叱る|しかる|to scold, to chide, to rebuke
+のに||although, even though
+十五年|じゅう|15 years
+運び出す|はこびだす|to carry out, to transport, to take out
+柱|はしら|pillar, post
+三歳|さん|3 years old
+保育園|ほいく|nursery school, day nursery, preschool
+出る|でる|to be given, to get, to receive
+こっそり||stealthily, secretly, in secret
+祭り|まつり|festival, feast
+大泣き|おおなき|crying hard, crying one's eyes out
+間違い電話|まちがいでんわ|wrong number
+たかし||Takashi, a name
+三回目|さん|the third time
+声|こえ|sound
+お世話|お|help, looking after someone
+水道|すいどう|water supply, water service, waterworks
+ガス||gas
+穴|あな|hole, opening, perforation
+掘る|ほる|to dig, to excavate, to hollow
+文句|もんく|complaint, grumbling, objection
+のぞき込む|のぞきこむ|to look into, to peer in
+茶わん|ちゃわん|rice bowl, tea cup, teacup
+四百年|よんひゃく|400 years
+感ずる|かんずる|to feel, to sense
+思い出せる|おもいだせる|to be able to remember
+カメラ||camera
+滝|たき|waterfall
+周り|まわり|around, surroundings
+当たる|あたる|to be hit, to strike
+三ページ|さん|3 pages
+ゆうた||Yuta, a name
+とれる||to come off, to be removed
+普通|ふつう|normal, ordinary, regular
+帰る|かえる|to leave
+枝|えだ|branch, bow, bough
+結ぶ|むすぶ|to tie, to bind, to link
+一週間後|いっしゅうかん|a week later
+ぼく||I, me
+確か|たしか|certain, sure
+カレンダー||calendar
+多い|おおい|large amount of, large quantity of, a lot
+羊|ひつじ|sheep
+効く|きく|to work, to function well
+一匹目|いっぴきめ|the first (animal)
+タロウ||Taro, a name
+二匹目|に|the second (animal)
+ハナコ||Hanako, a name
+柵|さく|fence, paling, railing
+跳ぶ|とぶ|to jump, to leap, to spring
+三匹目|さんびきめ|the third (animal)
+眠る|ねむる|to sleep
+畑|はたけ|field, cultivated land, vegetable plot
+ベランダ||balcony
+土|つち|soil, dirt
+種|たね|seed
+まく||to sow, to plant, to seed
+芽|め|sprout, shoot, bud
+折れる|おれる|to break, to be broken, to snap
+棒|ぼう|pole, rod, stick
+伸びる|のびる|to stretch, to extend, to lengthen
+実|み|fruit
+肥料|ひりょう|manure, fertilizer, fertiliser
+三千円|さんぜん|3,000 yen
+味わう|あじわう|to taste, to savor, to savour
+方言|ほうげん|dialect, provincialism
+出身|しゅっしん|person's origin
+ミカ||Mika, a name
+ほんま||truth, reality
+まね||imitating, copying, mimicry
+帰省|きせい|going back to your hometown
+干す|ほす|to air, to dry, to desiccate
+飛ばす|とばす|to let fly, to make fly, to send flying
+階|かい|floor
+近所|きんじょ|neighborhood
+興奮|こうふん|excitement, stimulation, agitation
+魔法|まほう|magic, witchcraft, sorcery
+筆|ふで|writing brush
+芸術|げいじゅつ|art, the arts
+焼き魚|やきざかな|grilled fish
+会計|かいけい|bill, payment
+先代|せんだい|previous generation, family predecessor
+五十年|ごじゅう|50 years
+長引く|ながびく|to be prolonged, to drag on
+一時間半|いちじかん|1 hour and a half
+銭湯|せんとう|public bath, bathhouse
+煙突|えんとつ|chimney, smokestack, funnel
+途中|とちゅう|on the way, en route, halfway
+課|か|section, division, department
+遠い|とおい|distant
+届け|とどけ|report, notification
+あきらめる||to give up, to abandon, to resign oneself
+三日後|み|3 days later
+一円|いち|1 yen
+拾う|ひろう|to pick up, to find, to gather
+手袋|てぶくろ|glove, mitten, mitt
+路地|ろじ|alley, alleyway, lane
+看板|かんばん|signboard, sign, billboard
+怪しい|あやしい|suspicious, dubious, questionable
+びん||bottle, jar, decanter
+底|そこ|bottom, sole
+集める|あつめる|to collect, to assemble, to gather
+虫眼鏡|むしめがね|magnifying glass
+生き物|いきもの|living thing, living creature, animal
+一びん|ひとびん|one bottle
+時計屋|とけい|watch store, watch dealer
+商店街|しょうてん|shopping district, shopping street
+外れ|はずれ|end, verge, extremity
+つぶれる||to go bankrupt, to go out of business
+時刻|じこく|time, hour
+尋ねる|たずねる|to ask, to enquire, to inquire
+持ち主|もちぬし|owner, proprietor, possessor
+修理|しゅうり|repair, mending, fixing
+亡くなる|なくなる|to die
+それぞれ||each, respectively
+合わせる|あわせる|to join together, to unite, to combine
+いつ||some day (with か)
+取り|とり|taking, taker, collecting
+続き|つづき|continuation, rest, next instalment
+直し|なおし|mending, repair
+告げる|つげる|to tell, to inform, to announce
+二十分|にじゅっぷん|20 minutes
+銀色|ぎんいろ|silver
+ねじ||screw
+巻く|まく|to wind, to coil, to roll
+転職|てんしょく|change of occupation, career change
+佐藤|さとう|Sato, a last name
+思い込む|おもいこむ|to be convinced
+慌てる|あわてる|to hurry, to rush, to hasten
+すでに||already, too late
+余白|よはく|blank space, margin, blank canvas
+見覚え|みおぼえ|remembrance, recollection, recognition
+細かい|こまかい|small
+書き込む|かきこむ|to fill in, to fill out
+礼|れい|thanks, gratitude
+たまたま||by chance, happened to
+離す|はなす|to separate, to take away
+見逃す|みのがす|to miss, to overlook, to fail to notice
+ただ||only, merely, just
+不器用|ぶきよう|clumsy, awkward, unskillfulness
+翌日|よくじつ|next day
+手書き|てがき|handwritten, hand-painted, hand-drawn
+引き出す|ひきだす|to pull out, to take out, to draw out
+記録|きろく|record, minutes, document
+内容|ないよう|contents, content, substance
+書き留める|かきとめる|to write down, to make a note of
+断片|だんぺん|fragment, scrap, piece
+場面|ばめん|scene, setting, place
+どんどん||drumming, beating, pounding
+鮮やか|あざやか|vivid, bright, brilliant
+読み返す|よみかえす|to reread, to read again
+共通点|きょうつうてん|point in common, common feature
+もったいない||wasteful, a waste
+実家|じっか|home
+アルバム||album
+二歳|に|2 years old
+真っ青|まっさお|deep blue, bright blue
+しまう||to finish; to do completely or by mistake
+一軒|いっけん|1 building
+今月末|こんげつ|end of this month
+風呂|ふろ|bath, bathing, bathtub
+年々|ねんねん|year by year, annually, every year
+湯|ゆ|hot water
+早口|はやくち|fast-talking, rapid talking
+決まる|きまる|(決まって) always, without fail
+前日|ぜんじつ|previous day, day before, eve
+のれん||curtain hung at shop entrance
+くぐる||to go under, to pass under, to go through
+描く|えがく|to draw
+色あせる|いろあせる|to fade, to grow dull in color
+湯船|ゆぶね|bathtub
+名残惜しい|なごりおしい|reluctant
+浸かる|つかる|to be submerged, to be soaked
+数|かず|number
+だれ一人|だれひとり|anyone, a single person, no one
+骨董市|こっとういち|antique market, flea market
+奇妙|きみょう|strange, odd, peculiar
+売り手|うりて|seller, vendor
+当たり前|あたりまえ|natural, reasonable, obvious
+聞き流す|ききながす|to pay no attention to
+口元|くちもと|mouth, lips
+癖|くせ|habit, tendency
+布|ぬの|cloth
+隅|すみ|corner, nook, recess
+勤める|つとめる|to work, to be employed, to serve
+悩む|なやむ|to be worried, to be troubled
+決断|けつだん|decision, determination
+姿|すがた|figure, form, shape
+現す|あらわす|to show, to appear
+寝ぐせ|ねぐせ|bed hair, hair disarranged during sleep
+ごく||quite, very
+渡り鳥|わたりどり|migratory bird, bird of passage
+十月|じゅう|October
+白鳥|はくちょう|swan
+何千キロ|なんぜん|thousands of kilometers
+シベリア||Siberia
+双眼鏡|そうがん|binoculars, field glasses
+片手|かたて|one hand
+三羽|さんわ|3 birds
+代わり|かわり|instead, in place of
+動き回る|うごきまわる|to move around
+正確|せいかく|accurate, correct, precise
+打ち明ける|うちあける|to confide, to reveal, to disclose
+わし||I, me
+白状|はくじょう|confession, owning up
+片方|かたほう|one of a pair, fellow, mate
+靴下|くつした|socks, sock, stockings
+洗濯機|せんたくき|washing machine
+一向|いっこう|completely, absolutely, totally
+持ち寄る|もちよる|to gather
+四十三枚|よんじゅう|43 flat things
+柄|がら|pattern, design
+ばらばら||scattered, disperse, loose
+当然|とうぜん|natural, of course
+一組|ひとくみ|1 group
+そろう||to be complete, to all come together
+思える|おもえる|to seem
+美術|びじゅつ|art, fine arts
+針|はり|needle, pin
+糸|いと|thread, yarn, string
+取り出す|とりだす|to take out, to produce, to pick out
+次々|つぎつぎ|in succession, one by one
+人形|にんぎょう|doll, puppet, figure
+できあがる||to be completed, to be finished
+贈る|おくる|to give, to present
+山小屋|やまごや|hut, shack, refuge
+登山|とざん|mountain climbing
+急変|きゅうへん|sudden change
+電波|でんぱ|radio wave, reception, signal
+居合わせる|いあわせる|to happen to be present
+互い|たがい|each other, one another
+六人|ろく|6 people
+登山客|とざんきゃく|mountain climber
+気まずい|きまずい|unpleasant, awkward, embarrassing
+非常用|ひじょう|for emergency use
+六つ|むっつ|6 things
+ぽつりぽつり||intermittently, bit by bit
+火|ひ|fire, flame, blaze
+明ける|あける|to dawn, to grow light
+上がる|あがる|to stop, to lift
+足元|あしもと|at one's feet, underfoot, one's step
+連絡先|れんらくさき|contact address
+下りる|おりる|to descend, to go down, to come down
+方向音痴|ほうこうおんち|no sense of direction
+自他とも|じたとも|by both oneself and others
+認める|みとめる|to admit, to accept, to confess
+手帳|てちょう|notebook, memo pad, diary
+坂|さか|slope, incline, hill
+展望台|てんぼうだい|viewing platform, observation deck
+三年|さん|3 years
+迷子|まいご|lost child, lost person, stray child
+編集者|へんしゅう|editor
+たどり着く|たどりつく|to arrive at, to finally reach
+町歩き|まちあるき|walking about town, stroll around town
+完成|かんせい|complete, completion
+意外|いがい|unexpected, surprising
+地元|じもと|local
+評判|ひょうばん|fame, reputation, popularity
+通る|とおる|to pass, to go along
+出版|しゅっぱん|publication
+祝う|いわう|to celebrate, to congratulate, to observe
+招く|まねく|to invite, to ask
+会場|かいじょう|assembly hall, meeting place, venue
+拍手|はくしゅ|clapping hands, applause
+迎える|むかえる|to receive, to welcome, to greet
+五分間|ご|5 minutes
+友情|ゆうじょう|friendship, fellowship, camaraderie
+一緒|いっしょ|same, identical
+小学|しょうがく|elementary school
+二年生|に|second-year student
+水筒|すいとう|canteen, flask, water bottle
+下げる|さげる|to hang, to suspend, to wear
+給食|きゅうしょく|provision of lunch, providing a meal
+抜ける|ぬける|to come out, to fall out, to be omitted
+話題|わだい|topic, subject
+尽きる|つきる|to be used up, to be run out
+嫌|いや|disagreeable, detestable, unpleasant
+三月|さん|March
+見つめる|みつめる|to stare at, to gaze at, to look hard at
+利く|きく|to work, to be effective
+青|あお|green
+揺らす|ゆらす|to rock, to shake, to swing
+向こう側|むこうがわ|other side, opposite side, other party
+振り返る|ふりかえる|to turn one's head
+振る|ふる|to wave, to shake, to swing
+赤|あか|red, crimson, scarlet
+古書店|こしょ|secondhand bookshop, antiquarian bookshop
+書き込み|かきこみ|writing
+古本屋|ふるほん|secondhand bookshop, secondhand bookstore
+鉛筆|えんぴつ|pencil
+感想|かんそう|impressions, thoughts, feelings
+記す|しるす|to write down, to note, to jot down
+見知る|みしる|to recognise, to recognize
+肩|かた|shoulder
+物語|ものがたり|tale, story, legend
+ぱったり||unexpectedly, suddenly, abruptly
+途絶える|とだえる|to stop, to cease, to come to an end
+めくる||to turn over, to turn pages of a book
+一行|いちぎょう|line, row
+結末|けつまつ|end, conclusion
+弁当|べんとう|bento, Japanese box lunch
+出張|しゅっちょう|business trip, official trip
+初日|しょにち|first day, opening day
+丸ごと|まる|in its entirety, whole, wholly
+焦げる|こげる|to burn, to scorch, to char
+卵焼き|たまごやき|rolled omelette
+加わる|くわわる|to join, to be added
+三日目|み|the 3rd of the month, or 3 days
+いびつ||distorted, crooked, irregular
+ウインナー||Vienna sausage, wiener, frankfurter
+最終日|さいしゅうび|last day, final day
+海苔|のり|nori, laver
+弁当箱|べんとうばこ|lunch box
+うなずく||to nod, to bow one's head in assent
+返信|へんしん|reply, answer
+高校時代|こうこうじだい|one's high school days
+恩師|おんし|teacher, mentor, one's former teacher
+年賀状|ねんが|New Year's card
+偶然|ぐうぜん|by chance, unexpectedly, accidentally
+教え子|おしえご|one's student, one's pupil, one's disciple
+出会う|であう|to meet, to come across, to run across
+十年|じゅう|10 years
+奥さん|おくさん|wife, your wife, his wife
+添える|そえる|to add, to attach
+触れる|ふれる|to touch, to feel
+やり取り|やりとり|exchange, back-and-forth
+身振り|みぶり|gesture, gesticulation, motion
+油|あぶら|oil
+はねる||to jump, to leap, to prance
+スプーン||spoon
+運ぶ|はこぶ|to carry, to bring
+大げさ|おおげさ|grandiose, exaggerated
+こらえる||to bear, to stand, to endure
+必死|ひっし|frantic, frenetic, desperate
+涙|なみだ|tears
+表情|ひょうじょう|look, appearance, expression
+真っ先|まっさき|(真っ先に) first of all
+話し込む|はなしこむ|to be deep in talk
+公衆電話|こうしゅうでんわ|public telephone, pay phone
+道端|みちばた|roadside, wayside
+早朝|そうちょう|early morning
+ほうき||broom
+受話器|じゅわ|receiver
+丁寧|ていねい|careful, polite
+拭く|ふく|to wipe, to dry
+見かける|みかける|to see, to notice, to catch sight of
+以前|いぜん|ago, since, before
+命|いのち|life
+救う|すくう|to rescue from, to help out of, to save
+事業|じぎょう|project, enterprise, business
+十円玉|じゅうえんだま|10 yen coin
+撤去|てっきょ|withdrawal, revocation, repeal
+電話会社|でんわがいしゃ|telecommunications company, telco
+それ以来|それいらい|since then, from that time, ever since
+雨女|あめおんな|woman who brings the rain with her wherever she goes
+結婚式|けっこんしき|marriage ceremony, wedding, nuptials
+大事|だいじ|important, serious, crucial
+決まる|きまる|to be decided, to be fixed
+遠足|えんそく|excursion, outing, trip
+卒業式|そつぎょうしき|graduation ceremony, commencement
+デート||date (with someone), outing, date night
+屋外|おくがい|outdoors, outside
+平気|へいき|coolness, calmness, composure
+当日|とうじつ|day in question, appointed day
+予想通り|よそうどおり|as expected, predictably, not surprisingly
+大粒|おおつぶ|large drop, large grain-like object
+招待客|しょうたいきゃく|invitee
+透明|とうめい|transparent, clear
+用意|ようい|preparation, arrangements, provision
+長靴|ながぐつ|rain boots
+上がる|あがる|to stop (rain)
+虹|にじ|rainbow
+ほら||look!, look out!, hey!
+本人|ほんにん|the person in question
+ロボット||robot
+わが家|わがや|one's house, one's home, one's family
+最新型|さいしん|the latest model
+掃除ロボット|そうじろぼっと|cleaning robot
+優れもの|すぐれもの|exceptional item, extraordinary product
+窓辺|まどべ|by the window
+故障|こしょう|breakdown, being out of order
+異常|いじょう|strangeness, abnormality, disorder
+見当たる|みあたる|to be found
+ふと||suddenly, casually, accidentally
+横|よこ|beside, aside, next to
+老犬|ろうけん|old dog
+弱る|よわる|to weaken, to grow weak, to wane
+大半|たいはん|majority, more than half, most
+障害物|しょうがい|obstacle, hurdle
+起き上がる|おきあがる|to rise, to erect, to get up
+プログラム||program, programme
+寄り添う|よりそう|to get close, to cuddle close together
+相変わる|あい|(相変わらず) as always, same as ever
+太鼓|たいこ|drum
+人手不足|ひとでぶそく|labor shortage, shortage of workers
+五年|ご|5 years
+倉庫|そうこ|storehouse, warehouse, godown
+ほこり||dust
+かぶる||to be covered with, to pour on oneself
+少年|しょうねん|boy
+何気|なん|(何気なく) casually
+たたく||to strike, to clap, to knock
+一発|いっぱつ|shot, charge, explosion
+谷|たに|valley
+渡る|わたる|to carry across
+畑仕事|はたけしごと|working in the fields, working on a farm
+一斉|いっせい|simultaneous, all at once
+ばち||drumstick
+六年ぶり|ろく|for the first time in six years
+わずか||only, just, merely
+三十人|さんじゅう|30 people
+付箋|ふせん|tag, slip, label
+共働き|ともばたらき|both working, dual income
+夫婦|ふうふ|married couple, husband and wife
+妻|つま|wife
+連絡事項|れんらくじこう|message, informative matter
+木曜|もくよう|Thursday
+事務|じむ|office work, clerical work, administration
+満腹|まんぷく|full stomach
+連載|れんさい|serialization, serialisation, serial story
+用件|ようけん|business, the reason for contacting
+一周|いっしゅう|one round, one circuit, one revolution
+保管|ほかん|charge, custody, safekeeping
+利用者|りよう|user, end-user, consumer
+録音|ろくおん|recording
+傾ける|かたむける|to incline, to lean, to tip
+テーマ||theme, topic, subject matter
+身近|みぢか|near oneself, close to one, familiar
+なまり||accent
+年配|ねんぱい|older, elderly
+男性|だんせい|man, male
+ふすま||fusuma, Japanese sliding screen
+破れる|やぶれる|to get torn, to tear, to rip
+ふさぐ||to stop up, to close up, to block
+廊下|ろうか|corridor, hallway, passageway
+帰りがけ|かえりがけ|on the way back
+受付|うけつけ|reception, information desk
+題|だい|title, subject, theme
+独り言|ひとりごと|soliloquy, monologue, speaking to oneself
+洋服店|ようふく|clothier, Western clothes' shop
+やっぱり||after all, in the end, as one would expect
+五キロ|ご|5 kilos or kilometers
+やせる||to become thin, to lose weight
+超える|こえる|to go past, to exceed
+女性|じょせい|woman, female
+来店|らいてん|coming to a store
+真っ赤|まっか|bright red, deep red, flushed
+ワンピース||dress
+カーテン||curtain
+向こう|むこう|opposite side, other side
+明るい|あかるい|cheerful, bright, spirited
+あら||oh, ah
+閉店後|へいてん|after closing
+試し|ためし|trial; 試しに: just to try
+照れる|てれる|to be shy, to be bashful, to feel awkward
+隣町|となりまち|neighboring town, neighbouring town
+こちら側|こちらがわ|this side
+仲|なか|relationship
+そろえる||to get everything together
+建設|けんせつ|construction, establishment
+両岸|りょうがん|both banks
+中央|ちゅうおう|center, middle
+向こう岸|むこうぎし|opposite bank, farther shore
+作業|さぎょう|work, operation, manufacturing
+眺める|ながめる|to look at, to gaze at, to watch
+日課|にっか|daily routine, daily work, daily lesson
+振り返す|ふりかえす|to wave back
+開通|かいつう|opening, going into operation
+真ん中|まんなか|middle, center
+いまだ||(いまだに) even now, still
+封筒|ふうとう|envelope
+中学校|ちゅう|junior high school, middle school
+恐る恐る|おそるおそる|fearfully, timidly, nervously
+漫画家|まんがか|cartoonist, comic book artist
+タケシ||Takeshi, a name
+仲直り|なかなおり|reconciliation, make peace with
+コース||lane
+むせる||to choke, to be choked by
+屋上|おくじょう|rooftop
+養蜂家|ようほうか|beekeeper, apiarist
+銀座|ぎんざ|Ginza
+ビル||multi-floor building
+蜂|はち|bee, wasp, hornet
+可能|かのう|possible, potential, practicable
+疑う|うたがう|to doubt, to distrust, to be suspicious of
+街路樹|がいろ|roadside trees
+一年|いち|1 years
+さまざま||various, varied, diverse
+半径|はんけい|radius
+三キロ|さん|3 kilos or kilometers
+範囲|はんい|extent, scope, sphere
+飛び回る|とびまわる|to fly about, to skip about
+高級店|こうきゅう|high-class restaurant, high-end store
+国会議事堂|こっかいぎじどう|the parliament building
+彼ら|かれ|they, them
+通り道|とおりみち|passage, path, route
+採れる|とれる|to be collected, to be gathered
+蜂蜜|はちみつ|honey
+味見|あじみ|tasting, sampling
+季節ごと|きせつ|each season
+菩提樹|ぼだい|linden tree
+一さじ|ひとさじ|one spoonful
+帰り道|かえりみち|the way back, the way home, return trip
+交差点|こうさてん|crossing, intersection
+花壇|かだん|flower bed
+お疲れ様|おつかれさま|thank you for your hard work
+影|かげ|shadow
+幼い|おさない|very young, little
+娘|むすめ|daughter
+広げる|ひろげる|to spread, to extend, to expand
+昼間|ひるま|daytime, during the day
+お昼寝|お|nap, siesta (polite)
+表現|ひょうげん|expression, way of putting it
+熱心|ねっしん|zealous, enthusiastic, ardent
+言い聞かせる|いいきかせる|to tell, to advise, to warn
+幼稚園|ようち|kindergarten
+門|もん|gate
+立ち止まる|たちどまる|to stop, to come to a stop, to halt
+確かめる|たしかめる|to ascertain, to check, to make sure
+見下ろす|みおろす|to overlook, to command a view of
+後ろ姿|うしろすがた|retreating figure, appearance from behind
+わずか||little, few, slight
+訳せる|やくせる|to be able to translate
+口癖|くちぐせ|pet saying, favorite phrase, stock phrase
+お元気|お|well, in good health (polite)
+いったい||the heck, in the world, on earth
+当時|とうじ|at that time, in those days
+はぐらかす||to dodge, to evade, to sidestep
+作品|さくひん|work, opus, performance
+訳す|やくす|to translate, to interpret
+主人公|しゅじん|protagonist, main character, hero
+無事|ぶじ|safely, without incident, successfully
+帰宅|きたく|returning home
+つぶやく||to mutter, to murmur, to grumble
+直訳|ちょくやく|literal translation, direct translation
+こぼれ落ちる|こぼれおちる|to spill over and fall, to scatter
+一晩|ひとばん|all night, overnight
+一語|いちご|one word
+回る|まわる|to turn, to revolve
+無人駅|むじんえき|unmanned train station
+五本|ごほん|5 long things
+列車|れっしゃ|train, railway train
+一台|いち|1 machine
+廃校|はいこう|closing of a school, closed school
+設置|せっち|establishment, institution
+提案|ていあん|proposal, proposition, suggestion
+町役場|まちやくば|town hall
+苦情|くじょう|complaint, troubles, objection
+状況|じょうきょう|state of affairs, situation, circumstances
+女子|じょし|woman, girl
+高校生|こうこう|senior high school student
+間|ま|between, while
+用|よう|business, task, errand
+立ち寄る|たちよる|to stop by, to drop in for a short visit
+待合室|まちあい|waiting room
+七人|なな|7 people
+立ち上がる|たちあがる|to stand up, to get up
+去る|さる|to leave, to go away
+再び|ふたたび|again, once more, a second time
+取り戻す|とりもどす|to take back, to regain, to get back
+翌週|よくしゅう|the following week, the next week
+作業着姿|さぎょうぎすがた|dressed in work clothes
+鍵盤|けんばん|keyboard
+値札|ねふだ|price tag, price label
+雑貨店|ざっか|general store
+際|さい|when, at the time of
+開店|かいてん|opening a new shop
+当初|とうしょ|beginning, start, outset
+立ち去る|たちさる|to leave, to depart, to take one's leave
+絶つ|たつ|to sever, to cut off
+深い|ふかい|deep
+売り上げ|うりあげ|amount sold, sales, proceeds
+上向く|うわむく|to point upward, to look upward
+就職|しゅうしょく|finding employment, getting a job
+現れる|あらわれる|to appear, to come in sight
+はるか||far, far away, distant
+上回る|うわまわる|to exceed, to surpass, to be more than
+適正|てきせい|reasonable, suitable
+信用|しんよう|trust
+考え込む|かんがえこむ|to ponder, to brood
+途切れる|とぎれる|to break off, to come to an end
+極端|きょくたん|extreme, extremity
+取引先|とりひきさき|customer, client, client company
+訪れる|おとずれる|to come, to arrive
+野球|やきゅう|baseball
+老舗|しにせ|long-established shop
+命ずる|めいずる|to order, to command
+無口|むくち|taciturn, reticent, quiet
+営業|えいぎょう|sales
+音|ね|(音を上げる) to give up, to cry uncle
+案の定|あんのじょう|just as one thought, as usual, sure enough
+一口|ひとくち|gulp, sip, draft
+しゃべる||to talk, to chat, to chatter
+松|まつ|pine tree
+ふい||suddenly (with に)
+口|くち|(口を開く) to start to speak
+埋める|うめる|to fill up, to cause to be packed
+分け合う|わけあう|to share
+契約|けいやく|contract, compact, agreement
+訪問|ほうもん|call, visit
+後輩|こうはい|junior, younger people, younger student
+船乗り|ふなのり|getting on board
+世界中|せかいじゅう|around the world, throughout the world
+自慢|じまん|pride, boast
+南|みなみ|south
+島|しま|island
+氷|こおり|ice
+せがむ||to badger, to pester, to beg
+地理|ちり|geography
+港|みなと|harbour, harbor, port
+明らか|あきらか|clear, obvious
+生涯|しょうがい|life, lifetime, career
+裏切る|うらぎる|to betray, to turn traitor to
+墓参り|はかまいり|visit to a grave
+一冊|いっさつ|1 book
+船員|せんいん|sailor
+聞き取る|ききとる|to catch, to make out, to follow
+びっしり||closely, tightly, densely
+船|ふね|ship, boat, watercraft
+一つ一つ|ひと|one-by-one, separately, in detail
+語り手|かたりて|narrator, storyteller, reciter
+わけ||reason, meaning
+順番|じゅんばん|turn, order
+訪ねる|たずねる|to visit, to call on, to pay a visit to
+土産話|みやげばなし|tales of one's travels
+聞き手|ききて|hearer, listener, audience
+行列|ぎょうれつ|line, queue, procession
+連日|れんじつ|day after day, every day
+昼時|ひるどき|noon, lunch time
+空席|くうせき|empty seat, unoccupied seat
+目立つ|めだつ|to be conspicuous, to stand out
+有様|ありさま|state, sight
+畳む|たたむ|to fold up, to close down (a shop)
+帳簿|ちょうぼ|account book, register, ledger
+ため息|ためいき|sigh
+流行|りゅうこう|fashion, trend, vogue
+取り入れる|とりいれる|to harvest, to reap
+勧める|すすめる|to recommend, to advise, to encourage
+普段|ふだん|usually, normally, generally
+定食|ていしょく|set meal, special
+つらい||tough, difficult, hard
+敵|てき|enemy; 敵わない: can't match
+あきれる||to be amazed, to be shocked
+待ちくたびれる|まちくたびれる|to get tired of waiting
+済む|すむ|to finish, to end, to be completed
+定食屋|ていしょく|restaurant with only set meals
+広まる|ひろまる|to spread, to be propagated
+商売|しょうばい|trade, business, commerce
+才能|さいのう|talent, ability
+かす||shavings, leftover bits
+助手|じょしゅ|assistant, helper
+任す|まかす|to leave to someone
+消しゴムかけ|けしごむ|erasing the pencil lines
+下書き|したがき|draft, rough copy
+単純|たんじゅん|simple, plain, uncomplicated
+上京|じょうきょう|proceeding to the capital
+屈辱|くつじょく|disgrace, humiliation
+不満|ふまん|dissatisfaction, discontent, displeasure
+原稿|げんこう|manuscript, copy, draft
+覚悟|かくご|readiness, being prepared
+かざす||to hold up (to the light)
+描き直す|かきなおす|to redraw
+跡|あと|trace, tracks, mark
+幾重|いく|many layers
+眉|まゆ|eyebrow, eyebrows
+二十本|にじゅっぽん|20 long things
+試す|ためす|to attempt, to test, to try out
+じっくり||deliberately, carefully, thoroughly
+迷い|まよい|hesitation, bewilderment, perplexity
+特等席|とくとうせき|special seat, box seat
+独立|どくりつ|independence, self-reliance
+山|やま|heap, pile
+観覧車|かんらん|Ferris wheel
+修理工|しゅうりこう|repair man
+閉園後|へいえん|after the park closes
+遊園地|ゆうえんち|amusement park
+点検|てんけん|inspection, examination, checking
+変わる|かわる|to be different, to be uncommon
+巨大|きょだい|huge, gigantic, enormous
+骨|ほね|bone
+ボルト||bolt
+ほぼ||almost, roughly, approximately
+座席|ざせき|seat
+ぬいぐるみ||stuffed toy, stuffed animal, plush toy
+指輪|ゆびわ|ring
+従う|したがう|to obey, to abide by, to follow
+事務所|じむ|office
+届ける|とどける|to deliver, to forward, to send
+乗せる|のせる|to give a ride, to give a lift, to pick up
+事情|じじょう|circumstances, conditions, situation
+様子|ようす|look, appearance, signs
+許す|ゆるす|to permit, to allow, to approve
+試運転|し|trial run, test run
+名目|めいもく|name, title, appellation
+良好|りょうこう|good, fine, excellent
+雑草|ざっそう|weed
+定年退職|ていねんたいしょく|retirement, mandatory retirement
+持て余す|もてあます|to be too much for one
+仕事一筋|しごとひとすじ|living only for one's work
+呼べる|よべる|to be able to call
+せめて||at least, at most, just
+草むしり|くさむしり|weeding, weeder, weeding fork
+抜く|ぬく|to pull out, to draw out, to extract
+図鑑|ずかん|pictorial book, picture book
+座り込む|すわりこむ|to sit down, to sit-in
+ひとくくり||lump together, put all together
+ホトケノザ||henbit, a small purple wildflower
+オオイヌノフグリ||speedwell, a small blue wildflower
+ハルジオン||fleabane, a daisy-like wildflower
+草|くさ|grass, weed, herb
+札|ふだ|sign, card, plate
+唯一|ゆいいつ|only, sole, unique
+雑草園|ざっそう|weed garden
+肩書き|かたがき|title, job title, position
+誇らしい|ほこらしい|proud
+印刷|いんさつ|printing
+夜行バス|やこうばす|overnight bus, night bus
+隣人|りんじん|neighbor, person next to you
+面接|めんせつ|interview
+東京行き|とうきょう|Tokyo-bound
+乗り込む|のりこむ|to board, to embark on, to get into
+十社|じゅっしゃ|ten companies
+抱える|かかえる|to hold or carry under or in the arms
+消灯後|しょうとう|after lights-out
+小声|こごえ|low voice, whisper
+スーツ||suit
+察し|さっし|guess
+七十二歳|ななじゅう|72 years old
+念願|ねんがん|one's heart's desire, one's dearest wish
+受験|じゅけん|taking an examination
+中身|なかみ|contents, interior, substance
+半世紀|はんせいき|half century
+参考書|さんこう|reference book
+沈む|しずむ|to feel down
+別れる|わかれる|to part, to say goodbye
+入社式|にゅうしゃしき|initiation or welcoming ceremony
+真新しい|まあたらしい|brand new
+背負う|せおう|to carry on one's back
+姿|すがた|dressed in ..., wearing ...
+逆さま|さかさま|inverted, upside down, reversed
+世界地図|せかいちず|world map
+掛ける|かける|to hang up
+新入生|しんにゅう|new student, freshman, first-year student
+指摘|してき|pointing out, identification
+問い返す|といかえす|to ask back, to ask in return, to counter
+宇宙|うちゅう|universe, cosmos, space
+一瞬|いっしゅん|instant, moment, for an instant
+静まり返る|しずまりかえる|to fall completely silent
+あちこち||here and there, all around, everywhere
+単なる|たんなる|mere, simple, sheer
+約束事|やくそくごと|convention, rule, resolution
+留学先|りゅうがくさき|study abroad destination
+端|はし|end, tip, point
+級友|きゅうゆう|classmate
+卒業生|そつぎょう|graduate, alumnus
+匿名|とくめい|anonymity, using an assumed name
+投稿|とうこう|contribution, submission, post
+読者数|どくしゃすう|reader numbers, number of subscribers
+伸び悩む|のびなやむ|to be sluggish, to make little progress
+寄せる|よせる|to send in
+更新|こうしん|update, renewal
+一文字|ひともじ|one character
+続|つづく|continued, a sequel
+以内|いない|within, inside of, less than
+送り主|おくりぬし|sender, consignor, remitter
+通りすがり|とおりすがり|passing by
+以外|いがい|with the exception of, excepting
+手がかり|てがかり|clue, lead, key
+落ち込む|おちこむ|to feel down, to feel sad, to be depressed
+折る|おる|to break, to fracture, to break off
+出版社|しゅっぱんしゃ|publisher, publishing house
+留まる|とまる|to stop at
+書籍化|しょせき|novelizing, novelising
+伝える|つたえる|to tell, to pass on
+三年間|さん|3 years
+操作|そうさ|operation, management, handling
+教わる|おそわる|to be taught, to learn, to take lessons in
+ばれる||to leak out, to be exposed
+決まり悪い|きまりわるい|feeling awkward, being ashamed
+続編|ぞくへん|continuation, sequel
+献辞|けんじ|dedication
+開花|かいか|flowers budding, blooming, flowering
+気象|きしょう|weather, climate
+開花日|かいかび|day of blooming
+担当|たんとう|person in charge
+変化|へんか|change, variation, alteration
+単位|たんい|unit, denomination
+計算|けいさん|calculation, reckoning, count
+外れる|はずれる|to be wrong, to miss
+殺到|さっとう|rush, flood, deluge
+五日|いつ|the 5th of the month, or 5 days
+気分転換|きぶんてんかん|change of pace, change of mood, break
+名所|めいしょ|famous place
+世話|せわ|looking after, help, aid
+幹|みき|trunk, shaft, handle
+当てる|あてる|to apply, to put on, to put against
+断言|だんげん|firm statement
+二日後|ふつかご|the 2nd of the month, or 2 days
+秘訣|ひけつ|secret, key, mysteries
+軽んじる|かろんじる|to look down on, to make light of
+合間|あいま|interval, break, pause
+開く|ひらく|to bloom, to unfold, to spread out
+空き家|あきや|vacant house, unoccupied house
+祖父母|そふぼ|grandparents
+取り壊す|とりこわす|to demolish, to tear down, to pull down
+維持費|いじ|maintenance costs
+かさむ||to mount up, to pile up, to accumulate
+屋根|やね|roof
+一部|いちぶ|one part, one portion, one section
+崩れる|くずれる|to collapse, to crumble
+親戚|しんせき|relative, relation, kin
+設計士|せっけい|architect
+従姉|いとこ|cousin
+首|くび|head, neck
+縦|たて|vertical; 首を縦に振る: to nod, agree
+取り合う|とりあう|to join, to take
+傷む|いたむ|to be damaged, to rot
+部分|ぶぶん|portion, section, part
+切り離す|きりはなす|to detach, to decapitate, to cut loose
+図面|ずめん|drawing, diagram, plans
+生まれ変わる|うまれかわる|to be born again
+縁側|えんがわ|veranda, porch, balcony
+日当たり|ひあたり|exposure to the sun, sunny place
+二択|に|a choice between two
+叔父|おじ|uncle
+当てはまる|あてはまる|to apply, to be applicable, to come under
+わが||my, our, one's own
+社|しゃ|company, association, society
+総務部|そうむぶ|general affairs department
+岡田|おかだ|Okada, a last name
+物静か|ものしずか|quiet, still, calm
+特に|とくに|particularly, especially, in particular
+なければ||if there isn't, if it isn't
+素振り|そぶり|sign, manner
+秘密|ひみつ|secret, secrecy, confidentiality
+探る|さぐる|to feel around for, to fumble for
+観察|かんさつ|observation, survey, watching
+そっと||softly, gently, quietly
+満足|まんぞく|satisfaction
+それ以上|それいじょう|further, above, anymore
+海辺|うみべ|beach, seashore, seaside
+宛名|あてな|name, name and address
+差出人|さしだし|sender
+二度|に|2 times
+本来|ほんらい|originally, primarily
+差し戻す|さしもどす|to send back, to refer back
+郵便物|ゆうびん|mail, postal matter, postal item
+局長|きょくちょう|bureau director, office chief
+聞きつける|ききつける|to hear about
+年|ねん|year
+千通|せん|a thousand letters
+開封|かいふう|opening, breaking the seal
+潮|しお|sea water
+香り|かおり|aroma, fragrance, scent
+希望|きぼう|hope, wish, aspiration
+他人|たにん|another person, other people, others
+亡し|なし|(亡き) late, deceased
+夫|おっと|husband
+宛てる|あてる|to address
+一通|いっつう|one copy, one letter
+大根|だいこん|daikon
+差し上げる|さしあげる|to give, to offer
+胸|むね|chest, breast
+迫る|せまる|to press, to urge, to compel
+帰り際|かえりぎわ|time of departure, point of departure
+波|なみ|wave
+売店|ばいてん|stand, stall, booth
+葉書|はがき|postcard
+棋士|きし|professional shogi player
+大人げ|おとな|adultness, maturity
+周囲|しゅうい|surroundings, environs
+再三|さいさん|again and again, repeatedly
+たしなめる||to chide, to rebuke, to reprove
+手加減|てかげん|adapting to the situation
+よほど||very, greatly, much
+譲る|ゆずる|to yield, to concede, to give ground
+悔し涙|くやしなみだ|tears of regret, bitter tears, vexation
+対局|たいきょく|a game of go, shogi or chess, etc.
+優に|ゆうに|easily, comfortably, amply
+二千|にせん|2,000
+戦績|せんせき|war or military record, score
+全勝|ぜんしょう|winning a tournament with no losses
+中学|ちゅうがく|junior high school, middle school
+ついに||finally, at last
+一手|いって|one move
+指す|さす|to play, to move
+盤面|ばんめん|surface of a board or record
+にらむ||to stare intensely at
+姿勢|しせい|posture, pose, position
+正す|ただす|to correct, to rectify, to reform
+震える|ふるえる|to shiver, to shake, to quake
+酒|さけ|alcohol, sake
+棋譜|きふ|record of a game of go, shogi, chess, etc.
+並べ直す|ならべなおす|to rearrange, to resequence
+二千回|にせん|2,000 times
+一敗|いっぱい|one defeat
+挟む|はさむ|to be on either side of
+向かい合う|むかいあう|to be opposite, to face each other
+録音機|ろくおんき|sound recorder, tape recorder
+求める|もとめる|to ask for, to seek
+黒電話|くろでんわ|black rotary-dial telephone
+呼び出す|よびだす|to summon, to call, to convene
+改札|かいさつ|examination of tickets
+はさみ||ticket punch
+豆腐売り|とうふ|tofu seller
+ラッパ||trumpet, horn, bugle
+かつて||once, before, formerly
+日常|にちじょう|everyday, daily, ordinary
+あふれる||to overflow, to brim over, to flood
+お宅|お|your house, your home, your family
+録る|とる|to record, to make
+妙|みょう|strange, weird, odd
+依頼|いらい|request
+舞い込む|まいこむ|to come fluttering in, to come dancing in
+築|ちく|years since it was built
+九十年|きゅうじゅう|90 years
+一段ごと|いち|with each step
+音|おと|sound
+きしむ||to jar, to creak, to grate
+聞き分ける|ききわける|to recognize by sound
+上り下り|のぼりおり|going up and down, ascent and descent
+音源|おんげん|sound source, sound generator
+澄む|すむ|to become clear, to become transparent
+足音|あしおと|sound of footsteps
+いつ||when; いつの間にか: before I knew it
+受け継ぐ|うけつぐ|to inherit, to succeed, to take over
+間違いだらけ|まちがい|full of mistakes
+とうもころし||“corn” said the wrong way (とうもろこし)
+おくすり||medicine
+おつる||change (money back)
+やわらかい||soft, tender, pliant
+いずれ||sooner or later, one day
+置き換わる|おきかわる|to be rearranged or transposed
+名づける|なづける|to name, to call, to christen
+五十音順|ごじゅうおんじゅん|in あいうえお order
+上がる|あがる|to start (school)
+みるみる||very fast, in a twinkle, before one's eyes
+思春期|ししゅんき|puberty, adolescence
+必要最低限|ひつようさいていげん|bare minimum, minimum necessary
+交わす|かわす|to exchange
+返る|かえる|to come back
+居間|いま|living room, sitting room
+書き加える|かきくわえる|to add
+項目|こうもく|headword, entry
+流ちょう|りゅうちょう|fluent, flowing
+もはや||no longer, not any more
+八十九歳|はちじゅう|89 years old
+言語学者|げんご|linguist
+二年|に|2 years
+思い出話|おもいでばなし|reminiscent talk
+表す|あらわす|to represent, to signify, to stand for
+向き|むき|direction, facing
+十四|じゅう|14
+分かれる|わかれる|to branch, to fork, to diverge
+漁|りょう|fishing, gathering seafood
+鶏|にわとり|chicken, domestic chicken
+何十回目|なんじゅっかいめ|the umpteenth time
+挑戦|ちょうせん|challenge, defiance, dare
+一羽|いちわ|1 bird
+疑わしい|うたがわしい|doubtful, questionable, uncertain
+話者|わしゃ|speaker, narrator
+深夜|しんや|late at night
+工房|こうぼう|workshop, studio, atelier
+世間|せけん|world, society, people
+寝静まる|ねしずまる|to fall asleep
+弟子入り|でしいり|becoming a pupil, becoming an apprentice
+主人|しゅじん|shop owner, master
+温度計|おんど|thermometer
+はかり||scales, weighing machine
+生地|きじ|dough, batter
+機嫌|きげん|humour, humor, temper
+理屈|りくつ|theory, reason
+重んじる|おもんじる|to respect, to honor
+納得|なっとく|consent, assent, agreement
+密か|ひそか|secret, private, surreptitious
+湿度|しつど|level of humidity
+発酵|はっこう|fermentation, zymosis
+分析|ぶんせき|analysis
+勘|かん|perception, intuition, the sixth sense
+判明|はんめい|establishing, proving, ascertaining
+誤差|ごさ|measurement error, calculation error
+小さじ|こさじ|teaspoon
+満つ|みつ|to reach (an amount); 満たない: less than
+読み込む|よみこむ|to fetch, to read, to load
+俺|おれ|I, me
+言い争い|いいあらそい|a quarrel, argument
+一致|いっち|coincidence, agreement, union
+我ながら|われながら|even if I say so myself
+絶品|ぜっぴん|superb piece of work, masterpiece
+数回|すう|several times, a few times
+程度|ていど|degree, amount, grade
+断る|ことわる|to refuse, to reject, to dismiss
+勇気|ゆうき|courage, bravery, valour
+損|そん|loss, damage, harm
+幹事|かんじ|executive secretary, coordinator
+休日出勤|きゅうじつしゅっきん|working on a day off
+役目|やくめ|duty, role, function
+講師|こうし|lecturer
+開口|かいこう|opening, aperture
+受講生|じゅこう|students attending lectures
+反射|はんしゃ|reflex, reflection
+練習問題|れんしゅうもんだい|exercises, practice problem
+笑い事|わらいごと|laughing matter
+拒む|こばむ|to refuse, to reject, to decline
+十週間|じゅう|10 weeks
+講座|こうざ|course
+自然|しぜん|natural, spontaneous, automatic
+上級|じょうきゅう|advanced level, high grade, senior
+コース||course, route, trail
+きっぱり||clearly, plainly, distinctly
+お断る|お|to refuse, to turn down
+修了証|しゅうりょう|evidence of course completion
+差し出す|さしだす|to present, to submit, to tender
+町全体|まちぜんたい|the whole town
+三日間|み|3 days
+切れかける|きれかける|to be about to run out
+握りしめる|にぎりしめる|to grasp tightly
+募る|つのる|to grow stronger
+恐ろしい|おそろしい|terrible, dreadful, terrifying
+二日目|ふつかめ|the 2nd of the month, or 2 days
+隣家|りんか|neighbouring house, neighboring house
+冷凍庫|れいとう|freezer
+溶ける|とける|to melt, to thaw, to fuse
+つる||to lure, to attract
+懐中電灯|かいちゅうでんとう|torch, flashlight
+影絵|かげえ|shadow picture, silhouette, shadowgraph
+見上げる|みあげる|to look up at, to raise one's eyes
+尽くす|つくす|to exhaust, to run out
+町中|まちじゅう|the whole town, all over the town
+歓声|かんせい|cheer, shout of joy
+上がる|あがる|to enter, to come in, to go in
+ほんの||mere, only, just
+翌月|よくげつ|following month
+町内会|ちょうないかい|neighborhood association
+少女|しょうじょ|little girl, maiden, young lady
+遥|はるか|Haruka, a name
+羨ましい|うらやましい|enviable
+怒鳴る|どなる|to shout, to yell
+けろり||completely, entirely
+なお||still, even so
+半ば|なかば|half, one half
+本気|ほんき|seriousness, earnestness, truth
+返る|かえる|to come back (an answer)
+半信半疑|はんしんはんぎ|half in doubt, half-convinced, dubious
+二十年|にじゅう|20 years
+手すり|てすり|handrail, railing, banister
+ばかばかしい||absurd, ridiculous, silly
+心なし|こころなし|(心なしか) somehow, it seems
+食う|くう|to eat; 何食わぬ顔: an innocent face
+苦|く|pain, hardship; 苦にする: to worry about
+近ごろ|ちかごろ|lately, these days
+一円玉|いちえんだま|one-yen coin
+硬貨|こうか|coin
+製造|せいぞう|manufacture, production
+二円|に|2 yen
+皮肉|ひにく|irony, sarcasm, cynicism
+実験|じっけん|experiment
+釣り銭|つりせん|change
+受け取る|うけとる|to receive, to get, to accept
+見向く|みむく|to look towards; 見向きもしない: ignore
+昭和|しょうわ|reminiscent of the Shōwa era
+傷だらけ|きず|covered in scratches
+生まれ|うまれ|birth, born in
+五年後|ご|5 years later
+旅先|たびさき|place you're travelling in
+神社|じんじゃ|Shinto shrine
+賽銭箱|さいせんばこ|offertory box
+裏返す|うらがえす|to turn inside out, to turn the other way
+思いつく|おもいつく|to think of, to hit upon
+物好き|ものずき|curiosity, fancifulness, whimsy
+ほか||other; ほかならない: nothing but
+設計者|せっけい|designer
+庭師|にわし|gardener
+長らく|ながらく|long, long time
+見いだせる|みいだせる|to be able to find
+据える|すえる|to place, to fix, to set
+植える|うえる|to plant, to grow, to raise
+枯れる|かれる|to wither, to be blasted, to die
+建築|けんちく|construction, architecture
+志す|こころざす|to aim to be
+空間|くうかん|space, room, airspace
+創造|そうぞう|creation
+総なめ|そうなめ|winning every one of them
+代表作|だいひょう|most important work, representative work
+詰まる|つまる|to be stuck, to be lost for words
+評す|ひょうす|to describe, to judge
+行き詰まる|いきづまる|to come to a dead end
+帰郷|ききょう|homecoming, return to one's home
+枯山水|かれさんすい|dry landscape garden, rocks and sand
+白砂|はくしゃ|white sand
+黙々|もくもく|silent, mute, dumb
+筋|すじ|line, stripe, streak
+状態|じょうたい|state, condition, situation
+真意|しんい|real intention, true motive, true meaning
+さらに||furthermore, again, after all
+委ねる|ゆだねる|to entrust to, to leave to
+作り手|つくりて|maker, builder, creator
+入り込む|はいりこむ|to go into, to come into, to penetrate
+余地|よち|place, room, margin
+死後|しご|after death
+手がける|てがける|to work on, to handle
+用途|ようと|use, service, purpose
+定める|さだめる|to decide, to determine
+一室|いっしつ|one room
+設ける|もうける|to set up, to establish, to organize
+予算|よさん|estimate, budget
+批判|ひはん|criticism, judgement, judgment
+断ずる|だんずる|to decide, to determine
+数年|すう|several years, a few years
+贋作師|がんさく|art forger
+弁明|べんめい|explanation, excuse, clarification
+法廷|ほうてい|court, courtroom
+老画家|ろう|old painter
+終始|しゅうし|from beginning to end, the whole time
+穏やか|おだやか|calm, quiet, gentle
+口調|くちょう|tone, manner of talking
+自ら|みずから|oneself
+罪|つみ|crime, sin, wrongdoing
+余す|あます|to leave over; 余すところなく: fully
+贋作|がんさく|fake, counterfeit
+四十年|よんじゅう|40 years
+名だたる|なだたる|famous, notorious, noted
+飾る|かざる|to decorate, to ornament, to adorn
+こぞる||(こぞって) all together
+絶賛|ぜっさん|high praise, great admiration
+筆致|ひっち|stroke of the brush, touch
+凌ぐ|しのぐ|to surpass, to outdo, to excel
+真相|しんそう|truth, real situation
+露見|ろけん|discovery, detection, exposure
+彼自身|かれじしん|himself, he himself
+名乗り出る|なのりでる|to introduce oneself, to announce oneself
+動機|どうき|motive, incentive
+しばし||for a short while, for a brief period
+のち||later, afterwards
+金|かね|money
+名|な|name
+売れる|うれる|to sell
+途端|とたん|the moment that
+傍聴席|ぼうちょうせき|visitor's gallery, seats for the public
+失笑|しっしょう|laughing at an inappropriate time
+嘆息|たんそく|sigh, grieving, lamenting
+さざ波|さざなみ|ripple, wavelets
+検察官|けんさつ|public prosecutor
+鑑賞者|かんしょう|viewer (of art)
+欺く|あざむく|to deceive, to delude, to trick
+免れる|まぬがれる|to escape, to be saved from
+果たして|はたして|really, actually, ever
+判決|はんけつ|judicial decision, judgement, judgment
+下す|くだす|to give a judgement
+買い取る|かいとる|to buy, to purchase
+申し出|もうしで|proposal, request, claim
+当|とう|this, our, the ... in question
+漏らす|もらす|to let leak, to let out
+灯台守|とうだいもり|lighthouse keeper
+日誌|にっし|journal, log
+無人化|むじん|full automation, becoming unmanned
+閉鎖|へいさ|closing, closure, shutdown
+灯台|とうだい|lighthouse
+歴代|れきだい|successive generations
+発見|はっけん|discovery, detection, finding
+点灯|てんとう|lighting, turning on a light
+淡々|たんたん|uninterested, unconcerned, indifferent
+書き連ねる|かきつらねる|to make a list, to enumerate
+学術|がくじゅつ|science, learning, scholarship
+乏しい|とぼしい|meagre, meager, scarce
+危うい|あやうい|dangerous, in danger
+廃棄処分|はいきしょぶん|disposal, scrapping, replacement
+大学院生|だいがく|graduate student
+期間|きかん|period, term, interval
+空白|くうはく|vacuum, blank, void
+留める|とめる|to notice, to be aware of
+十九年|じゅう|19 years
+文字|もじ|letter, character
+七十日間|ななじゅう|70 days
+至る|いたる|to reach, to go as far as
+丹念|たんねん|painstaking, careful, meticulous
+几帳面|きちょうめん|methodical, precise, meticulous
+漁師|りょうし|fisherman
+子孫|しそん|descendant, posterity, offspring
+訪ね歩く|たずねあるく|to go from place to place asking
+思い|おもい|thought
+証言|しょうげん|testimony, evidence
+難破|なんぱ|shipwreck
+敵国|てきこく|enemy nation
+水兵|すいへい|sailor
+かくまう||to shelter, to harbour, to harbor
+発覚|はっかく|detection, discovery, coming to light
+七十日目|ななじゅう|the 70th of the month, or 70 days
+久方ぶり|ひさかた|long time, first in a long time
+追い風|おいかぜ|tailwind, fair wind, favorable wind
+雄弁|ゆうべん|oratory, eloquence
+真実|しんじつ|truth, reality
+物語る|ものがたる|to tell, to indicate
+現在|げんざい|now, current, present
+県|けん|prefecture, county, department
+文化財|ぶんか|cultural assets, cultural property
+展示|てんじ|exhibition, display
+沈む|しずむ|to sink, to fade
+地方紙|ちほう|local newspaper
+記者|きしゃ|reporter, journalist
+誤報|ごほう|false report, incorrect report
+豆腐店|とうふ|tofu shop
+窮地|きゅうち|dilemma, predicament
+追いやる|おいやる|to drive away, to order off, to chase away
+食中毒|しょくちゅうどく|food poisoning
+断定|だんてい|conclusion, decision, judgement
+記事|きじ|article, news story, report
+裏付け|うらづけ|support, backing, proof
+怠る|おこたる|to be negligent in doing something
+拙速|せっそく|rough-and-ready, knocked-up, hasty
+訂正|ていせい|correction, revision, amendment
+載る|のる|to appear, to be mentioned, to be recorded
+客足|きゃくあし|customer traffic, customers, custom
+ぱたり||with a clink, with a flop
+三代|さん|3 era, generation
+下ろす|おろす|to take down, to bring down, to lower
+責める|せめる|to condemn, to blame, to criticize
+作業場|さぎょうば|workshop, works
+招き入れる|まねきいれる|to invite in, to show someone in
+凍てつく|いてつく|to freeze
+浸す|ひたす|to soak, to dip, to steep
+一丁|いっちょう|one block (of tofu)
+切り分ける|きりわける|to cut up, to cut and discard
+言い訳|いいわけ|excuse
+償い|つぐない|recompense, indemnity, atonement
+到底|とうてい|possibly, by any means, at all
+出勤|しゅっきん|going to work, leaving for work
+声高|こわだか|loud
+広める|ひろめる|to spread, to propagate, to popularize
+二丁|に|two blocks (of tofu)
+傷つける|きずつける|to wound, to injure
+夜ごと|よごと|every night, nightly
+自問|じもん|asking oneself
+継ぎ目|つぎめ|joint, seam, joining point
+割れる|われる|to break, to be smashed
+器|うつわ|bowl, vessel, container
+漆|うるし|East-Asian lacquer, japan
+金|きん|gold, golden
+継ぐ|つぐ|to patch, to mend, to repair
+金継ぎ|きんつぎ|repairing pottery with a lacquer mixed with gold, silver, etc.
+傷|きず|wound, injury, cut
+あえて||purposely, daringly, deliberately
+際立つ|きわだつ|to be prominent, to be conspicuous
+技法|ぎほう|technique
+伯母|おば|aunt
+訳あり|わけあり|having special circumstances, imperfect
+ひっきりなし||non-stop, constantly
+持ち込む|もちこむ|to take something into ..., to bring in
+依頼人|いらい|client, requester
+経緯|けいい|details, particulars, whole story
+見受ける|みうける|to catch sight of, to see, to suppose
+夫婦げんか|ふうふげんか|marital quarrel
+投げつける|なげつける|to throw at
+落ちる|おちる|to come to, to end in
+形見|かたみ|keepsake, memento
+耳|みみ|edge, crust
+断面|だんめん|section, cross section, profile
+指先|ゆびさき|fingertip, finger
+離婚|りこん|divorce
+控える|ひかえる|to be temperate in, to refrain, to abstain
+夫婦茶碗|めおとぢゃわん|his and her teacups
+携える|たずさえる|to take along, to take with one
+元どおり|もとどおり|as before, as ever, as it was originally
+構う|かまう|to mind, to care about
+絞り出す|しぼりだす|to squeeze out, to wring out
+乾く|かわく|to get dry
+保つ|たもつ|to keep, to preserve, to hold
+室|むろ|drying room for lacquer
+幾月|いくつき|how many months
+乾かす|かわかす|to dry, to desiccate
+茶|ちゃ|tea
+注ぐ|そそぐ|to pour
+たちまち||in an instant, in a moment, immediately
+剥がれる|はがれる|to come unstuck from, to peel off
+翌年|よくねん|following year
+受け取り|うけとり|receiving, receipt
+傍ら|かたわら|beside; while also doing
+間柄|あいだがら|relationship, relation, terms
+都市|とし|town, city, municipal
+地層|ちそう|stratum, geological formation, layer
+再開発|さい|redevelopment
+発掘調査|はっくつちょうさ|excavation, dig
+現場|げんば|the site, the place where it happened
+向き合う|むきあう|to confront, to face
+地表|ちひょう|surface of the earth, ground surface
+三メートル|さん|3 meters
+暮らし|くらし|life, living, livelihood
+折り重なる|おりかさなる|to lie on top of one another
+焼け焦げる|やけこげる|to burn to a crisp, to scorch
+帯|おび|band, belt, strip
+大火|たいか|large fire
+空襲|くうしゅう|air-raid
+災禍|さいか|disaster, accident, calamity
+層|そう|layer, stratum, seam
+真上|まうえ|just above, right overhead
+厚い|あつい|thick, deep, heavy
+かんざし||ornate hairpin
+首|くび|head
+遺物|いぶつ|relic, remains, memento
+出土|しゅつど|archeological excavation
+欠ける|かける|to be chipped, to be missing
+体温|たいおん|temperature, body temperature
+幕末|ばくまつ|closing days of the Tokugawa shogunate
+貝殻|かいがら|seashell, shell
+ぎっしり||tightly, densely, closely
+竹筒|たけづつ|container made by cutting a piece of bamboo lengthways
+土地|とち|locality, region, place
+大切|たいせつ|careful
+しまい込む|しまいこむ|to put away, to stow away, to tuck away
+不明|ふめい|unknown, unidentified
+作業員|さぎょう|laborer, blue-collar worker
+察する|さっする|to guess, to sense, to presume
+埋め戻す|うめもどす|to rebury, to refill, to backfill
+地上|ちじょう|above ground, surface, overground
+四十階|よんじゅっかい|floor 40, or 40 floors
+高層ビル|こうそうびる|high-rise building, tower block
+そびえ立つ|そびえたつ|to tower over the surroundings
+数センチ|すう|a few centimeters
+化す|かす|to turn into
+備える|そなえる|to prepare for
+胸ポケット|むねぽけっと|breast pocket
+相続|そうぞく|succession, inheritance
+認知症|にんち|cognitive impairment, senility, dementia
+逆転|ぎゃくてん|change, reversal, turn-around
+現象|げんしょう|phenomenon
+躍起|やっき|frantic, desperate (with に)
+混乱|こんらん|disorder, chaos, confusion
+おじい||court physician (polite)
+ちゃん||(name ending, affectionate)
+泣き崩れる|なきくずれる|to break down crying
+介護士|かいご|carer, nurse
+感情|かんじょう|emotion, feeling, feelings
+助言|じょげん|advice, counsel, suggestion
+玄関|げんかん|entrance, front door, entryway
+なれそめ||how two people first met
+頬|ほお|cheek
+染める|そめる|to dye, to color
+出会い|であい|meeting, rendezvous, encounter
+すべ||way, means
+どの||Mr., Mrs., Miss
+共通|きょうつう|shared, in common
+手放す|てばなす|to let go of, to release, to drop
+輪郭|りんかく|contour, outline, border
+葬儀|そうぎ|funeral service
+供える|そなえる|to offer, to sacrifice, to dedicate
+日替わり|ひがわり|changing every day
+労働|ろうどう|manual labor, toil
+渡し舟|わたしぶね|ferry, ferryboat
+船頭|せんどう|boatman, ferryman
+職業|しょくぎょう|occupation, profession, job
+令和|れいわ|Reiwa era
+世|よ|age, era, period
+細々|ほそぼそ|(細々と) barely keeping going
+上流|じょうりゅう|upstream
+架かる|かかる|to span, to bridge, to cross
+数人|すう|several people, a few people
+費用対効果|ひようたいこうか|cost-effectiveness
+観点|かんてん|point of view
+とう||long ago
+廃止|はいし|abolition, repeal
+しかり||to be right; しかるべき: ought to be
+計上|けいじょう|adding up, counting in
+取材|しゅざい|interview
+九割|きゅう|ninety percent
+のける||(言ってのける) to say boldly
+川面|かわも|river surface, surface of a river
+知れる|しれる|to become known, to come to light
+舟|ふね|ship, boat, watercraft
+出せる|だせる|to be able to put out
+整える|ととのえる|to get ready, to prepare, to arrange
+至上|しじょう|supremacy
+職場|しょくば|one's post, place of work, workplace
+擦り切れる|すりきれる|to wear out
+にわか||sudden, abrupt, unexpected
+半日|はんにち|half day
+人影|ひとかげ|figure of a person, figures of people
+竿|さお|rod, pole
+老婦人|ろう|old woman
+細める|ほそめる|to make narrow
+それ自体|それじたい|the thing itself
+世の中|よのなか|society, the world, the times
+帰社|きしゃ|return to office
+延ばす|のばす|to postpone, to extend
+編集長|へんしゅう|editor-in-chief
+願い出る|ねがいでる|to ask for, to apply for
+指揮者|しき|conductor
+左手|ひだりて|left hand
+名指揮者|めい|great conductor
+謳う|うたう|to extol, to sing the praises of
+晩年|ばんねん|one's later years, final years
+病|やまい|illness, disease
+自由|じゆう|freedom, liberty
+右手|みぎて|right hand
+拍|はく|beat
+刻む|きざむ|to tick away, to beat out
+司る|つかさどる|to rule, to govern, to administer
+奪う|うばう|to snatch away, to dispossess, to steal
+等しい|ひとしい|equal, identical, the same
+宣告|せんこく|sentence, verdict, pronouncement
+引退|いんたい|retirement
+避ける|さける|to avoid
+憶測|おくそく|guess, speculation, supposition
+飛び交う|とびかう|to fly about, to flutter about
+予定どおり|よていどおり|as planned
+舞台|ぶたい|stage
+言い張る|いいはる|to insist, to assert
+稽古場|けいこ|training room, gymnasium
+重苦しい|おもくるしい|heavy, gloomy, oppressive
+張り詰める|はりつめる|to be tense, to be stretched tight
+上着|うわぎ|coat, tunic, jacket
+収める|おさめる|to dedicate, to make an offering, to pay
+細やか|こまやか|fine, careful, delicate
+指示|しじ|instructions
+響き|ひびき|sound, noise
+濁る|にごる|to become muddy, to become cloudy
+演奏|えんそう|musical performance
+聴く|きく|to listen
+頼る|たよる|to rely on, to depend on, to count on
+怠慢|たいまん|negligence, neglect, carelessness
+思い知らす|おもいしらす|to make someone realize
+本番|ほんばん|the actual performance
+弦|げん|string, stringed instrument
+弱音|じゃくおん|soft sound
+隅々|すみずみ|every corner, every nook and cranny
+染みる|しみる|to pierce, to penetrate, to soak in
+のむ||to hold, to catch (one's breath)
+導く|みちびく|to guide, to lead, to show the way
+奏者同士|そうしゃ|the players among themselves
+探り当てる|さぐりあてる|to find out
+終演後|しゅうえん|after the performance
+楽屋|がくや|dressing room, green room, backstage
+余計|よけい|unnecessary, extra
+苦笑|くしょう|bitter smile, wry smile, strained laugh
+指揮|しき|command, direction
+雪国|ゆきぐに|snow country
+豪雪地帯|ごうせつちたい|area of heavy snowfall
+携わる|たずさわる|to engage in, to participate in
+みなす||to consider as, to regard, to deem
+発想|はっそう|idea, conception, way of thinking
+抜け出せる|ぬけだせる|to be able to get out
+溶かす|とかす|to melt
+滑り落とす|すべりおとす|to drop into, to slip into
+設計|せっけい|plan, design, layout
+関心|かんしん|concern, interest
+一点|いち|1 point
+集約|しゅうやく|bringing together; 集約される: comes down to
+転機|てんき|turning point
+二百年|にひゃく|the year 200
+農家|のうか|farmhouse
+解体|かいたい|demolition, taking down, dismantling
+立ち会う|たちあう|to be present, to be witness to
+一本一本|いっぽんいっぽん|each one (of long things)
+山側|やまがわ|mountain-side
+施工|しこう|construction, constructing, carrying out
+拙い|つたない|poor-quality, shoddy, crude
+合点|がてん|understanding; 早合点: jumping to conclusions
+請け負う|うけおう|to contract, to undertake
+年老いる|としおいる|to grow old
+大工|だいく|carpenter
+重み|おもみ|weight
+均衡|きんこう|equilibrium, balance
+いわば||so to speak, so to call it, as it were
+未完成|み|incompletion, incomplete, unfinished
+半年後|はんとし|half a year later
+最新|さいしん|latest, newest, late-breaking
+理論|りろん|theory
+駆使|くし|using freely, making full use of
+自負|じふ|pride, self-confidence
+崩れ去る|くずれさる|to crumble away, to collapse
+先人|せんじん|predecessor, pioneer, ancestor
+知恵|ちえ|wisdom, wit, sagacity
+手放し|てばなし|(手放しで) without reservation
+賛美|さんび|praise, glorification, extolment
+技術者|ぎじゅつ|engineer, technical expert, technician
+傾斜|けいしゃ|inclination, slant, slope
+測量|そくりょう|measurement, surveying
+数値|すうち|numerical value, numerics
+置き換える|おきかえる|to replace, to move
+現代|げんだい|nowadays, modern era, modern times
+素材|そざい|material
+再現|さいげん|reappearance, reemergence, return
+取りかかる|とりかかる|to start on
+公民館|こうみん|community center
+視察団|しさつ|inspection group
+欠陥|けっかん|defect, fault, flaw
+初雪|はつゆき|first snow, first snowfall
+水準器|すいじゅん|spirit level, level, leveling instrument
+気泡|きほう|bubble
+見届ける|みとどける|to make sure of, to assure oneself of
+無名|むめい|nameless, unnamed, anonymous
+投書家|とうしょか|contributor, correspondent
+投書欄|とうしょらん|readers' column
+かねて||previously, already, for some time
+常連|じょうれん|regular customer, regular patron
+欠かす|かかす|to miss, to fail
+糾弾|きゅうだん|censure, denunciation, attack
+説く|とく|to explain, to advocate, to preach
+ベビーカー||stroller
+類い|たぐい|kind, sort, type
+末尾|まつび|end
+ご報告|ご|report, information (polite)
+一文|いちぶん|sentence
+論争|ろんそう|dispute, controversy
+紙面|しめん|space on a page
+活気|かっき|energy, liveliness
+方針|ほうしん|policy, course, plan
+見送る|みおくる|to let pass, to pass up
+百枚|ひゃく|100 flat things
+災害|さいがい|calamity, disaster, misfortune
+投書|とうしょ|letter to the editor
+怒り|いかり|anger, rage, fury
+切実|せつじつ|earnest, sincere, acute
+読み進める|よみすすめる|to read on
+息苦しい|いきぐるしい|choking, suffocating, stifling
+思い立つ|おもいたつ|to set one's mind on doing
+まとめる||to put together
+割く|さく|to set aside (space, time)
+掲載|けいさい|printing, publishing
+叱責|しっせき|reprimand, rebuke, reproach
+反響|はんきょう|response, reaction, repercussions
+ひと月|ひと|one month
+筆跡|ひっせき|handwriting
+知らせ|しらせ|news, word, tidings
+ダム||dam
+行き交う|いきかう|to come and go, to go back and forth
+川床|かわどこ|riverbed
+連なり|つらなり|series, range
+化する|かする|to change into, to convert into
+賛否|さんぴ|yes and no, for and against
+二分|に|2 minutes
+村人|むらびと|villager
+完成後|かんせい|after it was finished
+口|くち|speaking, speech, talk
+きく||(口をきく) to speak to someone
+恩恵|おんけい|grace, favor
+言い分|いいぶん|one's side of the story
+対立|たいりつ|confrontation, opposition, antagonism
+仲裁|ちゅうさい|arbitration, intercession, mediation
+初期|しょき|early, initial stage
+川開き|かわびらき|summer river festival
+一巻|いっかん|one roll
+フィルム||film
+上映|じょうえい|screening, showing
+企画|きかく|planning, project, plan
+教員|きょういん|teacher, instructor, teaching staff
+両派|りょうは|both groups, both factions
+長老|ちょうろう|elder, senior
+開始時刻|かいしじこく|starting time
+策|さく|plan, policy, means
+講ずる|こうずる|to take (measures)
+算段|さんだん|trying to think of a way, devising means
+褌姿|ふんどしすがた|dressed in a loincloth
+飛び込む|とびこむ|to jump in, to leap in, to plunge into
+代わる代わる|かわるがわる|alternately, by turns
+映し出す|うつしだす|to project, to show
+おまえ||you (rough)
+闇|やみ|darkness, the dark
+母親|ははおや|mother
+しがみつく||to cling
+応じる|おうじる|to respond, to satisfy, to accept
+ばつ||(ばつが悪い) awkward, embarrassed
+咳払い|せきばらい|clearing one's throat, cough
+屋台|やたい|cart, stall, stand
+校正者|こうせい|proofreader
+出版物|しゅっぱん|publication
+誤り|あやまり|error, mistake, slip
+生業|なりわい|occupation, calling
+留まる|とどまる|to stop at
+誤植|ごしょく|misprint, typographical error, typo
+取り除く|とりのぞく|to remove, to deinstall, to take away
+割|わり|rate, return; 割に合わない: not worth it
+透明さ|とうめい|transparency
+誇り|ほこり|pride
+老作家|ろう|old writer
+遺作|いさく|posthumous works
+一箇所|いっかしょ|one place, the same place, one spot
+矛盾|むじゅん|contradiction, inconsistency
+行き当たる|いきあたる|to hit, to run into, to light on
+冒頭|ぼうとう|beginning, start, outset
+終章|しゅうしょう|final chapter, last chapter, last section
+寝そべる|ねそべる|to sprawl, to lie sprawled
+作者|さくしゃ|creator, author, writer
+混濁|こんだく|turbidity, cloudiness, opacity
+意図|いと|intention, aim, design
+編集部|へんしゅうぶ|editorial department
+記憶違い|きおくちがい|mistaken memory, trick of the memory
+一節|いっせつ|a verse, stanza, paragraph
+削除|さくじょ|deletion, elimination, erasure
+方向|ほうこう|direction
+筆圧|ひつあつ|pressure of the pen
+数行|すう|several lines, many lines
+見過ごせる|みすごせる|to be able to overlook
+執筆|しっぴつ|writing
+連れ添う|つれそう|to become a couple, to be man and wife
+亡くす|なくす|to lose
+願い|ねがい|desire, wish, hope
+職業倫理|しょくぎょうりんり|professional ethics
+照らす|てらす|to check against, to shine on
+疑問点|ぎもんてん|point of uncertainty, unclarified issue
+散々|さんざん|thoroughly, completely, utterly
+刊行後|かんこう|after publication
+読者|どくしゃ|reader
+影絵師|かげえ|shadow-puppet artist
+仕掛け|しかけ|device, trick
+娯楽|ごらく|pleasure, amusement
+芝居|しばい|play, drama
+一座|いちざ|troupe, company
+代|だい|generation, time (as head of the family)
+運命|うんめい|fate, destiny, lot
+蝋燭|ろうそく|candle
+炎|ほのお|flame
+紡ぐ|つむぐ|to spin, to make yarn
+芸|げい|art, craft, accomplishment
+時代錯誤|じだいさくご|anachronism
+甚だしい|はなはだしい|extreme, excessive, terrible
+見限る|みかぎる|to give up on
+納屋|なや|shed, barn, outhouse
+積む|つむ|to pile up
+月明かり|つきあかり|moonlight
+咎める|とがめる|to blame, to reproach, to censure
+一ミリ|いち|an inch, a little bit, one millimeter
+世|よ|world, society, public
+縁|えん|fate, destiny
+ゆかり||connection, relation, affinity
+電力会社|でんりょくがいしゃ|power company
+職|しょく|job, work, employment
+絶やす|たやす|to let go out, to let die, to run out of
+務め|つとめ|service, duty, business
+豪雪|ごうせつ|tremendous snowfall, heavy snow
+送電線|そうでん|power line
+寸断|すんだん|cutting to pieces, tearing to pieces
+避難所|ひなん|shelter, safe shelter, evacuation shelter
+復旧|ふっきゅう|restoration, restitution, rehabilitation
+見通し|みとおし|prospect, outlook
+怯える|おびえる|to become frightened, to be frightened
+泣き声|なきごえ|cry, crying voice
+体育館|たいいく|gymnasium
+渡る|わたる|to extend, to cover, to range
+手近|てぢか|near, close by, within reach
+段ボール|だんぼーる|cardboard
+爪|つめ|nail, claw, talon
+狐|きつね|fox
+ちぎる||to tear
+かしげる||to tilt, to lean, to incline
+夜明け|よあけ|dawn, daybreak
+落胆|らくたん|discouragement, despondency, dejection
+完了|かんりょう|completion, conclusion
+報告|ほうこく|report, information
+値切る|ねぎる|to drive a bargain, to beat down the price
+蚤の市|のみのいち|flea market
+古道具|ふるどうぐ|old furniture, curios, secondhand goods
+商う|あきなう|to trade in, to deal in, to sell
+見せつける|みせつける|to make a display of, to show off
+百円|ひゃく|100 yen
+五十円|ごじゅう|50 yen
+珈琲|こーひー|coffee
+平然|へいぜん|calm, composed, cool
+飲み干す|のみほす|to drink up, to drain
+日曜|にちよう|Sunday
+老紳士|ろう|old gentleman, elderly gentleman
+値|ね|price, cost
+ひそめる||(眉をひそめる) to frown
+買い求める|かいもとめる|to buy
+取っ手|とって|handle, grip, knob
+急須|きゅうす|small teapot
+燭台|しょくだい|candlestick, candlestand
+売り物|うりもの|article for sale, goods for sale, offering
+目利き|めきき|good eye for quality
+装う|よそおう|to pretend, to act
+冷やかし|ひやかし|just looking, not buying
+さも||as if (really)
+変わり者|かわりもの|eccentric, oddball, character
+仲間内|なかまうち|among people in the trade
+代金|だいきん|price, cost, charge
+追う|おう|to chase, to run after, to pursue
+行き着く|いきつく|to arrive at, to end up
+身寄り|みより|relative, relation
+施設|しせつ|care home, facility
+野|の|plain, field
+生ける|いける|to arrange, to plant
+帽子掛け|ぼうし|hat rack, hat stand, hat peg
+居る|いる|to be (people, animals)
+片隅|かたすみ|corner, nook
+募集|ぼしゅう|recruitment, invitation, selection
+絶える|たえる|to die out, to peter out
+標本室|ひょうほん|specimen room, herbarium
+蝶|ちょう|butterfly
+博物館|はくぶつ|museum
+百年|ひゃく|100 years
+採集|さいしゅう|collecting, gathering
+一頭|いっとう|1 large animal
+種|しゅ|seed
+絶滅|ぜつめつ|extinction, extermination
+現存|げんそん|existing, living, extant
+標本|ひょうほん|example, specimen, sample
+ラベル||label
+採集者|さいしゅう|collector
+日付|ひづけ|date, dating
+走り書き|はしりがき|scribbling, scrawl, hasty writing
+予感|よかん|presentiment, premonition, hunch
+網|あみ|net, netting
+学芸員|がくげい|curator
+科学|かがく|science
+暴挙|ぼうきょ|violence, reckless action, outrage
+憤る|いきどおる|to be angry, to resent, to be enraged
+遺族|いぞく|bereaved family, surviving family
+寄贈|きぞう|donation
+読み解く|よみとく|to read and understand
+揺らぐ|ゆらぐ|to waver, to feel shaken
+翌春|よくはる|next spring
+鉱山|こうざん|mine
+嘆願書|たんがん|petition
+役人|やくにん|government official
+証|あかし|proof
+後の世|のちのよ|after ages, posterity, future life
+手渡す|てわたす|to hand over, to surrender
+振り下ろす|ふりおろす|to swing downward
+記述|きじゅつ|description, account
+滲む|にじむ|to blur, to blot, to be blurred
+判読|はんどく|decipherment, interpretation, making out
+善悪|ぜんあく|good and evil
+物差し|ものさし|ruler, measure
+霧|きり|fog, mist
+頼りない|たよりない|unreliable, undependable, indefinite
+解説|かいせつ|explanation, commentary, exposition
+文|ぶん|composition, text, writings
+閉館後|へいかん|after closing (a museum)
+羽|はね|wing
+引き継ぎ|ひきつぎ|taking over, handing over
+町工場|まちこうば|small factory in town, backstreet workshop
+営む|いとなむ|to run, to operate, to conduct
+経理|けいり|accounting, administration
+収める|おさめる|to keep, to store
+手順書|てじゅん|process document, procedure manual
+調整|ちょうせい|adjustment, regulation, coordination
+一点張り|いってんばり|persistence, single-mindedness
+倒れる|たおれる|to collapse, to fall ill
+説得|せっとく|persuasion
+昨年|さくねん|last year
+暮れ|くれ|end of the year
+記録用紙|きろく|recording sheets
+暗黙|あんもく|tacit, unspoken, implicit
+洗いざらい|あらいざらい|everything
+言語化|げんご|verbalizing, putting into words
+意気|いき|spirit, heart, disposition
+込む|こむ|(意気込む) to be eager
+消息|しょうそく|news, letter, contact
+仕入れ先|しいれさき|supplier
+肝心|かんじん|essential, important, crucial
+話す|はなす|to tell, to explain, to narrate
+苛立つ|いらだつ|to be irritated, to get annoyed
+心外|しんがい|hurtful, unexpected and unfair
+不況|ふきょう|depression, recession, slump
+材料|ざいりょう|ingredients, material
+引き継ぐ|ひきつぐ|to take over, to hand over
+写し取れる|うつしとれる|to be able to copy down
+書式|しょしき|prescribed form, format
+冷める|さめる|to get cold
+およそ||about, roughly, approximately
+無縁|むえん|unrelated, unconnected, irrelevant
+辞する|じする|to leave (humble)
+束|たば|bundle, bunch, sheaf
+載せる|のせる|to place on
+かすか||faint, dim, weak
+程遠い|ほどとおい|far away, far off
+雨宿り|あまやどり|taking shelter from rain
+哲学者|てつがく|philosopher
+夕立|ゆうだち|evening shower
+山門|さんもん|temple gate
+駆け込む|かけこむ|to run into, to rush into
+先客|せんきゃく|the preceding visitor
+濡れる|ぬれる|to get wet
+意|い|mind; 意に介さない: not to care
+介す|かいす|(意に介さない) not to care
+風情|ふぜい|appearance, air
+雨脚|あまあし|passing shower, streaks of pouring rain
+旨|むね|to the effect that
+連絡|れんらく|connection (with a train, bus, etc.)
+上がる|あがる|to be finished, to be done, to be over
+論|ろん|theory, doctrine
+講ずる|こうずる|to lecture, to read aloud
+見解|けんかい|opinion, point of view
+存外|ぞんがい|beyond expectation
+面持ち|おももち|expression, look, countenance
+申し上げる|もうしあげる|to say, to tell, to state
+さっぱり||(not) at all
+呆気|あっけ|being taken aback, state of shock
+軒先|のきさき|edge of the eaves, house frontage
+雫|しずく|drop, drip
+一つ二つ|ひと|one or two, a few, small number
+愉快|ゆかい|pleasant, delightful, enjoyable
+見切り|みきり|giving up; 見切りをつける: give up on
+不意|ふい|sudden, abrupt, unexpected
+突く|つく|to catch (off guard)
+言葉どおり|ことばどおり|exactly as stated, verbatim
+石畳|いしだたみ|stone paving, cobble paving, sett
+湯気|ゆげ|steam, vapour, vapor
+立ちのぼる|たちのぼる|to rise up, to go up
+述べる|のべる|to state, to express, to mention
+そびれる||to miss a chance, to fail to do
+石段|いしだん|stone steps, stone stairway
+おぼす||(〜とおぼしき) that seems to be
+凡庸|ぼんよう|mediocre, ordinary, commonplace
+英雄|えいゆう|hero, heroine, great person
+祖国|そこく|motherland, fatherland, native country
+伝記|でんき|biography, life story
+記念館|きねん|museum, memorial hall
+膨大|ぼうだい|huge, vast, enormous
+非凡さ|ひぼん|extraordinariness, brilliance
+裏付ける|うらづける|to support, to back up, to substantiate
+神童|しんどう|child prodigy, infant genius, wonder child
+嵐|あらし|storm, tempest
+出来る|できる|to be good at, to be permitted
+逸話|いつわ|anecdote
+数々|かずかず|many, numerous, various
+違和感|いわかん|feeling that something is off
+抱く|いだく|to hold (a feeling)
+生家|せいか|house where one was born
+運ぶ|はこぶ|to go (足を運ぶ: to go in person)
+名乗る|なのる|to give one's name, to introduce oneself
+困惑|こんわく|bewilderment, perplexity, embarrassment
+代々|だいだい|for generations, hereditary
+言い伝える|いいつたえる|to hand down, to pass on
+決戦|けっせん|decisive battle, deciding match, play-off
+逃げ帰る|にげかえる|to scurry home, to run home, to fly back
+芋|いも|potato
+公|おおやけ|lord, prince
+不興|ふきょう|displeasure, ill humour, ill humor
+頓挫|とんざ|setback, deadlock
+恐怖|きょうふ|fear
+前|まえ|forward, ahead
+全文|ぜんぶん|whole passage, full text, whole sentence
+いささか||a little, a bit, somewhat
+脚色|きゃくしょく|dramatization, embellishment, exaggeration
+掲げる|かかげる|to put up, to hang out, to fly
+刊行|かんこう|publication, issue
+倍増|ばいぞう|double
+聞き及ぶ|ききおよぶ|to hear of, to learn of
+冠する|かんする|to name after, to bear the name
+ひっそり||quiet, still, silent
+合唱団|がっしょう|chorus group, choir
+団員|だんいん|group member
+楽譜|がくふ|score, sheet music
+視線|しせん|one's line of sight, one's gaze
+手話|しゅわ|sign language
+旋律|せんりつ|melody, tune
+連なる|つらなる|to extend, to stretch out
+立ち現れる|たちあらわれる|to manifest itself, to manifest oneself
+音楽評論家|おんがくひょうろんか|music critic
+評する|ひょうする|to evaluate, to appraise, to comment on
+途方|とほう|(途方に暮れる) to be at a loss
+暮れる|くれる|(途方に暮れる) to be at a loss
+音程|おんてい|pitch, key
+音色|ねいろ|tone color, tone quality
+いかなる||any kind of, every, whatsoever
+尺度|しゃくど|gauge, standard, measure
+測る|はかる|to measure, to weigh, to survey
+第一|だい|first, foremost, number one
+半ば|なかば|middle, halfway, midway
+差しかかる|さしかかる|to come near, to approach
+異様|いよう|bizarre, strange, eccentric
+感覚|かんかく|sense, sensation, feeling
+襲う|おそう|to attack, to assail, to make an assault
+静止|せいし|stillness, repose, standing still
+刹那|せつな|moment, instant
+休符|きゅうふ|rest (in music)
+疑い|うたがい|doubt, question, uncertainty
+恥じる|はじる|to feel ashamed
+終演|しゅうえん|end of a performance
+客席|きゃくせき|guest seating, passenger seat
+無数|むすう|innumerable, countless, numberless
+ひらひら||fluttering
+見まね|みまね|copying by watching
+手首|てくび|wrist
+不覚|ふかく|(不覚にも) in spite of myself
+こぼす||to spill, to drop, to shed
+載せる|のせる|to print (in a newspaper)
+批評|ひひょう|criticism, review, commentary
+消し|けし|erasing
+掛け合う|かけあう|to negotiate (with someone about)
+見出し|みだし|heading, headline, title
+送り返す|おくりかえす|to send back
+権利|けんり|right, privilege
+過ち|あやまち|fault, error, indiscretion
+半永久|はんえいきゅう|semipermanence
+検索|けんさく|looking up, retrieval, searching for
+特権|とっけん|privilege, special right
+弁護士|べんご|lawyer, attorney
+扱う|あつかう|to deal with, to treat, to handle
+きわまり||(切実きわまりない) extremely
+訴え|うったえ|lawsuit, complaint
+若気|わかげ|youthful impetuosity, youthful vitality
+盾|たて|shield, buckler, escutcheon
+改ざん|かいざん|alteration, falsification, faking
+論者|ろん|advocate, disputant, debater
+双方|そうほう|both parties, both sides
+理|り|reason, principle, logic
+安易|あんい|easy, simple
+白黒|しろくろ|black and white, monochrome
+不正|ふせい|injustice, unfairness, wrongdoing
+告発|こくはつ|indictment, prosecution, complaint
+裏切り者|うらぎりもの|betrayer, traitor, turncoat
+罵る|ののしる|to abuse, to curse at, to shout abuse at
+打ち込む|うちこむ|to type in
+てっきり||surely, certainly, without doubt
+独りぼっち|ひとりぼっち|aloneness, loneliness, solitude
+法|ほう|law, act, principle
+請求|せいきゅう|claim, demand, charge
+想定|そうてい|hypothesis, supposition, assumption
+判例|はんれい|precedent
+埋もれる|うずもれる|to be buried, to be covered, to be hidden
+幾|いく|many
+交渉|こうしょう|negotiations, discussions
+追記|ついき|PS, postscript
+運び|はこび|progress, pace, carriage
+ご相談|ご|consultation, discussion (polite)
+方|かた|way, direction; person (polite)
+下記|かき|the following
+彫刻家|ちょうこくか|engraver, carver, sculptor
+滅び|ほろび|ruin, passing away
+歩む|あゆむ|to walk, to go on foot
+祝宴|しゅくえん|celebratory banquet, feast
+華|はな|flower, blossom, bloom
+乾杯|かんぱい|toast, drink
+音頭|おんど|lead; 乾杯の音頭: leading the toast
+失いかける|うしないかける|to be about to lose
+心血|しんけつ|heart and soul, all one's heart
+酔狂|すいきょう|whim, vagary, capriciousness
+程|ほど|limit, extent
+親族|しんぞく|relative, relation
+呆れる|あきれる|to be amazed, to be shocked
+零下|れいか|below zero, sub-zero
+鑿|のみ|chisel
+研ぐ|とぐ|to sharpen, to hone, to whet
+捉える|とらえる|to catch, to capture
+駆け出し|かけだし|beginner, just starting out
+長持ち|ながもち|long-lasting, long-wearing, wears well
+腐心|ふしん|taking great pains
+病床|びょうしょう|sickbed, bed
+彫る|ほる|to carve, to engrave, to sculpt
+枕元|まくらもと|bedside, near one's pillow
+日差し|ひざし|sunlight, rays of the Sun
+花びら|はなびら|petal
+縁|ふち|rim, brim, edge
+一滴一滴|いってきいってき|each drop
+いとおしむ||to love, to be attached to, to cherish
+散る|ちる|to fall
+消えゆく|きえゆく|to gradually disappear, to be vanishing
+悟る|さとる|to understand, to comprehend, to realize
+順|じゅん|order
+思い描く|おもいえがく|to imagine, to picture
+宴|えん|banquet, party
+果てる|はてる|to end, to be finished, to be exhausted
+盆|ぼん|tray
+根元|ねもと|base, root, roots
+辺境|へんきょう|remote region, frontier, border
+図書係|としょがかり|librarian
+南極|なんきょく|the Antarctic, Antarctica
+観測隊|かんそく|research expedition
+同行|どうこう|accompanying, travelling together
+正式|せいしき|due form, official, formality
+肩書|かたがき|title, job title, position
+設営|せつえい|setting up, construction, preparation
+兼|けん|and also (holding two jobs)
+越冬|えっとう|passing the winter, hibernation
+三冊|さん|3 books
+百冊|ひゃく|100 books
+蔵書|ぞうしょ|collection of books, library
+昇る|のぼる|to ascend, to rise
+活字|かつじ|printed text, print
+飢える|うえる|to starve, to be famished, to be hungry
+隊員|たいいん|troops, group members, team members
+奪い合う|うばいあう|to scramble for, to struggle for
+頁|ぺーじ|page
+繰る|くる|to turn, to flip through, to leaf through
+集中|しゅうちゅう|concentration, being focused on one thing
+冒険小説|ぼうけんしょうせつ|adventure story, novel of adventure
+専門書|せんもん|technical book, specialized book, treatise
+千切り|せんぎり|finely cut strips, shredded vegetables
+青じそ|あおじそ|green beefsteak plant, green perilla
+直前|ちょくぜん|just before
+散らす|ちらす|to scatter, to cause a shower of
+暗唱|あんしょう|recitation, reciting from memory
+新鮮|しんせん|fresh
+望む|のぞむ|to desire
+文章|ぶんしょう|writing, composition, essay
+詩|し|poem
+勝る|まさる|to excel, to surpass, to exceed
+帯びる|おびる|to take on, to have
+極夜|きょくや|polar night
+些細|ささい|trivial, slight
+口論|こうろん|quarrel, argument, row
+隊|たい|expedition team
+険悪|けんあく|hostile, tense
+時期|じき|time, season, period
+権限|けんげん|power, authority, jurisdiction
+交代|こうたい|taking turns
+朗読|ろうどく|reading aloud, recitation
+渋々|しぶしぶ|reluctantly, unwillingly
+面々|めんめん|every person, each one, everybody
+隊長|たいちょう|leader of the expedition
+大真面目|おおまじめ|deadly serious, deadly earnest
+茶碗蒸し|ちゃわん|chawanmushi
+吹き出す|ふきだす|to burst into laughter
+間断|かんだん|break in time, interruption, pause
+食堂|しょくどう|dining room, dining hall, cafeteria
+温か|あたたか|warm
+署名|しょめい|signature
+懐かしい|なつかしい|dear, fondly-remembered, beloved
+思い起こす|おもいおこす|to recall, to remember
+正誤表|せいごひょう|errata, erratum, corrigenda
+半生|はんせい|half a lifetime
+親類縁者|しんるいえんじゃ|one's relatives by blood and marriage
+明け暮れる|あけくれる|to do nothing but
+自伝|じでん|autobiography
+せいぜい||at the most, at best, to the utmost
+自慢話|じまんばなし|boastful speech, bragging
+羅列|られつ|list, string (of things)
+高|たか|(高をくくる) to take lightly
+くくる||(高をくくる) to take lightly
+筋立て|すじだて|plot
+聞かす|きかす|to tell, to let hear
+最終|さいしゅう|last, final, closing
+挟み込む|はさみこむ|to insert, to put between, to tuck
+釘付け|くぎづけ|glued to, unable to look away
+交じる|まじる|to be mixed in
+似つかわしい|につかわしい|suitable, appropriate, becoming
+文言|もんごん|wording
+四十二頁|よんじゅう|page 42
+誤|ご|wrong
+意志|いし|will, volition, intention
+正|せい|correct
+追い出す|おいだす|to expel, to drive out
+七十八頁|ななじゅう|page 78
+面|めん|face
+詫びる|わびる|to apologize, to apologise
+人間なり|にんげん|in a person's own way
+精一杯|せいいっぱい|the best one can do, one's best effort
+疎遠|そえん|estrangement, alienation
+帳消し|ちょうけし|cancelling out, making even, making up
+破り捨てる|やぶりすてる|to tear up and throw away
+幾日|いくにち|what day
+また||also, too, as well
+意地|いじ|stubbornness, obstinacy, willpower
+張る|はる|(意地を張る) to be stubborn
+数日後|すう|a few days later
+ぎこちない||awkward, clumsy, stiff
+伊能|いのう|Ino, a last name
+忠敬|ただたか|Tadataka, a first name
+足跡|そくせき|the path someone left, their work
+旧家|きゅうか|old family, old-established family
+蔵|くら|warehouse, storehouse, cellar
+未完|みかん|incomplete, unfinished
+海岸線|かいがん|coastline, shoreline
+精緻|せいち|precise, detailed
+きわめる||to take to the limit
+内陸|ないりく|inland
+一角|いっかく|corner, section, point
+不自然|ふ|unnatural, artificial, affected
+形跡|けいせき|traces, evidence
+傷み|いたみ|damage
+当主|とうしゅ|head of a family
+先祖|せんぞ|ancestor
+心酔|しんすい|adoration, admiration
+独力|どくりょく|one's own effort
+郷里|きょうり|birth-place, home town
+農夫|のうふ|farmer, peasant, farmhand
+田畑|たはた|fields
+耕す|たがやす|to till, to plow, to plough
+縄|なわ|rope, cord
+杭|くい|stake, post, pile
+覚書|おぼえがき|memo, memorandum, note
+まつわる||to be connected with
+見いだす|みいだす|to find out, to discover, to notice
+かの||that well-known ...
+忍ぶ|しのぶ|(忍びない) can't bear to
+子ら|こ|children
+隠れ場|かくれば|hiding place
+通る|とおる|to be opened, to go through
+正確さ|せいかく|accuracy
+捧げる|ささげる|to devote, to sacrifice, to dedicate
+人間|にんげん|person, human being
+衛星|えいせい|satellite, moon
+あらゆる||all, every
+写し出す|うつしだす|to project, to show
+論文|ろんぶん|thesis, essay, treatise
+所在|しょざい|whereabouts, place where one is, position
+ついに||in the end, after all, never
+書き記す|かきしるす|to write down
+査読者|さどく|reviewer (of a paper)
+画竜点睛|がりょうてんせい|finishing touch
+欠く|かく|to lack
+修正|しゅうせい|amendment, correction, revision`,
 // How a word looks in a sentence|which word it is (f = particle)|its endings
 // A kanji is written kanji:reading:kind, where o = Chinese-style, k = Japanese, r = softened, s = cut short, j = whole word, n = number
 forms: `
@@ -6566,7 +9101,3333 @@ CD|2229
 春:はる:k|2611
 秋:あき:k|2612
 安:あん:o,全:ぜん:o|2613
-危:き:o,険:けん:o|2614`,
+危:き:o,険:けん:o|2614
+モモ|2615
+私:わたし:k|2616
+ボール|2617
+あ|2618
+くつ|2619
+ケン|2620
+ちがいます|2621|0
+友:とも:k,だち|2622
+ユキ|2623
+おもちゃ|2624
+お,茶:ちゃ:o|2625
+ふくろ|2626
+では|2627
+リー|2628
+中:ちゅう:o,国:ごく:or,人:じん:o|2629
+マリア|2630
+ブラジル,人:じん:o|2631
+おみやげ|2632
+おかし|2633
+とても|2634
+あまい|2635
+かるい|2636
+あつい|2637
+つめたい|2638
+アイス|2639
+ただ|2640
+とけい|2641
+おじいさん|2642
+くろ|2643
+しろ|2644|44
+二:に:o,ひき|2645
+クロ|2646
+シロ|2647
+スープ|2648
+まちます|2649|0
+あたたかい|2650
+しずか|2651
+まど|2652
+五:ご:o,千:せん:o,円:えん:o|2653
+千:せん:o,円:えん:o|2654
+しっぽ|2655
+みじかい|2656
+からい|2657
+におい|2658
+からく|2657
+めがね|2659
+つくえ|2660
+あたま|2661
+はこ|2662
+何:なに:k|73
+いす|2663
+おばあさん|2664
+エレベーター|2665
+冷:れい:o,蔵:ぞう:o,庫:こ:o|2666
+ぎゅうにゅう|2667
+たまご|2668
+クリーム|2669
+パン,屋:や:k|2670
+うしろ|2671
+むし|2672
+かぎ|2673
+手:て:k|2674
+動:どう:o,物:ぶつ:o,園:えん:o|2675
+動:どう:o,物:ぶつ:o|2676
+ぞう|2677
+ライオン|2678
+ふね|2679
+にわ|2680
+くだもの|2681
+すし|2682
+黄:き:k,色:いろ:k|2683
+やさい|2684
+にんじん|2685
+きらい|2686
+トマト|2687
+やさしい|2688
+ひきます|573|0
+うたいます|2689|0
+おもしろい|2690
+二:ふた:k,つ|2691
+両:りょう:o,方:ほう:o|2692
+おきます|1256|0
+は|2693
+みがきます|2694|0
+五:ご:o,時:じ:o|2695
+のります|2696|0
+おもしろい|2697
+バスてい|2698
+しゅくだい|2699
+聞:き:k,きます|2700|0
+おふろ|2701
+十:じゅう:o,一:いち:o,時:じ:o|2702
+ねます|2703|0
+一:いち:o,日:にち:o|1887
+ねます|2704|0
+昼:ひる:k,ごはん|2705
+ねません|2704|0.5
+そうじ|2706
+すてます|2707|0
+ごはん|2708
+チョコレート|2709
+しごと|2710
+四:よん:k,さい|2711
+やります|2712|0
+おかし|2713
+おべんとう|2714
+はきます|2715|0
+ぼうし|2716
+かぶります|2717|0
+げんかん|2718
+かかります|2719|0
+三:さん:o,さつ|2720
+かります|2721|0
+五:ご:o,さつ|2722
+肉:にく:o,まん|2723
+私:わたし:k,たち|2724
+のぼります|2725|0
+二:に:o,時:じ:o,間:かん:o|2726
+いたい|2727
+うどん|2728
+日本:にほん:j|2729
+ふって|2730|1
+こわい|2731
+開:あ:k,かない|395|3
+おします|2732|0
+字:じ:o|2733
+引:ひ:k,く|2734
+引:ひ:k,きます|2734|0
+開:あ:k,きました|395|0.2
+さとう|2735
+明日:あした:j|2052
+分:わ:k,かりません|1722|0.5
+つかない|515|3
+つきません|515|0.5
+スマホ|2736
+ライト|2737
+星:ほし:k|2738
+入:はい:k,りません|315|0.5
+ぴったり|2739
+言:い:k,いません|189|0.5
+おそい|2740
+四:よん:k,百:ひゃく:o,円:えん:o|2741
+さいふ|2742
+三:さん:o,百:びゃく:or,円:えん:o|2743
+足:た:k,りません|1331|0.5
+一:ひと:k,つ|2744
+二:に:o,百:ひゃく:o,円:えん:o|2745
+泳:およ:k,げない|970|3
+泳:およ:k,ぎません|652|0.5
+持:も:k,ちます|617|0
+動:うご:k,かします|2308|0
+むずかしい|2746
+文:ぶん:o|2747
+分:わ:k,かりません|1535|0.5
+おくります|2748|0
+三:さん:o,時:じ:o|2749
+二:に:o,時:じ:o|2750
+二:に:o,時:じ:o,半:はん:o|2751
+さら|2752
+クッキー|2753
+八:はち:o,月:がつ:o|2754
+電:でん:o,話:わ:o,番:ばん:o,号:ごう:o|2755
+ゼロ|2756
+笑:わら:k,います|1166|0
+百:ひゃく:o,五:ご:o,十:じゅう:o,円:えん:o|2757
+七:なな:k,百:ひゃく:o,円:えん:o|2758
+テニス|2759
+いそがしい|2760
+十:じゅう:o,四:よん:k,分:ぷん:or|2761
+八:はち:o,時:じ:o,半:はん:o|2762
+三:さん:o,びき|2763
+一:いち:o,、,二:に:o|2764
+ソファ|2765
+三:さん:o,びき,目:め:k|2766
+石:いし:k|2767
+いました|97|0.2
+何:なん:k,さい|2768
+二:に:o,十:じゅう:o,五:ご:o,さい|2769
+五:ご:o,十:じゅっ:os,さい|2770
+十:じゅっ:os,さい|2771
+七:なな:k,さい|2772
+算:さん:o,数:すう:o|2773
+十:じゅう:o,二:に:o,月:がつ:o|2774
+三:みっ:k,日:か:k|2775
+とまります|2776|0
+五:ご:o,か,月:げつ:o|2777
+ねました|2778|0.2
+つかれて|515|8.1
+はじめ|2779
+まぐろ|2780
+みどり,色:いろ:k|2781
+わさび|2782
+なくした|311|2
+手:て:k,ぶくろ|2783
+聞:き:k,きました|2700|0.2
+さがしました|2784|0.2
+おきました|1256|0.2
+台:だい:o,所:どころ:k|2785
+なべ|2786
+さいご|2787
+とりました|2788|0.2
+泣:な:k,きました|240|0.2
+泣:な:k,きません|240|0.5
+白:しろ:k,かった|1934|2
+雪:ゆき:k,だるま|2789
+昼:ひる:k|2790
+笑:わら:k,って|1520|1
+うれしかった|2791|2
+まって|2649|1
+六:ろく:o,十:じゅう:o,年:ねん:o|2792
+開:あ:k,けました|305|0.2
+しめて|2793|1
+はやい|2794
+は|2795
+分:わ:k,かりました|1722|0.2
+とって|2788|1
+タワー|2796
+指:ゆび:k|2797
+とります|2788|0
+すわって|2798|1
+おります|1132|0
+笑:わら:k,いました|1166|0.2
+子:こ:k,ども|2799
+おみず|2800
+持:も:k,ちました|617|0.2
+ごちそうさまでした|2801
+宿:やど:k|2802
+おにぎり|2803
+ふりました|2730|0.2
+なかった|2804|2
+ココア|2805
+三:さん:o,十:じゅっ:os,分:ぷん:or,後:ご:o|2806
+止:や:k,みました|1182|0.2
+毎:まい:o,晩:ばん:o|2807
+作:つく:k,りたい|810|6
+匂:にお:k,い|2808
+アルバイト|2809
+店:てん:o,長:ちょう:o|2810
+あいさつ|2811
+恥:は:k,ずかしかった|227|2
+小:ちい:k,さかった|379|2
+お,客:きゃく:o,さん|2812
+女:おんな:k,の,子:こ:k|2813
+えきちょう|2814
+笑:わら:k,います|1520|0
+戻:もど:k,って|879|1
+連:つ:k,れて|2815|1
+言:い:k,いたい|189|6
+三:さん:o,回:かい:o|2816
+ありません|1150|0.5
+考:かんが:k,えて|2817|1
+花:はな:k,見:み:k|2818
+行:い:k,きました|618|0.2
+吹:ふ:k,く|2819
+ひも|2820
+見:み:k,つかりました|483|0.2
+夏:なつ:k,祭:まつ:k,り|2821
+お,祭:まつ:k,り|2822
+ゆかた|2823
+着:き:k,ました|725|0.2
+歩:ある:k,きました|420|0.2
+たこ,焼:や:k,き|2824
+金:きん:o,魚:ぎょ:o|2825
+八:はち:o,時:じ:o|2826
+花:はな:k,火:び:k|2827
+始:はじ:k,まりました|253|0.2
+わあ|2828
+毛:け:k,糸:いと:k|2829
+マフラー|2830
+編:あ:k,んで|2831|1
+座:すわ:k,ります|443|0
+履:は:k,きたくない|2832|6.4
+履:は:k,いて|2832|1
+鏡:かがみ:k|2833
+砂:すな:k|2834
+汚:よご:k,れて|2835|1
+トントントン|2836
+ジュー|2837
+焼:や:k,いて|2838|1
+みそ,汁:しる:k|2839
+作:つく:k,り|810
+聞:き:k,く|2700
+迷:まよ:k,いました|2840|0.2
+おまわり|2841
+二:ふた:k,つ,目:め:k|2842
+曲:ま:k,がりました|408|0.2
+ラーメン,屋:や:k|2843
+さ|2844
+分:わ:k,かります|1722|0
+walk|2845
+くれます|49|0
+一人:ひとり:j,暮:ぐ:kr,らし|2846
+おかゆ|2847
+夜:よる:k,遅:おそ:k,く|2848
+汚:きたな:k,かった|2849|2
+片:かた:k,付:づ:k,けました|992|0.2
+十:じゅう:o,二:に:o,時:じ:o|2850
+降:ふ:k,りました|615|0.2
+貸:か:k,しました|538|0.2
+料:りょう:o,理:り:o,教:きょう:o,室:しつ:o|2851
+餃:ぎょう:o,子:ざ:j|2852
+形:かたち:k|2853
+大:おお:k,きかったり|380|14
+小:ちい:k,さかったり|379|14
+皮:かわ:k|2854
+十:じゅう:o,時:じ:o|2855
+押:お:k,して|948|1
+自:じ:o,動:どう:o,販:はん:o,売:ばい:o,機:き:o|2856
+寒:さむ:k,くて|612|1
+冷:つめ:k,たかった|2857|2
+コーン|2858
+飲:の:k,まないで|585|3.1
+両:りょう:o,手:て:k|2859
+小:しょう:o,学:がっ:os,校:こう:o|2860
+一:いち:o,年:ねん:o,生:せい:o|2861
+見:み:k,えました|787|0.2
+毎:まい:o,年:とし:k|2862
+撮:と:k,りました|2863|0.2
+二:に:o,十:じゅう:o,年:ねん:o,ぶり|2864
+低:ひく:k,かった|1943|2
+歌:うた:k,いたい|1059|6
+聞:き:k,いて|2700|1
+覚:おぼ:k,えて|2241|1
+恋:こい:k|2865
+歌:うた:k,います|1059|0
+お,風:ふ:o,呂:ろ:o|2866
+泊:と:k,まった|2173|2
+お,先:さき:k|2867
+お,湯:ゆ:k|2868
+五:ご:o,分:ふん:o,後:ご:o|2869
+流:なが:k,して|2870|1
+ずっと|2871
+閉:と:k,じて|2872|1
+光:ひかり:k|2873
+床:ゆか:k|2874
+ガラス|2875
+見:み:k,つけました|2251|0.2
+すし,屋:や:k|2876
+湯:ゆ:k,飲:の:k,み|2877
+鮭:さけ:k|2878
+鯛:たい:k|2879
+鮪:まぐろ:k|2880
+覚:おぼ:k,える|2241
+その,後:ご:o|2881
+起:お:k,きたら|266|2
+布:ふ:o,団:とん:o|2882
+花:はな:k,屋:や:k|2883
+大:おお:k,きくて|380|1
+ニャー|2884
+笑:わら:k,って|1166|1
+小:しょう:o,学:がく:o,生:せい:o|2885
+向:む:k,いて|2886|1
+夕:ゆう:k,方:がた:k|2887
+ゼリー|2888
+ありました|1150|0.2
+見:み:k,れば|173|7
+広:ひろ:k,げる|2889
+まわり|2890
+タブレット|2891
+画:が:o,面:めん:o|2892
+消:き:k,えて|2047|1
+五:ご:o,歳:さい:o|2893
+答:こた:k,えます|1094|0
+母さん:かあさん:j|2894
+旅:りょ:o,館:かん:o|2895
+敷:し:k,いて|2896|1
+畳:たたみ:k|2897
+眠:ねむ:k,く|217
+動:うご:k,かしました|2308|0.2
+六:ろく:o,歳:さい:o|2898
+持:も:k,ってる|617|13
+何:なん:k,回:かい:o|2899
+転:ころ:k,んで|950|1
+膝:ひざ:k|2900
+答:こた:k,えました|1094|0.2
+図:と:o,書:しょ:o,カード|2901
+借:か:k,りました|680|0.2
+一九六〇:せんきゅうひゃくろくじゅう:j,年:ねん:o|2902
+五:ご:o,月:がつ:o|2903
+六:ろく:o,十:じゅう:o,年:ねん:o,後:ご:o|2904
+子:こ:k,どもたち|2905
+ベンチ|2906
+将:しょう:o,棋:ぎ:or|2907
+盤:ばん:o|2908
+勝:か:k,ち|2909
+出:で:k,る|1259
+弾:ひ:k,きました|1053|0.2
+ポスト|2910
+国:くに:k|2911
+切:きっ:k,手:て:k|2912
+二:に:o,週:しゅう:o,間:かん:o|2913
+お,弁:べん:o,当:とう:o|2914
+サンドイッチ|2915
+ハル|2916
+梅:うめ:k|2917
+すっぱかった|2918|2
+止:と:k,まりました|575|0.2
+赤:あか:k,くて|724|1
+男:おとこ:k,の,子:こ:k|2919
+青:あお:k,く|1935
+貼:は:k,りました|2920|0.2
+丸:まる:k|2921
+指:さ:k,しました|2922|0.2
+ラジオ,体:たい:o,操:そう:o|2923
+六:ろく:o,時:じ:o,半:はん:o|2924
+集:あつ:k,まります|1545|0
+ラジオ|2925
+体:たい:o,操:そう:o|2926
+曲:ま:k,げて|2927|1
+腕:うで:k|2928
+回:まわ:k,します|2929|0
+八:はち:o,十:じゅっ:os,歳:さい:o|2930
+判:はん:o,子:こ:k|2931
+押:お:k,して|2932|1
+描:か:k,いた|2933|2
+お,前:まえ:k|2934
+見:み:k,たら|173|2
+恥:は:k,ずかしがる|227|30
+冷:つめ:k,たい|2857
+麺:めん:o|2935
+そうめん|2936
+白:しろ:k,くて|1934|1
+竹:たけ:k|2937
+流:なが:k,した|2870|2
+流:なが:k,れて|2938|1
+はし|2939
+取:と:k,る|499
+取:と:k,れません|2940|0.5
+わざと|2941
+多:おお:k,く|731
+怖:こわ:k,くて|226|1
+動:うご:k,けません|2942|0.5
+動:うご:k,きません|2478|0.5
+怖:こわ:k,かった|226|2
+カタカナ|2943
+舞:まい:k|2944
+句:く:o|2945
+踊:おど:k,る|1091
+踊:おど:k,り|2946
+運:うん:o,転:てん:o,手:しゅ:o|2947
+お,年:とし:k,寄:よ:k,り|2948
+座:すわ:k,る|443
+出:だ:k,しません|241|0.5
+黒:こく:o,板:ばん:o|2949
+上:あ:k,げました|2950|0.2
+間:ま:k,違:ちが:k,える|927
+大:おお:k,晦:みそ:j,日:か:k|2951
+十:じゅう:o,二:に:o,月:がつ:o,三:さん:o,十:じゅう:o,一:いち:o,日:にち:o|2952
+生:い:k,きる|1588
+近:ちか:k,く|854
+お,寺:てら:k|2953
+鐘:かね:k|2954
+百:ひゃく:o,八:はっ:os,回:かい:o|2955
+鳴:な:k,ります|1302|0
+数:かぞ:k,えて|2956|1
+六:ろく:o,十:じゅう:o|2957
+年:とし:k|2958
+数:かぞ:k,えたい|2956|6
+最:さい:o,後:ご:o|2959
+ページ|2960
+一:いち:o,ページ,目:め:k|2961
+一:いち:o,月:がつ:o|2962
+きょう|2963
+さむい|2964
+恥:は:k,ずかしくて|227|1
+プリン|2965
+なくなって|2262|1
+ふた|2966
+ちゃんと|2967
+あった|1150|2
+食:た:k,べてない|289|13.3
+そらしながら|2968|12
+答:こた:k,えた|1094|2
+ゴミ,箱:ばこ:kr|2969
+容:よう:o,器:き:o|2970
+四:よん:k,個:こ:o|2971
+書:か:k,かれて|192|8.1
+指:さ:k,した|2922|2
+並:なら:k,んで|2364|1
+分:ぶん:o|2972
+神:かみ:k,様:さま:k|2973
+降:ふ:k,られる|615|8
+聞:き:k,いた|2700|2
+喜:よろこ:k,んだ|670|2
+孫:まご:k|2974
+運:うん:o,動:どう:o,会:かい:o|2975
+大:おお:k,きな|2976
+雲:くも:k|2977
+お,礼:れい:o|2978
+携:けい:o,帯:たい:o,電:でん:o,話:わ:o|2979
+使:つか:k,わなければ|163|3.7
+天:てん:o,気:き:o,予:よ:o,報:ほう:o|2980
+十:じゅっ:os,分:ぷん:or|2981
+かかった|2719|2
+こなくて|20|3.1
+さした|2982|2
+二:に:o,か,月:げつ:o|2983
+たつ|2984
+外:がい:o,国:こく:o,人:じん:o|2985
+話:はな:k,しかけられた|2986|9.2
+聞:き:k,きたかった|2700|6.2
+答:こた:k,えて|1094|1
+レシピ|2987
+煮:に:k,物:もの:k|2988
+適:てき:o,当:とう:o|2989
+撮:と:k,る|2863
+しょうゆ|2990
+入:い:k,れる|823
+生:う:k,まれた|1769|2
+夢:む:o,中:ちゅう:o|2991
+映:うつ:k,って|2992|1
+聞:き:k,きながら|2700|12
+近:ちか:k,づいた|2020|2
+放:ほう:o,送:そう:o|2993
+流:なが:k,れた|2994|2
+たって|2984|1
+なかった|2804
+いらいら|2995
+描:か:k,き|2933
+くもった|2996|2
+煙:けむり:k|2997
+描:か:k,き,足:た:k,した|2998|2
+太:たい:o,陽:よう:o|2999
+線:せん:o,路:ろ:o|3000
+猫:ねこ:k,語:ご:o|3001
+翻:ほん:o,訳:やく:o|3002
+みたかった|360|6.2
+さっそく|3003
+おなか|3004
+出:で:k,た|3005|2
+なでて|3006|1
+大:おお:k,笑:わら:k,い|3007
+考:かんが:k,える|2817
+分:わ:k,かる|1238
+鳴:な:k,いた|2474|2
+取:と:k,ろう|686|43
+ぶつかった|3008|2
+二人:ふたり:j,とも|3009
+取:と:k,ろう|1392|43
+譲:ゆず:k,り,合:あ:k,った|3010|2
+二:に:o,週:しゅう:o,間:かん:o,後:ご:o|3011
+渡:わた:k,す|3012
+はさんで|3013|1
+より|3014
+裏:うら:k|3015
+入:い:k,れました|823|0.2
+今:いま:k,でも|3016
+一人:ひとり:j,旅:たび:k|3017
+旅:たび:k|3018
+決:き:k,めず|707|5
+みた|360|2
+湖:みずうみ:k|3019
+降:お:k,りた|429|2
+いなかった|97|3.2
+食:しょく:o,堂:どう:o|3020
+うなぎ|3021
+書:か:k,かれた|192|8.2
+三:みっ:k,日:か:k,ぶり|3022
+食:た:k,べながら|289|12
+昔:むかし:k,話:ばなし:kr|3023
+聞:き:k,かせて|2700|10.1
+夕:ゆう:k,日:ひ:k|3024
+金:きん:o,色:いろ:k|3025
+立:た:k,てて|1670|1
+来:こ:k,られなかった|50|9.3.2
+細:さい:o,工:く:o|3026
+北:きた:k|3027
+また|3028
+読:よ:k,ませて|196|10.1
+書:か:k,きたい|192|6
+帽:ぼう:o,子:し:o|3029
+持:も:k,って|3030|1
+いって|1152|1
+翌:よく:o,朝:あさ:k|3031
+すっかり|3032
+隠:かく:k,した|3033|2
+言:い:k,えなかった|2138|3.2
+囲:かこ:k,まれて|3034|8.1
+近:ちか:k,づけなかった|3035|3.2
+十:じゅう:o,年:ねん:o,後:ご:o|3036
+同:どう:o,窓:そう:o,会:かい:o|3037
+思:おも:k,い,切:き:k,って|3038|1
+渡:わた:k,せなかった|3039|3.2
+二:に:o,通:つう:o|3040
+引:ひ:k,き,出:だ:k,し|3041
+先:せん:o,輩:ぱい:or|3042
+七:なな:k,十:じゅっ:os,歳:さい:o|3043
+新:しん:o,人:じん:o|3044
+三:さん:o,十:じゅう:o,年:ねん:o|3045
+教:おし:k,える|685
+恥:は:k,ずかしがらなかった|227|30.3.2
+強:つよ:k,さ|620|15
+叱:しか:k,られた|3046|8.2
+のに|3047
+分:わ:k,かった|1722|2
+十:じゅう:o,五:ご:o,年:ねん:o|3048
+住:す:k,んだ|80|2
+運:はこ:k,び,出:だ:k,す|3049
+柱:はしら:k|3050
+三:さん:o,歳:さい:o|3051
+保:ほ:o,育:いく:o,園:えん:o|3052
+ある|1150
+迷:まよ:k,った|2840|2
+比:くら:k,べ|1266
+消:け:k,さないで|1712|3.1
+渡:わた:k,して|3012|1
+出:で:k,た|3053|2
+飼:か:k,う|106
+飼:か:k,い|106
+替:か:k,えながら|464|12
+話:はな:k,しかけて|2986|1
+聞:き:k,こう|2700|43
+こっそり|3054
+ぞ|f82
+見:み:k,せろ|425|44
+祭:まつ:k,り|3055
+取:と:k,った|1392|2
+死:し:o,なせて|1273|10.1
+しまい|511
+大:おお:k,泣:な:k,き|3056
+間:ま:k,違:ちが:k,い,電:でん:o,話:わ:o|3057
+かかって|2719|1
+たかし|3058
+聞:き:k,かれる|2700|8
+三:さん:o,回:かい:o,目:め:k|3059
+声:こえ:k|3060
+鳴:な:k,らなかった|1302|3.2
+お,世:せ:o,話:わ:o|3061
+間:ま:k,違:ちが:k,えて|927|1
+わ|f83
+水:すい:o,道:どう:o|3062
+ガス|3063
+行:おこな:k,われた|1257|8.2
+穴:あな:k|3064
+掘:ほ:k,られた|3065|8.2
+文:もん:o,句:く:o|3066
+言:い:k,おう|189|43
+のぞき,込:こ:k,んで|3067|1
+茶:ちゃ:o,わん|3068
+出:で:k,て|3005|1
+四:よん:k,百:ひゃく:o,年:ねん:o|3069
+止:と:k,まり|575
+来:き:k,た|688|2
+通:とお:k,れない|1333|3
+撮:と:k,らない|2863|3
+撮:と:k,って|2863|1
+感:かん:o,じた|3070|2
+思:おも:k,い,出:だ:k,せない|3071|3
+カメラ|3072
+いかない|1152|3
+寂:さび:k,しくて|213|1
+落:お:k,ち,着:つ:k,かなかった|242|3.2
+滝:たき:k|3073
+周:まわ:k,り|3074
+上:あ:k,げて|2950|1
+覚:おぼ:k,えよう|209|43
+当:あ:k,たって|3075|1
+三:さん:o,ページ|3076
+ゆうた|3077
+会:あ:k,おう|243|43
+引:ひ:k,っ,越:こ:k,して|1168|1
+とれなく|3078|3
+待:ま:k,った|141|2
+普:ふ:o,通:つう:o|3079
+帰:かえ:k,ろう|3080|43
+枝:えだ:k|3081
+結:むす:k,んで|3082|1
+気:き:o,づいた|2343|2
+一:いっ:os,週:しゅう:o,間:かん:o,後:ご:o|3083
+ぼく|3084
+確:たし:k,か|3085
+笑:わら:k,いながら|1166|12
+カレンダー|3086
+多:おお:k,くて|3087|1
+羊:ひつじ:k|3088
+数:かぞ:k,える|2956
+効:き:k,かない|3089|3
+一:いっ:os,匹:ぴき:kr,目:め:k|3090
+タロウ|3091
+二:に:o,匹:ひき:k,目:め:k|3092
+ハナコ|3093
+柵:さく:o|3094
+跳:と:k,ぶ|3095
+跳:と:k,んだ|3095|2
+三:さん:o,匹:びき:kr,目:め:k|3096
+眠:ねむ:k,って|3097|1
+畑:はたけ:k|3098
+ベランダ|3099
+土:つち:k|3100
+種:たね:k|3101
+まいた|3102|2
+芽:め:k|3103
+折:お:k,れて|3104|1
+棒:ぼう:o|3105
+折:お:k,れた|3104|2
+伸:の:k,びて|3106|1
+実:み:k|3107
+肥:ひ:o,料:りょう:o|3108
+三:さん:o,千:ぜん:or,円:えん:o|3109
+味:あじ:k,わった|3110|2
+方:ほう:o,言:げん:o|3111
+出:しゅっ:os,身:しん:o|3112
+ミカ|3113
+ほんま|3114
+面:おも:k,白:しろ:k,い|984
+まね|3115
+笑:わら:k,われた|1166|8.2
+帰:き:o,省:せい:o|3116
+言:い:k,われた|189|8.2
+飛:と:k,ぶ|1287
+干:ほ:k,した|3117|2
+飛:と:k,ばされて|3118|8.1
+階:かい:o|3119
+近:きん:o,所:じょ:or|3120
+集:あつ:k,まって|1545|1
+興:こう:o,奮:ふん:o|3121
+魔:ま:o,法:ほう:o|3122
+読:よ:k,めない|1116|3
+行:い:k,かれた|618|8.2
+筆:ふで:k|3123
+芸:げい:o,術:じゅつ:o|3124
+美:うつく:k,しくて|1279|1
+読:よ:k,めなかった|1116|3.2
+さして|2982|1
+焼:や:k,き,魚:ざかな:k|3125
+会:かい:o,計:けい:o|3126
+先:せん:o,代:だい:o|3127
+五:ご:o,十:じゅう:o,年:ねん:o|3128
+長:なが:k,引:び:kr,いて|3129|1
+一:いち:o,時:じ:o,間:かん:o,半:はん:o|3130
+かかる|2719
+見:み:k,えない|787|3
+銭:せん:o,湯:とう:o|3131
+煙:えん:o,突:とつ:o|3132
+育:そだ:k,てて|2372|1
+途:と:o,中:ちゅう:o|3133
+課:か:o|3134
+遠:とお:k,ければ|3135|7
+落:お:k,とした|939|2
+届:とど:k,け|3136
+あきらめて|3137|1
+三:みっ:k,日:か:k,後:ご:o|3138
+届:とど:k,いて|324|1
+一:いち:o,円:えん:o|3139
+拾:ひろ:k,って|3140|1
+言:い:k,わず|189|5
+言:い:k,えない|2138|3
+手:て:k,袋:ぶくろ:kr|3141
+拾:ひろ:k,った|3140|2
+聞:き:k,かれた|2700|8.2
+言:い:k,わなくて|189|3.1
+路:ろ:o,地:じ:o|3142
+売:う:k,ります|2002|0
+看:かん:o,板:ばん:o|3143
+怪:あや:k,しい|3144
+思:おも:k,いながら|158|12
+びん|3145
+並:なら:k,べられて|2277|9.1
+底:そこ:k|3146
+集:あつ:k,めた|3147|2
+虫:むし:k,眼鏡:めがね:j|3148
+生:い:k,き,物:もの:k|3149
+一:ひと:k,びん|3150
+置:お:k,いた|2048|2
+比:くら:k,べる|1266
+時計:とけい:j,屋:や:k|3151
+商:しょう:o,店:てん:o,街:がい:o|3152
+外:はず:k,れ|3153
+つぶれ|3154
+時:じ:o,刻:こく:o|3155
+指:さ:k,して|2922|1
+尋:たず:k,ねる|3156
+持:も:k,ち,主:ぬし:k|3157
+取:と:k,り|1392
+修:しゅう:o,理:り:o|3158
+頼:たの:k,んだ|1107|2
+引:ひ:k,っ,越:こ:k,したり|1168|14
+亡:な:k,くなったり|3159|14
+それぞれ|3160
+預:あず:k,かった|458|2
+合:あ:k,わせて|3161|1
+いつ|3162
+取:と:k,り|3163
+続:つづ:k,き|3164
+始:はじ:k,められる|1021|9
+亡:な:k,くなった|3159|2
+直:なお:k,し|3165
+思:おも:k,い,出:だ:k,した|1407|2
+告:つ:k,げる|3166
+向:む:k,かった|678|2
+二:に:o,十:じゅっ:os,分:ぷん:or|3167
+指:さ:k,す|2922
+銀:ぎん:o,色:いろ:k|3168
+ねじ|3169
+巻:ま:k,く|3170
+動:うご:k,き|874
+転:てん:o,職:しょく:o|3171
+佐:さ:o,藤:とう:o|3172
+話:はな:k,さず|191|5
+嫌:きら:k,われて|1694|8.1
+思:おも:k,い,込:こ:k,んで|3173|1
+慌:あわ:k,てて|3174|1
+向:む:k,かう|678
+すでに|3175
+直:なお:k,されて|550|8.1
+余:よ:o,白:はく:o|3176
+見:み:k,覚:おぼ:k,え|3177
+細:こま:k,かい|3178
+書:か:k,き,込:こ:k,まれて|3179|8.1
+礼:れい:o|3180
+たまたま|3181
+離:はな:k,さず|3182|5
+見:み:k,逃:のが:k,さなかった|3183|3.2
+ただ|3184
+不:ぶ:o,器:き:o,用:よう:o|3185
+翌:よく:o,日:じつ:o|3186
+尋:たず:k,ねて|3156|1
+手:て:k,書:が:k,き|3187
+引:ひ:k,き,出:だ:k,し|3188
+記:き:o,録:ろく:o|3189
+内:ない:o,容:よう:o|3190
+書:か:k,き,留:と:k,める|3191
+断:だん:o,片:ぺん:or|3192
+場:ば:k,面:めん:o|3193
+思:おも:k,い,出:だ:k,せなかった|3071|3.2
+どんどん|3194
+鮮:あざ:k,やか|3195
+いった|1152|2
+読:よ:k,み,返:かえ:k,す|3196
+共:きょう:o,通:つう:o,点:てん:o|3197
+開:あ:k,けよう|305|43
+もったいない|3198
+実:じっ:os,家:か:o|3199
+アルバム|3200
+思:おも:k,わず|158|5
+上:あ:k,げた|2950|2
+二:に:o,歳:さい:o|3201
+真:ま:k,っ,青:さお:j|3202
+しまわれて|3203|8.1
+一:いっ:os,軒:けん:o|3204
+今:こん:o,月:げつ:o,末:まつ:o|3205
+閉:し:k,まる|2046
+風:ふ:o,呂:ろ:o|3206
+増:ふ:k,え|1410
+年:ねん:o,々:ねん:o|3207
+連:つ:k,れられて|2815|9.1
+湯:ゆ:k|3208
+数:かぞ:k,えれば|2956|7
+早:はや:k,口:くち:k|3209
+数:かぞ:k,えた|2956|2
+決:き:k,まって|3210|1
+前:ぜん:o,日:じつ:o|3211
+のれん|3212
+くぐった|3213|2
+描:えが:k,かれた|3214|8.2
+色:いろ:k,あせて|3215|1
+湯:ゆ:k,船:ぶね:kr|3216
+名:な:k,残:ごり:j,惜:お:k,し|3217
+浸:つ:k,かって|3218|1
+数:かず:k|3219
+だれ,一人:ひとり:j|3220
+骨:こっ:os,董:とう:o,市:いち:k|3221
+奇:き:o,妙:みょう:o|3222
+売:う:k,り,手:て:k|3223
+当:あ:k,たり,前:まえ:k|3224
+聞:き:k,き,流:なが:k,した|3225|2
+立:た:k,つ|1993
+映:うつ:k,った|2992|2
+口:くち:k,元:もと:k|3226
+笑:わら:k,う|1520
+癖:くせ:k|3227
+疲:つか:k,れ|215
+見:み:k,せた|425|2
+悪:わる:k,く|233
+布:ぬの:k|3228
+隅:すみ:k|3229
+勤:つと:k,めた|3230|2
+悩:なや:k,んだ|3231|2
+決:けつ:o,断:だん:o|3232
+姿:すがた:k|3233
+現:あらわ:k,した|3234|2
+寝:ね:k,ぐせ|3235
+ごく|3236
+渡:わた:k,り,鳥:どり:kr|3237
+十:じゅう:o,月:がつ:o|3238
+白:はく:o,鳥:ちょう:o|3239
+来:く:k,る|688
+何:なん:k,千:ぜん:or,キロ|3240
+離:はな:k,れた|2384|2
+シベリア|3241
+休:やす:k,みながら|500|12
+双:そう:o,眼:がん:o,鏡:きょう:o|3242
+片:かた:k,手:て:k|3243
+三:さん:o,羽:わ:k|3244
+うれし|2791
+代:か:k,わり|3245
+頼:たの:k,まれ|1723|8
+動:うご:k,き,回:まわ:k,る|3246
+正:せい:o,確:かく:o|3247
+打:う:k,ち,明:あ:k,ける|3248
+わし|3249
+白:はく:o,状:じょう:o|3250
+片:かた:k,方:ほう:o|3251
+靴:くつ:k,下:した:k|3252
+洗:せん:o,濯:たく:o,機:き:o|3253
+探:さが:k,した|377|2
+一:いっ:os,向:こう:o|3254
+持:も:k,ち,寄:よ:k,る|3255
+四:よん:k,十:じゅう:o,三:さん:o,枚:まい:o|3256
+柄:がら:k|3257
+ばらばら|3258
+当:とう:o,然:ぜん:o|3259
+一:ひと:k,組:くみ:k|3260
+そろわない|3261|3
+もったいなく|3198
+思:おも:k,えて|3262|1
+美:び:o,術:じゅつ:o|3263
+針:はり:k|3264
+糸:いと:k|3265
+取:と:k,り,出:だ:k,した|3266|2
+次:つぎ:k,々:つぎ:k|3267
+人:にん:o,形:ぎょう:o|3268
+できあがった|3269|2
+贈:おく:k,られた|3270|8.2
+うれしく|2791
+山:やま:k,小:ご:kr,屋:や:k|3271
+登:と:o,山:ざん:or|3272
+急:きゅう:o,変:へん:o|3273
+泊:と:k,まる|2173
+電:でん:o,波:ぱ:or|3274
+届:とど:k,かない|929|3
+居:い:k,合:あ:k,わせた|3275|2
+互:たが:k,い|3276
+六:ろく:o,人:にん:o|3277
+登:と:o,山:ざん:or,客:きゃく:o|3278
+気:き:o,まずい|3279
+流:なが:k,れ|2994
+響:ひび:k,いて|2465|1
+非:ひ:o,常:じょう:o,用:よう:o|3280
+六:むっ:k,つ|3281
+配:くば:k,った|1180|2
+ぽつりぽつり|3282
+いれば|97|7
+火:ひ:k|3283
+囲:かこ:k,んで|3034|1
+明:あ:k,ける|3284
+上:あ:k,がり|3285
+足:あし:k,元:もと:k|3286
+連:れん:o,絡:らく:o,先:さき:k|3287
+下:お:k,りた|3288|2
+方:ほう:o,向:こう:o,音:おん:o,痴:ち:o|3289
+自:じ:o,他:た:o,とも|3290
+認:みと:k,める|3291
+迷:まよ:k,う|2840
+手:て:k,帳:ちょう:o|3292
+坂:さか:k|3293
+集:あつ:k,まる|1545
+展:てん:o,望:ぼう:o,台:だい:o|3294
+三:さん:o,年:ねん:o|3295
+迷:まい:j,子:ご:kr|3296
+編:へん:o,集:しゅう:o,者:しゃ:o|3297
+迷:まよ:k,って|2840|1
+たどり,着:つ:k,く|3298
+町:まち:k,歩:ある:k,き|3299
+完:かん:o,成:せい:o|3300
+意:い:o,外:がい:o|3301
+地:じ:o,元:もと:k|3302
+評:ひょう:o,判:ばん:o|3303
+通:とお:k,る|3304
+出:しゅっ:os,版:ぱん:or|3305
+祝:いわ:k,う|3306
+招:まね:k,かれた|3307|8.2
+迷:まよ:k,い|2840
+会:かい:o,場:じょう:o|3308
+拍:はく:o,手:しゅ:o|3309
+迎:むか:k,えて|3310|1
+五:ご:o,分:ふん:o,間:かん:o|3311
+友:ゆう:o,情:じょう:o|3312
+一:いっ:os,緒:しょ:o|3313
+小:しょう:o,学:がく:o|3314
+二:に:o,年:ねん:o,生:せい:o|3315
+水:すい:o,筒:とう:o|3316
+下:さ:k,げて|3317|1
+給:きゅう:o,食:しょく:o|3318
+抜:ぬ:k,けた|3319|2
+話:わ:o,題:だい:o|3320
+尽:つ:k,きない|3321|3
+嫌:いや:k|3322
+軽:かる:k,く|1944
+三:さん:o,月:がつ:o|3323
+見:み:k,つめながら|3324|12
+利:き:k,いた|3325|2
+言:い:k,いたかった|189|6.2
+こなかった|20|3.2
+青:あお:k|3326
+変:か:k,わる|898
+揺:ゆ:k,らしながら|3327|12
+向:む:k,こう,側:がわ:k|3328
+振:ふ:k,り,返:かえ:k,り|3329
+振:ふ:k,って|3330|1
+赤:あか:k|3331
+古:こ:o,書:しょ:o,店:てん:o|3332
+書:か:k,き,込:こ:k,み|3333
+古:ふる:k,本:ほん:o,屋:や:k|3334
+鉛:えん:o,筆:ぴつ:or|3335
+泣:な:k,いた|240|2
+感:かん:o,想:そう:o|3336
+記:しる:k,されて|3337|8.1
+見:み:k,知:し:k,らぬ|3338|5
+肩:かた:k|3339
+物:もの:k,語:がたり:kr|3340
+近:ちか:k,づく|2020
+ぱったり|3341
+途:と:o,絶:だ:kr,えた|3342|2
+めくる|3343
+一:いち:o,行:ぎょう:o|3344
+残:のこ:k,されて|2449|8.1
+知:し:k,りたい|172|6
+取:と:k,り,出:だ:k,し|3266
+考:かんが:k,えた|2817|2
+結:けつ:o,末:まつ:o|3345
+売:う:k,り|2002
+弁:べん:o,当:とう:o|3346
+出:しゅっ:os,張:ちょう:o|3347
+初:しょ:o,日:にち:o|3348
+丸:まる:k,ごと|3349
+笑:わら:k,われ|1166|8
+恥:は:k,ずかしさ|227|15
+閉:し:k,めた|307|2
+すまん|1553|5
+焦:こ:k,げた|3350|2
+卵:たまご:k,焼:や:k,き|3351
+加:くわ:k,わって|3352|1
+三:みっ:k,日:か:k,目:め:k|3353
+いびつ|3354
+ウインナー|3355
+最:さい:o,終:しゅう:o,日:び:kr|3356
+海苔:のり:j|3357
+撮:と:k,り|2863
+残:のこ:k,さず|2449|5
+弁:べん:o,当:とう:o,箱:ばこ:kr|3358
+うなずいた|3359|2
+返:へん:o,信:しん:o|3360
+高:こう:o,校:こう:o,時:じ:o,代:だい:o|3361
+恩:おん:o,師:し:o|3362
+年:ねん:o,賀:が:o,状:じょう:o|3363
+送:おく:k,り|488
+忘:わす:k,れられて|518|9.1
+思:おも:k,いつつ|158|27
+やめられず|385|9.5
+偶:ぐう:o,然:ぜん:o|3364
+教:おし:k,え,子:ご:kr|3365
+出:で:k,会:あ:k,った|3366|2
+十:じゅう:o,年:ねん:o|3367
+奥:おく:k,さん|3368
+もらって|583|1
+描:か:k,いて|2933|1
+添:そ:k,えて|3369|1
+細:こま:k,かく|3178
+貼:は:k,り|2920
+触:ふ:k,れる|3370
+書:か:k,き|192
+やり,取:と:k,り|3371
+身:み:k,振:ぶ:kr,り|3372
+行:おこな:k,われる|1257|8
+誘:さそ:k,われた|673|8.2
+切:き:k,る|1205
+油:あぶら:k|3373
+はねる|3374
+スプーン|3375
+置:お:k,く|2048
+運:はこ:k,ばれて|3376|8.1
+大:おお:k,げさ|3377
+丸:まる:k,く|1950
+みせた|1715|2
+こらえる|3378
+必:ひっ:os,死:し:o|3379
+涙:なみだ:k|3380
+出:で:k|461
+表:ひょう:o,情:じょう:o|3381
+真:ま:k,っ,先:さき:k|3382
+話:はな:k,し,込:こ:k,んだ|3383|2
+忘:わす:k,れられた|518|9.2
+公:こう:o,衆:しゅう:o,電:でん:o,話:わ:o|3384
+道:みち:k,端:ばた:k|3385
+磨:みが:k,かれて|285|8.1
+早:そう:o,朝:ちょう:o|3386
+ほうき|3387
+持:も:k,った|617|2
+受:じゅ:o,話:わ:o,器:き:o|3388
+丁:てい:o,寧:ねい:o|3389
+拭:ふ:k,いて|3390|1
+見:み:k,かけた|3391|2
+聞:き:k,けば|2700|7
+以:い:o,前:ぜん:o|3392
+命:いのち:k|3393
+救:すく:k,われた|3394|8.2
+事:じ:o,業:ぎょう:o|3395
+十:じゅう:o,円:えん:o,玉:だま:k|3396
+やり,直:なお:k,す|512
+撤:てっ:os,去:きょ:o|3397
+電:でん:o,話:わ:o,会:がい:or,社:しゃ:o|3398
+それ,以:い:o,来:らい:o|3399
+雨:あめ:k,女:おんな:k|3400
+結:けっ:os,婚:こん:o,式:しき:o|3401
+大:だい:o,事:じ:o|3402
+決:き:k,まって|3403|1
+遠:えん:o,足:そく:o|3404
+卒:そつ:o,業:ぎょう:o,式:しき:o|3405
+デート|3406
+屋:おく:o,外:がい:o|3407
+平:へい:o,気:き:o|3408
+いいじゃない|143|23.4
+当:とう:o,日:じつ:o|3409
+予:よ:o,想:そう:o,通:どお:k,り|3410
+大:おお:k,粒:つぶ:k|3411
+招:しょう:o,待:たい:o,客:きゃく:o|3412
+透:とう:o,明:めい:o|3413
+用:よう:o,意:い:o|3414
+長:なが:k,靴:ぐつ:kr|3415
+咲:さ:k,く|628
+上:あ:k,がり|3416
+虹:にじ:k|3417
+ほら|3418
+驚:おどろ:k,いて|1369|1
+本:ほん:o,人:にん:o|3419
+働:はたら:k,かない|86|3
+ロボット|3420
+わが,家:や:k|3421
+最:さい:o,新:しん:o,型:がた:k|3422
+掃:そう:o,除:じ:o,ロボット|3423
+動:うご:k,く|2478
+優:すぐ:k,れもの|3424
+当:あ:k,たる|2058
+窓:まど:k,辺:べ:k|3425
+動:うご:k,かなく|2478|3
+故:こ:o,障:しょう:o|3426
+調:しら:k,べた|211|2
+異:い:o,常:じょう:o|3427
+見:み:k,当:あ:k,たらない|3428|3
+ふと|3429
+横:よこ:k|3430
+老:ろう:o,犬:けん:o|3431
+弱:よわ:k,り|3432
+大:たい:o,半:はん:o|3433
+障:しょう:o,害:がい:o,物:ぶつ:o|3434
+らしかった|f86|2
+起:お:k,き,上:あ:k,がる|3435
+止:と:k,まる|575
+プログラム|3436
+分:わ:k,かって|1535|1
+寄:よ:k,り,添:そ:k,って|3437|1
+相:あい:k,変:か:k,わらず|3438|5
+太:たい:o,鼓:こ:o|3439
+人:ひと:k,手:で:kr,不:ぶ:o,足:そく:o|3440
+五:ご:o,年:ねん:o|3441
+倉:そう:o,庫:こ:o|3442
+ほこり|3443
+かぶった|3444|2
+少:しょう:o,年:ねん:o|3445
+何:なに:k,気:げ:or|3446
+たたいた|3447|2
+一:いっ:os,発:ぱつ:or|3448
+谷:たに:k|3449
+響:ひび:k,き|2465
+渡:わた:k,った|3450|2
+畑:はたけ:k,仕:し:o,事:ごと:kr|3451
+一:いっ:os,斉:せい:o|3452
+止:と:k,めた|438|2
+叱:しか:k,られる|3046|8
+取:と:k,り|686
+ばち|3453
+持:も:k,ち,方:かた:k|617|17
+直:なお:k,した|550|2
+六:ろく:o,年:ねん:o,ぶり|3454
+わずか|3455
+三:さん:o,十:じゅう:o,人:にん:o|3456
+すぎない|351|3
+付:ふ:o,箋:せん:o|3457
+共:とも:k,働:ばたら:kr,き|3458
+夫:ふう:o,婦:ふ:o|3459
+合:あ:k,わせない|3161|3
+妻:つま:k|3460
+連:れん:o,絡:らく:o,事:じ:o,項:こう:o|3461
+貼:は:k,る|2920
+切:き:k,れて|562|1
+木:もく:o,曜:よう:o|3462
+事:じ:o,務:む:o|3463
+描:えが:k,かれて|3214|8.1
+満:まん:o,腹:ぷく:or|3464
+おり|484
+連:れん:o,載:さい:o|3465
+用:よう:o,件:けん:o|3466
+一:いっ:os,周:しゅう:o|3467
+保:ほ:o,管:かん:o|3468
+利:り:o,用:よう:o,者:しゃ:o|3469
+録:ろく:o,音:おん:o|3470
+傾:かたむ:k,ける|3471
+テーマ|3472
+身:み:k,近:ぢか:kr|3473
+限:かぎ:k,られて|1622|8.1
+流:なが:k,れて|2994|1
+なまり|3474
+年:ねん:o,配:ぱい:or|3475
+男:だん:o,性:せい:o|3476
+ふすま|3477
+破:やぶ:k,れた|3478|2
+ふさいで|3479|1
+廊:ろう:o,下:か:o|3480
+帰:かえ:k,りがけ|3481
+受:うけ:k,付:つけ:k|3482
+かけられた|309|9.2
+題:だい:o|3483
+思:おも:k,い,出:だ:k,して|1407|1
+願:ねが:k,いながら|1717|12
+独:ひと:k,り,言:ごと:kr|3484
+洋:よう:o,服:ふく:o,店:てん:o|3485
+やっぱり|3486
+似:に:k,合:あ:k,わない|837|3
+五:ご:o,キロ|3487
+やせたら|3488|2
+褒:ほ:k,める|1117
+聞:き:k,かない|2700|3
+超:こ:k,えて|3489|1
+思:おも:k,われる|158|8
+女:じょ:o,性:せい:o|3490
+来:らい:o,店:てん:o|3491
+真:ま:k,っ,赤:か:j|3492
+ワンピース|3493
+カーテン|3494
+向:む:k,こう|3495
+明:あか:k,るい|3496
+あら|3497
+いける|683
+言:い:k,わなければ|189|3.7
+閉:へい:o,店:てん:o,後:ご:o|3498
+試:ため:k,し|3499
+照:て:k,れた|3500|2
+響:ひび:k,いた|2465|2
+渡:わた:k,る|412
+隣:となり:k,町:まち:k|3501
+こちら,側:がわ:k|3502
+仲:なか:k|3503
+良:よ:k,く|1024
+そろえて|3504|1
+建:けん:o,設:せつ:o|3505
+決:き:k,まった|3403|2
+大:おお:k,きかった|380|2
+両:りょう:o,岸:がん:o|3506
+始:はじ:k,まり|253
+中:ちゅう:o,央:おう:o|3507
+近:ちか:k,づいて|2020|1
+向:む:k,こう,岸:ぎし:kr|3508
+作:さ:o,業:ぎょう:o|3509
+眺:なが:k,める|3510
+日:にっ:os,課:か:o|3511
+振:ふ:k,る|3330
+振:ふ:k,り,返:かえ:k,した|3512|2
+開:かい:o,通:つう:o|3513
+真:ま:k,ん,中:なか:k|3514
+いまだ|3515
+合:あ:k,わない|966|3
+封:ふう:o,筒:とう:o|3516
+中:ちゅう:o,学:がっ:os,校:こう:o|3517
+恐:おそ:k,る,恐:おそ:k,る|3518
+漫:まん:o,画:が:o,家:か:o|3519
+泳:およ:k,げません|970|0.5
+タケシ|3520
+仲:なか:k,直:なお:k,り|3521
+叱:しか:k,られて|3046|8.1
+なれなかった|1176|3.2
+通:かよ:k,う|1526
+コース|3522
+むせる|3523
+聞:き:k,こえた|554|2
+間:ま:k,違:ちが:k,えよう|927|43
+屋:おく:o,上:じょう:o|3524
+養:よう:o,蜂:ほう:o,家:か:o|3525
+銀:ぎん:o,座:ざ:o|3526
+ビル|3527
+蜂:はち:k|3528
+可:か:o,能:のう:o|3529
+疑:うたが:k,った|3530|2
+住:す:k,みやすい|80|21
+街:がい:o,路:ろ:o,樹:じゅ:o|3531
+一:いち:o,年:ねん:o|3532
+さまざま|3533
+半:はん:o,径:けい:o|3534
+三:さん:o,キロ|3535
+範:はん:o,囲:い:o|3536
+飛:と:k,び,回:まわ:k,る|3537
+高:こう:o,級:きゅう:o,店:てん:o|3538
+国:こっ:os,会:かい:o,議:ぎ:o,事:じ:o,堂:どう:o|3539
+彼:かれ:k,ら|3540
+通:とお:k,り,道:みち:k|3541
+採:と:k,れた|3542|2
+蜂:はち:k,蜜:みつ:o|3543
+味:あじ:k,見:み:k|3544
+もらう|583
+季:き:o,節:せつ:o,ごと|3545
+驚:おどろ:k,く|1369
+違:ちが:k,った|698|2
+菩:ぼ:o,提:だい:o,樹:じゅ:o|3546
+一:ひと:k,さじ|3547
+帰:かえ:k,り,道:みち:k|3548
+交:こう:o,差:さ:o,点:てん:o|3549
+花:か:o,壇:だん:o|3550
+降:お:k,りて|429|1
+お,疲:つか:k,れ,様:さま:k|3551
+影:かげ:k|3552
+幼:おさな:k,い|3553
+娘:むすめ:k|3554
+出:で:k,たがる|461|45
+伸:の:k,びた|3106|2
+広:ひろ:k,げる|3555
+昼:ひる:k,間:ま:k|3556
+お,昼:ひる:k,寝:ね:k|3557
+表:ひょう:o,現:げん:o|3558
+熱:ねっ:os,心:しん:o|3559
+言:い:k,い,聞:き:k,かせて|3560|1
+幼:よう:o,稚:ち:o,園:えん:o|3561
+門:もん:o|3562
+立:た:k,ち,止:ど:k,まった|3563|2
+確:たし:k,かめる|3564
+見:み:k,下:お:k,ろした|3565|2
+振:ふ:k,り,返:かえ:k,る|3329
+後:うし:k,ろ,姿:すがた:k|3566
+わずか|3567
+訳:やく:o,せない|3568|3
+口:くち:k,癖:ぐせ:kr|3569
+いなくて|68|3.1
+お,元:げん:o,気:き:o|3570
+聞:き:k,かれれば|2700|8.7
+答:こた:k,える|1094
+いったい|3571
+尋:たず:k,ねた|3156|2
+洗:あら:k,う|283
+止:と:k,めず|438|5
+当:とう:o,時:じ:o|3572
+はぐらかされた|3573|8.2
+思:おも:k,えなかった|3262|3.2
+作:さく:o,品:ひん:o|3574
+訳:やく:o,して|3575|1
+似:に:k,た|735|2
+主:しゅ:o,人:じん:o,公:こう:o|3576
+無:ぶ:o,事:じ:o|3577
+帰:き:o,宅:たく:o|3578
+つぶやく|3579
+直:ちょく:o,訳:やく:o|3580
+こぼれ,落:お:k,ちて|3581|1
+一:ひと:k,晩:ばん:o|3582
+一:いち:o,語:ご:o|3583
+訳:やく:o,す|3575
+回:まわ:k,った|3584|2
+無:む:o,人:じん:o,駅:えき:o|3585
+五:ご:o,本:ほん:o|3586
+列:れっ:os,車:しゃ:o|3587
+一:いち:o,台:だい:o|3588
+置:お:k,かれた|2048|8.2
+廃:はい:o,校:こう:o|3589
+設:せっ:os,置:ち:o|3590
+提:てい:o,案:あん:o|3591
+町:まち:k,役:やく:o,場:ば:k|3592
+苦:く:o,情:じょう:o|3593
+相:あい:k,次:つ:k,いだ|2340|2
+触:ふ:k,れた|3370|2
+状:じょう:o,況:きょう:o|3594
+女:じょ:o,子:し:o|3595
+高:こう:o,校:こう:o,生:せい:o|3596
+間:ま:k|3597
+弾:ひ:k,き|1053
+用:よう:o|3598
+立:た:k,ち,寄:よ:k,る|3599
+見:み:k,られる|173|9
+通:とお:k,された|692|8.2
+待:まち:k,合:あい:k,室:しつ:o|3600
+七:なな:k,人:にん:o|3601
+立:た:k,ち,上:あ:k,がって|3602|1
+去:さ:k,り|3603
+再:ふたた:k,び|3604
+取:と:k,り,戻:もど:k,した|3605|2
+翌:よく:o,週:しゅう:o|3606
+作:さ:o,業:ぎょう:o,着:ぎ:kr,姿:すがた:k|3607
+鍵:けん:o,盤:ばん:o|3608
+弾:ひ:k,こう|1053|43
+値:ね:k,札:ふだ:k|3609
+雑:ざっ:os,貨:か:o,店:てん:o|3610
+際:さい:o|3611
+開:かい:o,店:てん:o|3612
+当:とう:o,初:しょ:o|3613
+払:はら:k,わず|365|5
+立:た:k,ち,去:さ:k,る|3614
+絶:た:k,たなかった|3615|3.2
+変:か:k,えよう|676|43
+買:か:k,われた|473|8.2
+深:ふか:k,い|3616
+売:う:k,り,上:あ:k,げ|3617
+上:うわ:k,向:む:k,き|3618
+就:しゅう:o,職:しょく:o|3619
+現:あらわ:k,れた|3620|2
+はるか|3621
+上:うわ:k,回:まわ:k,る|3622
+適:てき:o,正:せい:o|3623
+信:しん:o,用:よう:o|3624
+考:かんが:k,え,込:こ:k,んで|3625|1
+開:ひら:k,く|531
+払:はら:k,った|365|2
+書:か:k,かないで|192|3.1
+途:と:o,切:ぎ:k,れる|3626
+極:きょく:o,端:たん:o|3627
+恐:おそ:k,れて|1811|1
+取:とり:k,引:ひき:k,先:さき:k|3628
+訪:おとず:k,れる|3629
+野:や:o,球:きゅう:o|3630
+老舗:しにせ:j|3631
+命:めい:o,じた|3632|2
+無:む:o,口:くち:k|3633
+知:し:k,られ|172|8
+営:えい:o,業:ぎょう:o|3634
+音:ね:k|3635
+案:あん:o,の,定:じょう:o|3636
+一:ひと:k,口:くち:k|3637
+しゃべり|3638
+続:つづ:k,けた|977|2
+眺:なが:k,めて|3510|1
+松:まつ:k|3639
+積:つ:k,もって|2566|1
+ふい|3640
+口:くち:k|3641
+開:ひら:k,いた|531|2
+埋:う:k,めるべき|3642|16
+分:わ:k,け,合:あ:k,う|3643
+契:けい:o,約:やく:o|3644
+訪:ほう:o,問:もん:o|3645
+後:こう:o,輩:はい:o|3646
+黙:だま:k,る|2348
+教:おし:k,える|200
+船:ふな:k,乗:の:k,り|3647
+世:せ:o,界:かい:o,中:じゅう:or|3648
+自:じ:o,慢:まん:o|3649
+南:みなみ:k|3650
+島:しま:k|3651
+氷:こおり:k|3652
+せがんだ|3653|2
+地:ち:o,理:り:o|3654
+習:なら:k,う|1119
+港:みなと:k|3655
+亡:な:k,くなり|3159
+明:あき:k,らか|3656
+生:しょう:o,涯:がい:o|3657
+裏:うら:k,切:ぎ:k,られた|3658|8.2
+墓:はか:k,参:まい:k,り|3659
+一:いっ:os,冊:さつ:o|3660
+渡:わた:k,された|3012|8.2
+船:せん:o,員:いん:o|3661
+聞:き:k,き,取:と:k,った|3662|2
+びっしり|3663
+聞:き:k,かせる|2700|10
+船:ふね:k|3664
+一:ひと:k,つ,一:ひと:k,つ|3665
+語:かた:k,り,手:て:k|3666
+違:ちが:k,って|698|1
+わけ|3667
+順:じゅん:o,番:ばん:o|3668
+訪:たず:k,ねる|3669
+土産:みやげ:j,話:ばなし:kr|3670
+聞:き:k,き,手:て:k|3671
+行:ぎょう:o,列:れつ:o|3672
+連:れん:o,日:じつ:o|3673
+昼:ひる:k,時:どき:k|3674
+空:くう:o,席:せき:o|3675
+目:め:k,立:だ:k,つ|3676
+有:あり:k,様:さま:k|3677
+畳:たた:k,まざる|3678|5
+帳:ちょう:o,簿:ぼ:o|3679
+ため,息:いき:k|3680
+流:りゅう:o,行:こう:o|3681
+取:と:k,り,入:い:k,れるべき|3682|16
+勧:すす:k,めた|3683|2
+普:ふ:o,段:だん:o|3684
+変:か:k,わらない|898|3
+定:てい:o,食:しょく:o|3685
+立:た:k,ちっぱなし|1993|31
+つらい|3686
+敵:てき:o|3687
+あきれて|3688|1
+待:ま:k,ちくたびれた|3689|2
+配:くば:k,って|1180|1
+並:なら:k,ばず|2364|5
+済:す:k,む|3690
+定:てい:o,食:しょく:o,屋:や:k|3691
+広:ひろ:k,まって|3692|1
+商:しょう:o,売:ばい:o|3693
+才:さい:o,能:のう:o|3694
+かす|3695
+助:じょ:o,手:しゅ:o|3696
+働:はたら:k,き|86
+任:まか:k,された|3697|8.2
+消:け:k,しゴムかけ|3698
+下:した:k,書:が:k,き|3699
+消:け:k,す|1712
+単:たん:o,純:じゅん:o|3700
+思:おも:k,えた|3262|2
+描:か:k,く|2933
+上:じょう:o,京:きょう:o|3701
+屈:くつ:o,辱:じょく:o|3702
+不:ふ:o,満:まん:o|3703
+原:げん:o,稿:こう:o|3704
+破:やぶ:k,って|1360|1
+覚:かく:o,悟:ご:o|3705
+かざして|3706|1
+い|f84
+みれば|360|7
+描:か:k,き,直:なお:k,した|3707|2
+跡:あと:k|3708
+幾:いく:k,重:え:k|3709
+眉:まゆ:k|3710
+二:に:o,十:じゅっ:os,本:ぽん:or|3711
+試:ため:k,されて|3712|8.1
+じっくり|3713
+迷:まよ:k,い|3714
+特:とく:o,等:とう:o,席:せき:o|3715
+独:どく:o,立:りつ:o|3716
+山:やま:k|3717
+積:つ:k,もる|2566
+観:かん:o,覧:らん:o,車:しゃ:o|3718
+修:しゅう:o,理:り:o,工:こう:o|3719
+閉:へい:o,園:えん:o,後:ご:o|3720
+遊:ゆう:o,園:えん:o,地:ち:o|3721
+点:てん:o,検:けん:o|3722
+打:う:k,って|1469|1
+変:か:k,わって|3723|1
+巨:きょ:o,大:だい:o|3724
+骨:ほね:k|3725
+ボルト|3726
+確:たし:k,かめて|3564|1
+ほぼ|3727
+座:ざ:o,席:せき:o|3728
+ぬいぐるみ|3729
+渡:わた:k,されなかった|3012|8.3.2
+指:ゆび:k,輪:わ:k|3730
+従:したが:k,って|3731|1
+事:じ:o,務:む:o,所:しょ:o|3732
+届:とど:k,ける|3733
+現:あらわ:k,れない|3620|3
+乗:の:k,せて|3734|1
+いきません|1292|0.5
+事:じ:o,情:じょう:o|3735
+様:よう:o,子:す:o|3736
+許:ゆる:k,されない|3737|8.3
+試:し:o,運:うん:o,転:てん:o|3738
+名:めい:o,目:もく:o|3739
+生:う:k,まれて|1769|1
+あり|16
+良:りょう:o,好:こう:o|3740
+雑:ざっ:os,草:そう:o|3741
+定:てい:o,年:ねん:o,退:たい:o,職:しょく:o|3742
+持:も:k,て,余:あま:k,して|3743|1
+仕:し:o,事:ごと:kr,一:ひと:k,筋:すじ:k|3744
+呼:よ:k,べる|3745
+せめて|3746
+草:くさ:k,むしり|3747
+抜:ぬ:k,かない|3748|3
+図:ず:o,鑑:かん:o|3749
+抜:ぬ:k,く|3748
+座:すわ:k,り,込:こ:k,んで|3750|1
+ひとくくり|3751
+ホトケノザ|3752
+オオイヌノフグリ|3753
+ハルジオン|3754
+草:くさ:k|3755
+札:ふだ:k|3756
+及:およ:k,んで|1777|1
+言:い:k,わなく|189|3
+唯:ゆい:o,一:いつ:o|3757
+雑:ざっ:os,草:そう:o,園:えん:o|3758
+知:し:k,られて|172|8.1
+肩:かた:k,書:が:k,き|3759
+誇:ほこ:k,らしげに|3760|37.23
+印:いん:o,刷:さつ:o|3761
+夜:や:o,行:こう:o,バス|3762
+隣:りん:o,人:じん:o|3763
+面:めん:o,接:せつ:o|3764
+東:とう:o,京:きょう:o,行:い:k,き|3765
+乗:の:k,り,込:こ:k,んだ|3766|2
+十:じゅっ:os,社:しゃ:o|3767
+抱:かか:k,えた|3768|2
+消:しょう:o,灯:とう:o,後:ご:o|3769
+眠:ねむ:k,れず|321|5
+小:こ:k,声:ごえ:kr|3770
+スーツ|3771
+察:さっ:os,し|3772
+受:う:k,け|545
+七:なな:k,十:じゅう:o,二:に:o,歳:さい:o|3773
+念:ねん:o,願:がん:o|3774
+受:じゅ:o,験:けん:o|3775
+中:なか:k,身:み:k|3776
+半:はん:o,世:せい:o,紀:き:o|3777
+集:あつ:k,めて|3147|1
+参:さん:o,考:こう:o,書:しょ:o|3778
+落:お:k,ちたら|522|2
+受:う:k,ければ|545|7
+逃:に:k,げない|600|3
+沈:しず:k,んで|3779|1
+別:わか:k,れる|3780
+深:ふか:k,く|3616
+下:さ:k,げた|3317|2
+入:にゅう:o,社:しゃ:o,式:しき:o|3781
+真:ま:k,新:あたら:k,しい|3782
+背:せ:k,負:お:k,った|3783|2
+姿:すがた:k|3784
+逆:さか:k,さま|3785
+世:せ:o,界:かい:o,地:ち:o,図:ず:o|3786
+掛:か:k,けられて|3787|9.1
+新:しん:o,入:にゅう:o,生:せい:o|3788
+指:し:o,摘:てき:o|3789
+待:ま:k,ってました|141|13.0.2
+問:と:k,い,返:かえ:k,す|3790
+宇:う:o,宙:ちゅう:o|3791
+一:いっ:os,瞬:しゅん:o|3792
+静:しず:k,まり,返:かえ:k,り|3793
+あちこち|3794
+始:はじ:k,まる|253
+置:お:k,かれる|2048|8
+異:こと:k,なる|2144
+単:たん:o,なる|3795
+約:やく:o,束:そく:o,事:ごと:kr|3796
+掛:か:k,ける|3787
+留:りゅう:o,学:がく:o,先:さき:k|3797
+端:はし:k|3798
+級:きゅう:o,友:ゆう:o|3799
+卒:そつ:o,業:ぎょう:o,生:せい:o|3800
+匿:とく:o,名:めい:o|3801
+投:とう:o,稿:こう:o|3802
+過:す:k,ぎよう|1441|43
+読:どく:o,者:しゃ:o,数:すう:o|3803
+伸:の:k,び,悩:なや:k,み|3804
+寄:よ:k,せられる|3805|9
+続:つづ:k,けられた|977|9.2
+更:こう:o,新:しん:o|3806
+届:とど:k,く|324
+一:ひと:k,文:も:j,字:じ:o|3807
+続:つづく:k|3808
+以:い:o,内:ない:o|3809
+送:おく:k,り,主:ぬし:k|3810
+通:とお:k,りすがり|3811
+以:い:o,外:がい:o|3812
+手:て:k,がかり|3813
+落:お:k,ち,込:こ:k,み|3814
+折:お:k,ろう|3815|43
+向:む:k,かわせた|678|10.2
+出:しゅっ:os,版:ぱん:or,社:しゃ:o|3816
+留:と:k,まり|3817
+書:しょ:o,籍:せき:o,化:か:o|3818
+伝:つた:k,えよう|3819|43
+送:おく:k,った|488|2
+弱:よわ:k,い|1394
+三:さん:o,年:ねん:o,間:かん:o|3820
+操:そう:o,作:さ:o|3821
+教:おそ:k,わりながら|3822|12
+書:か:k,いたら|192|2
+ばれる|3823
+決:き:k,まり,悪:わる:k|3824
+続:ぞく:o,編:へん:o|3825
+献:けん:o,辞:じ:o|3826
+開:かい:o,花:か:o|3827
+気:き:o,象:しょう:o|3828
+勤:つと:k,める|3230
+開:かい:o,花:か:o,日:び:kr|3829
+担:たん:o,当:とう:o|3830
+変:へん:o,化:か:o|3831
+単:たん:o,位:い:o|3832
+計:けい:o,算:さん:o|3833
+外:はず:k,れよう|3834|43
+殺:さっ:os,到:とう:o|3835
+五:いつ:k,日:か:k|3836
+外:はず:k,れて|3834|1
+気:き:o,分:ぶん:o,転:てん:o,換:かん:o|3837
+名:めい:o,所:しょ:o|3838
+世:せ:o,話:わ:o|3839
+訪:たず:k,ねて|3669|1
+幹:みき:k|3840
+当:あ:k,てた|3841|2
+断:だん:o,言:げん:o|3842
+二日:ふつか:j,後:ご:o|3843
+的:てき:o,に|1396|23
+正:ただ:k,しかった|198|2
+秘:ひ:o,訣:けつ:o|3844
+いれば|68|7
+分:わ:k,かる|1722
+軽:かろ:k,んじる|3845
+合:あい:k,間:ま:k|3846
+開:ひら:k,いた|3847|2
+空:あ:k,き,家:や:k|3848
+祖:そ:o,父:ふ:o,母:ぼ:o|3849
+取:と:k,り,壊:こわ:k,す|3850
+維:い:o,持:じ:o,費:ひ:o|3851
+かさむ|3852
+屋:や:k,根:ね:k|3853
+一:いち:o,部:ぶ:o|3854
+崩:くず:k,れて|3855|1
+親:しん:o,戚:せき:o|3856
+そろって|3261|1
+設:せっ:os,計:けい:o,士:し:o|3857
+従姉:いとこ:j|3858
+首:くび:k|3859
+縦:たて:k|3860
+振:ふ:k,らなかった|3330|3.2
+残:のこ:k,せる|553
+残:のこ:k,す|2449
+取:と:k,り,合:あ:k,わなかった|3861|3.2
+傷:いた:k,んだ|3862|2
+部:ぶ:o,分:ぶん:o|3863
+切:き:k,り,離:はな:k,す|3864
+図:ず:o,面:めん:o|3865
+壊:こわ:k,された|1698|8.2
+残:のこ:k,された|2449|8.2
+生:う:k,まれ,変:か:k,わる|3866
+縁:えん:o,側:がわ:k|3867
+失:うしな:k,われた|1455|8.2
+日:ひ:k,当:あ:k,たり|3868
+二:に:o,択:たく:o|3869
+叔父:おじ:j|3870
+つぶやいた|3579|2
+当:あ:k,てはまる|3871
+終:お:k,わらせる|137|10
+わが|3872
+社:しゃ:o|3873
+総:そう:o,務:む:o,部:ぶ:o|3874
+岡:おか:k,田:だ:kr|3875
+物:もの:k,静:しず:k,か|3876
+特:とく:o,に|3877
+なければ|3878
+素:そ:o,振:ぶ:kr,り|3879
+見:み:k,せない|425|3
+秘:ひ:o,密:みつ:o|3880
+探:さぐ:k,るべく|3881|16
+観:かん:o,察:さつ:o|3882
+回:まわ:k,り|3584
+そっと|3883
+うなずく|3359
+満:まん:o,足:ぞく:or|3884
+もらえた|459|2
+感:かん:o,じない|3070|3
+大:おお:k,き|380
+振:ふ:k,り,向:む:k,かれた|2153|8.2
+それ,以:い:o,上:じょう:o|3885
+しなく|24|3
+海:うみ:k,辺:べ:k|3886
+宛:あて:k,名:な:k|3887
+差:さし:k,出:だし:k,人:にん:o|3888
+二:に:o,度:ど:o|3889
+会:あ:k,えない|44|3
+向:む:k,けて|2377|1
+本:ほん:o,来:らい:o|3890
+差:さ:o,し,戻:もど:k,すべき|3891|16
+郵:ゆう:o,便:びん:o,物:ぶつ:o|3892
+局:きょく:o,長:ちょう:o|3893
+聞:き:k,きつけた|3894|2
+年:ねん:o|3895
+千:せん:o,通:つう:o|3896
+超:こ:k,える|3489
+開:かい:o,封:ふう:o|3897
+潮:しお:k|3898
+香:かお:k,り|3899
+希:き:o,望:ぼう:o|3900
+他:た:o,人:にん:o|3901
+取:と:k,った|499|2
+亡:な:k,き|3902
+夫:おっと:k|3903
+宛:あ:k,てた|3904|2
+一:いっ:os,通:つう:o|3905
+大:だい:o,根:こん:o|3906
+安:やす:k,かった|374|2
+差:さ:o,し,上:あ:k,げました|3907|0.2
+触:ふ:k,れられて|3370|9.1
+おらず|484|5
+胸:むね:k|3908
+迫:せま:k,った|3909|2
+帰:かえ:k,り,際:ぎわ:k|3910
+波:なみ:k|3911
+売:ばい:o,店:てん:o|3912
+葉:は:k,書:がき:k|3913
+書:か:k,かず|192|5
+負:ま:k,けず|665|5
+棋:き:o,士:し:o|3914
+通:かよ:k,い|1526
+大人:おとな:j,げ|3915
+周:しゅう:o,囲:い:o|3916
+再:さい:o,三:さん:o|3917
+たしなめた|3918|2
+手:て:k,加:か:o,減:げん:o|3919
+よほど|3920
+譲:ゆず:k,らなかった|3921|3.2
+悔:くや:k,し,涙:なみだ:k|3922
+流:なが:k,し|2870
+対:たい:o,局:きょく:o|3923
+優:ゆう:o,に|3924
+二:に:o,千:せん:o|3925
+超:こ:k,えた|3489|2
+戦:せん:o,績:せき:o|3926
+全:ぜん:o,勝:しょう:o|3927
+中:ちゅう:o,学:がく:o|3928
+ついに|3929
+一:いっ:os,手:て:k|3930
+指:さ:k,した|3931|2
+盤:ばん:o,面:めん:o|3932
+にらみ|3933
+姿:し:o,勢:せい:o|3934
+正:ただ:k,して|3935|1
+喜:よろこ:k,ぶ|670
+震:ふる:k,えて|3936|1
+酒:さけ:k|3937
+棋:き:o,譜:ふ:o|3938
+並:なら:k,べ,直:なお:k,して|3939|1
+二:に:o,千:せん:o,回:かい:o|3940
+勝:か:k,つ|663
+一:いっ:os,敗:ぱい:or|3941
+うれしい|2791
+挟:はさ:k,んで|3942|1
+向:む:k,かい,合:あ:k,って|3943|1
+集:あつ:k,める|3147
+録:ろく:o,音:おん:o,機:き:o|3944
+消:き:k,えつつ|2047|27
+求:もと:k,めて|3945|1
+黒:くろ:k,電:でん:o,話:わ:o|3946
+呼:よ:k,び,出:だ:k,し|3947
+改:かい:o,札:さつ:o|3948
+ばさみ|3949
+豆:とう:o,腐:ふ:o,売:う:k,り|3950
+ラッパ|3951
+かつて|3952
+日:にち:o,常:じょう:o|3953
+あふれて|3954|1
+残:のこ:k,そう|2449|43
+思:おも:k,わなかった|158|3.2
+お,宅:たく:o|3955
+録:と:k,らせて|3956|10.1
+妙:みょう:o|3957
+依:い:o,頼:らい:o|3958
+舞:ま:k,い,込:こ:k,んだ|3959|2
+築:ちく:o|3960
+九:きゅう:o,十:じゅう:o,年:ねん:o|3961
+一:いち:o,段:だん:o,ごと|3962
+音:おと:k|3963
+きしむ|3964
+下:お:k,りて|3288|1
+聞:き:k,き,分:わ:k,ける|3965
+上:のぼ:k,り,下:お:k,り|3966
+音:おん:o,源:げん:o|3967
+澄:す:k,ませた|3968|10.2
+足:あし:k,音:おと:k|3969
+歩:ある:k,き,方:かた:k|420|17
+いつ|3970
+受:う:k,け,継:つ:k,いで|3971|1
+間:ま:k,違:ちが:k,いだらけ|3972
+書:か:k,き,留:と:k,めて|3191|1
+とうもころし|3973
+おくすり|3974
+おつり|3975
+やわらかい|3976
+いずれ|3977
+置:お:k,き,換:か:k,わって|3978|1
+惜:お:k,しくて|2493|1
+ならなかった|53|3.2
+名:な:k,づけられ|3979|9
+五:ご:o,十:じゅう:o,音:おん:o,順:じゅん:o|3980
+上:あ:k,がる|3981
+みるみる|3982
+減:へ:k,り|1492
+しまわれた|3203|8.2
+思:し:o,春:しゅん:o,期:き:o|3983
+迎:むか:k,えた|3310|2
+必:ひつ:o,要:よう:o,最:さい:o,低:てい:o,限:げん:o|3984
+交:か:k,わさなく|3985|3
+返:かえ:k,って|3986|1
+居:い:k,間:ま:k|3987
+下:お:k,りる|3288
+広:ひろ:k,げて|2889|1
+気:き:o,まず|3279
+閉:と:k,じる|2872
+書:か:k,き,加:くわ:k,えて|3988|1
+項:こう:o,目:もく:o|3989
+言:い:k,い,方:かた:k|189|17
+流:りゅう:o,ちょう|3990
+もはや|3991
+八:はち:o,十:じゅう:o,九:きゅう:o,歳:さい:o|3992
+言:げん:o,語:ご:o,学:がく:o,者:しゃ:o|3993
+二:に:o,年:ねん:o|3994
+通:かよ:k,った|1526|2
+思:おも:k,い,出:で:k,話:ばなし:kr|3995
+表:あらわ:k,す|3996
+向:む:k,き|3997
+十:じゅう:o,四:よん:k|3998
+分:わ:k,かれて|3999|1
+漁:りょう:o|4000
+寂:さび:k,しく|213
+振:ふ:k,り|3330
+鶏:にわとり:k|4001
+上:あ:k,げ|2950
+分:わ:k,からない|1722|3
+呼:よ:k,び,方:かた:k|440|17
+何:なん:k,十:じゅっ:os,回:かい:o,目:め:k|4002
+挑:ちょう:o,戦:せん:o|4003
+一:いち:o,羽:わ:k|4004
+疑:うたが:k,わし|4005
+話:わ:o,者:しゃ:o|4006
+深:しん:o,夜:や:o|4007
+工:こう:o,房:ぼう:o|4008
+世:せ:o,間:けん:o|4009
+寝:ね:k,静:しず:k,まった|4010|2
+弟:で:o,子:し:o,入:い:k,り|4011
+主:しゅ:o,人:じん:o|4012
+温:おん:o,度:ど:o,計:けい:o|4013
+はかり|4014
+使:つか:k,わなかった|163|3.2
+生:き:k,地:じ:o|4015
+触:ふ:k,れ|3370
+機:き:o,嫌:げん:o|4016
+つぶやいて|3579|1
+変:か:k,える|676
+理:り:o,屈:くつ:o|4017
+重:おも:k,んじる|4018
+納:なっ:o,得:とく:o|4019
+密:ひそ:k,か|4020
+湿:しつ:o,度:ど:o|4021
+発:はっ:os,酵:こう:o|4022
+分:ぶん:o,析:せき:o|4023
+勘:かん:o|4024
+判:はん:o,明:めい:o|4025
+誤:ご:o,差:さ:o|4026
+小:こ:k,さじ|4027
+満:み:k,たなかった|4028|3.2
+見:み:k,せる|425
+読:よ:k,み,込:こ:k,んだ|4029|2
+俺:おれ:k|4030
+感:かん:o,じて|3070|1
+言:い:k,い,争:あらそ:k,い|4031
+一:いっ:os,致:ち:o|4032
+我:われ:k,ながら|4033
+絶:ぜっ:os,品:ぴん:or|4034
+言:い:k,いよう|189|26
+数:すう:o,回:かい:o|4035
+程:てい:o,度:ど:o|4036
+断:ことわ:k,る|4037
+勇:ゆう:o,気:き:o|4038
+頼:たの:k,まれる|1723|8
+損:そん:o|4039
+幹:かん:o,事:じ:o|4040
+休:きゅう:o,日:じつ:o,出:しゅっ:os,勤:きん:o|4041
+つけば|515|7
+役:やく:o,目:め:k|4042
+見:み:k,かねた|173|32.2
+断:ことわ:k,り,方:かた:k|4037|17
+なる|f88
+勧:すす:k,めて|3683|1
+講:こう:o,師:し:o|4043
+開:かい:o,口:こう:o|4044
+受:じゅ:o,講:こう:o,生:せい:o|4045
+反:はん:o,射:しゃ:o|4046
+探:さが:k,し|377
+練:れん:o,習:しゅう:o,問:もん:o,題:だい:o|4047
+包:つつ:k,まれた|392|8.2
+笑:わら:k,い,事:ごと:kr|4048
+拒:こば:k,む|4049
+持:も:k,つ|617
+十:じゅう:o,週:しゅう:o,間:かん:o|4050
+講:こう:o,座:ざ:o|4051
+自:し:o,然:ぜん:o|4052
+上:じょう:o,級:きゅう:o|4053
+コース|4054
+勧:すす:k,められた|3683|9.2
+吸:す:k,い|682
+きっぱり|4055
+お,断:ことわ:k,り|4056
+修:しゅう:o,了:りょう:o,証:しょう:o|4057
+差:さ:o,し,出:だ:k,した|4058|2
+町:まち:k,全:ぜん:o,体:たい:o|4059
+三:みっ:k,日:か:k,間:かん:o|4060
+切:き:k,れかけた|4061|2
+握:にぎ:k,りしめ|4062
+募:つの:k,らせて|4063|10.1
+入:はい:k,らない|315|3
+恐:おそ:k,ろしかった|4064|2
+二日:ふつか:j,目:め:k|4065
+隣:りん:o,家:か:o|4066
+冷:れい:o,凍:とう:o,庫:こ:o|4067
+溶:と:k,けて|4068|1
+焼:や:k,き|2838
+つられて|4069|8.1
+いながら|68|12
+懐:かい:o,中:ちゅう:o,電:でん:o,灯:とう:o|4070
+影:かげ:k,絵:え:o|4071
+見:み:k,上:あ:k,げれば|4072|7
+埋:う:k,め|3642
+尽:つ:k,くして|4073|1
+町:まち:k,中:じゅう:or|4074
+戻:もど:k,った|879|2
+歓:かん:o,声:せい:o|4075
+上:あ:k,がった|4076|2
+ほんの|4077
+流:なが:k,れた|2938|2
+翌:よく:o,月:げつ:o|4078
+町:ちょう:o,内:ない:o,会:かい:o|4079
+少:しょう:o,女:じょ:o|4080
+遥:はるか:k|4081
+羨:うらや:k,ましい|4082
+怒:ど:o,鳴:な:k,られた|4083|8.2
+けろり|4084
+なお|4085
+忘:わす:k,れられる|518|9
+半:なか:k,ば|4086
+本:ほん:o,気:き:o|4087
+返:かえ:k,って|4088|1
+半:はん:o,信:しん:o,半:はん:o,疑:ぎ:o|4089
+立:た:k,ち,止:ど:k,まって|3563|1
+二:に:o,十:じゅう:o,年:ねん:o|4090
+手:て:k,すり|4091
+ばかばかしい|4092
+歩:ある:k,き|420
+心:こころ:k,なし|4093
+軽:かる:k,かった|1944|2
+食:く:k,わぬ|4094|5
+置:お:k,き|2048
+苦:く:o|4095
+近:ちか:k,ごろ|4096
+立:た:k,ち,止:ど:k,まる|3563
+一:いち:o,円:えん:o,玉:だま:k|4097
+落:お:k,ちて|770|1
+拾:ひろ:k,われる|3140|8
+硬:こう:o,貨:か:o|4098
+製:せい:o,造:ぞう:o|4099
+二:に:o,円:えん:o|4100
+皮:ひ:o,肉:にく:o|4101
+実:じっ:os,験:けん:o|4102
+知:し:k,りながら|172|12
+釣:つ:k,り,銭:せん:o|4103
+受:う:k,け,取:と:k,る|4104
+見:み:k,向:む:k,き|4105
+昭:しょう:o,和:わ:o|4106
+傷:きず:k,だらけ|4107
+生:う:k,まれ|4108
+輝:かがや:k,く|1582
+たどり,着:つ:k,いた|3298|2
+五:ご:o,年:ねん:o,後:ご:o|4109
+旅:たび:k,先:さき:k|4110
+神:じん:o,社:じゃ:or|4111
+賽:さい:o,銭:せん:o,箱:ばこ:kr|4112
+裏:うら:k,返:がえ:kr,して|4113|1
+薄:うす:k,れ|2447
+思:おも:k,いつく|4114
+物:もの:k,好:ず:kr,き|4115
+ほか|4116
+合:あ:k,わせた|3161|2
+設:せっ:os,計:けい:o,者:しゃ:o|4117
+庭:にわ:k,師:し:o|4118
+長:なが:k,らく|4119
+見:み:k,いだせず|4120|5
+据:す:k,え|4121
+植:う:k,え|4122
+枯:か:k,れる|4123
+任:まか:k,せる|715
+建:けん:o,築:ちく:o|4124
+志:こころざ:k,して|4125|1
+空:くう:o,間:かん:o|4126
+尽:つ:k,くす|4073
+創:そう:o,造:ぞう:o|4127
+疑:うたが:k,わなかった|3530|3.2
+総:そう:o,なめ|4128
+代:だい:o,表:ひょう:o,作:さく:o|4129
+詰:つ:k,まる|4130
+評:ひょう:o,される|4131|8
+行:い:k,き,詰:づ:k,まった|4132|2
+帰:き:o,郷:きょう:o|4133
+枯:かれ:k,山:さん:o,水:すい:o|4134
+白:はく:o,砂:しゃ:o|4135
+黙:もく:o,々:もく:o|4136
+筋:すじ:k|4137
+置:お:k,かない|2048|3
+問:と:k,う|1485
+止:と:k,める|438
+状:じょう:o,態:たい:o|4138
+真:しん:o,意:い:o|4139
+さらに|4140
+つかず|515|5
+委:ゆだ:k,ねられた|4141|9.2
+作:つく:k,り,手:て:k|4142
+語:かた:k,り|2336
+しまえば|511|7
+入:はい:k,り,込:こ:k,む|4143
+余:よ:o,地:ち:o|4144
+残:のこ:k,されない|2449|8.3
+死:し:o,後:ご:o|4145
+手:て:k,がけた|4146|2
+用:よう:o,途:と:o|4147
+定:さだ:k,めない|4148|3
+一:いっ:os,室:しつ:o|4149
+設:もう:k,けられた|4150|9.2
+予:よ:o,算:さん:o|4151
+批:ひ:o,判:はん:o|4152
+浴:あ:k,びながら|287|12
+断:だん:o,じて|4153|1
+数:すう:o,年:ねん:o|4154
+打:う:k,ち,明:あ:k,け|3248
+贋:がん:o,作:さく:o,師:し:o|4155
+弁:べん:o,明:めい:o|4156
+法:ほう:o,廷:てい:o|4157
+立:た:k,った|1993|2
+老:ろう:o,画:が:o,家:か:o|4158
+終:しゅう:o,始:し:o|4159
+穏:おだ:k,やか|4160
+口:く:o,調:ちょう:o|4161
+自:みずか:k,ら|4162
+罪:つみ:k|4163
+余:あま:k,す|4164
+認:みと:k,めた|3291|2
+贋:がん:o,作:さく:o|4165
+四:よん:k,十:じゅう:o,年:ねん:o|4166
+わたり|1420
+名:な:k,だたる|4167
+飾:かざ:k,って|4168|1
+こぞって|4169|1
+絶:ぜっ:os,賛:さん:o|4170
+筆:ひっ:os,致:ち:o|4171
+凌:しの:k,ぐ|4172
+評:ひょう:o,されて|4131|8.1
+真:しん:o,相:そう:o|4173
+露:ろ:o,見:けん:o|4174
+彼:かれ:k,自:じ:o,身:しん:o|4175
+名:な:k,乗:の:k,り,出:で:k,た|4176|2
+動:どう:o,機:き:o|4177
+問:と:k,われた|1485|8.2
+しばし|4178
+のち|4179
+金:かね:k|4180
+振:ふ:k,った|3330|2
+名:な:k|4181
+売:う:k,れません|4182|0.5
+記:しる:k,した|3337|2
+途:と:o,端:たん:o|4183
+傍:ぼう:o,聴:ちょう:o,席:せき:o|4184
+失:しっ:os,笑:しょう:o|4185
+嘆:たん:o,息:そく:o|4186
+つかぬ|515|5
+さざ,波:なみ:k|4187
+広:ひろ:k,がった|1483|2
+検:けん:o,察:さつ:o,官:かん:o|4188
+鑑:かん:o,賞:しょう:o,者:しゃ:o|4189
+欺:あざむ:k,いた|4190|2
+免:まぬが:k,れない|4191|3
+厳:きび:k,しく|727
+断:だん:o,じた|4153|2
+対:たい:o,し|1265
+欺:あざむ:k,かれて|4190|8.1
+果:は:k,たして|4192
+問:と:k,い,返:かえ:k,した|3790|2
+判:はん:o,決:けつ:o|4193
+下:くだ:k,された|4194|8.2
+買:か:k,い,取:と:k,りたい|4195|6
+申:もう:k,し,出:で:k|4196
+記:しる:k,される|3337|8
+当:とう:o|4197
+描:か:k,くべき|2933|16
+漏:も:k,らして|4198|1
+灯:とう:o,台:だい:o,守:もり:k|4199
+日:にっ:os,誌:し:o|4200
+無:む:o,人:じん:o,化:か:o|4201
+閉:へい:o,鎖:さ:o|4202
+灯:とう:o,台:だい:o|4203
+歴:れき:o,代:だい:o|4204
+発:はっ:os,見:けん:o|4205
+点:てん:o,灯:とう:o|4206
+淡:たん:o,々:たん:o|4207
+書:か:k,き,連:つら:k,ねた|4208|2
+学:がく:o,術:じゅつ:o|4209
+乏:とぼ:k,しい|4210
+危:あや:k,うく|4211
+廃:はい:o,棄:き:o,処:しょ:o,分:ぶん:o|4212
+大:だい:o,学:がく:o,院:いん:o,生:せい:o|4213
+期:き:o,間:かん:o|4214
+空:くう:o,白:はく:o|4215
+留:と:k,める|4216
+十:じゅう:o,九:きゅう:o,年:ねん:o|4217
+文:も:j,字:じ:o|4218
+七:なな:k,十:じゅう:o,日:にち:o,間:かん:o|4219
+繰:く:k,り,返:かえ:k,されて|2446|8.1
+至:いた:k,る|4220
+丹:たん:o,念:ねん:o|4221
+几:き:o,帳:ちょう:o,面:めん:o|4222
+漁:りょう:o,師:し:o|4223
+子:し:o,孫:そん:o|4224
+訪:たず:k,ね,歩:ある:k,き|4225
+思:おも:k,い|4226
+よらない|134|3
+証:しょう:o,言:げん:o|4227
+難:なん:o,破:ぱ:or|4228
+敵:てき:o,国:こく:o|4229
+水:すい:o,兵:へい:o|4230
+かくまって|4231|1
+発:はっ:os,覚:かく:o|4232
+危:あや:k,うかった|4211|2
+七:なな:k,十:じゅう:o,日:にち:o,目:め:k|4233
+久:ひさ:k,方:かた:k,ぶり|4234
+去:さ:k,る|3603
+追:お:k,い,風:かぜ:k|4235
+なり|f89
+書:か:k,かれなかった|192|8.3.2
+雄:ゆう:o,弁:べん:o|4236
+真:しん:o,実:じつ:o|4237
+物:もの:k,語:がた:kr,る|4238
+現:げん:o,在:ざい:o|4239
+県:けん:o|4240
+文:ぶん:o,化:か:o,財:ざい:o|4241
+展:てん:o,示:じ:o|4242
+沈:しず:k,まぬ|4243|5
+地:ち:o,方:ほう:o,紙:し:o|4244
+記:き:o,者:しゃ:o|4245
+誤:ご:o,報:ほう:o|4246
+豆:とう:o,腐:ふ:o,店:てん:o|4247
+窮:きゅう:o,地:ち:o|4248
+追:お:k,いやった|4249|2
+食:しょく:o,中:ちゅう:o,毒:どく:o|4250
+断:だん:o,定:てい:o|4251
+記:き:o,事:じ:o|4252
+裏:うら:k,付:づ:k,け|4253
+怠:おこた:k,った|4254|2
+拙:せっ:os,速:そく:o|4255
+訂:てい:o,正:せい:o|4256
+載:の:k,った|4257|2
+広:ひろ:k,まった|3692|2
+とどまる|1606
+客:きゃく:o,足:あし:k|4258
+ぱたり|4259
+途:と:o,絶:だ:kr,え|3342
+三:さん:o,代:だい:o|4260
+続:つづ:k,いた|1346|2
+下:お:k,ろす|4261
+思:おも:k,われた|158|8.2
+訪:おとず:k,れた|3629|2
+責:せ:k,める|4262
+作:さ:o,業:ぎょう:o,場:ば:k|4263
+招:まね:k,き,入:い:k,れた|4264|2
+凍:い:k,てつく|4265
+浸:ひた:k,し|4266
+一:いっ:os,丁:ちょう:o|4267
+切:き:k,り,分:わ:k,けて|4268|1
+言:い:k,い,訳:わけ:k|4269
+償:つぐな:k,い|4270
+到:とう:o,底:てい:o|4271
+出:しゅっ:os,勤:きん:o|4272
+手:て:k,伝:つだ:k,う|48
+過:す:k,ぎた|1441|2
+声:こわ:k,高:だか:k|4273
+広:ひろ:k,めて|4274|1
+二:に:o,丁:ちょう:o|4275
+傷:きず:k,つける|4276
+取:と:k,り,戻:もど:k,す|3605
+ならざる|53|5
+続:つづ:k,けるべき|977|16
+夜:よ:k,ごと|4277
+自:じ:o,問:もん:o|4278
+繰:く:k,り,返:かえ:k,して|2446|1
+冷:つめ:k,たさ|2857|15
+思:おも:k,い,出:だ:k,し|1407
+継:つ:k,ぎ,目:め:k|4279
+割:わ:k,れた|4280|2
+器:うつわ:k|4281
+漆:うるし:k|4282
+金:きん:o|4283
+継:つ:k,ぐ|4284
+金:きん:o,継:つ:k,ぎ|4285
+傷:きず:k|4286
+隠:かく:k,す|3033
+あえて|4287
+際:きわ:k,立:だ:k,たせる|4288|10
+技:ぎ:o,法:ほう:o|4289
+伯母:おば:j|4290
+訳:わけ:k,あり|4291
+ひっきりなし|4292
+持:も:k,ち,込:こ:k,まれる|4293|8
+依:い:o,頼:らい:o,人:にん:o|4294
+経:けい:o,緯:い:o|4295
+見:み:k,受:う:k,けられた|4296|9.2
+夫:ふう:o,婦:ふ:o,げんか|4297
+投:な:k,げつけられた|4298|9.2
+落:お:k,ちた|4299|2
+形:かた:k,見:み:k|4300
+挟:はさ:k,む|3942
+耳:みみ:k|4301
+傾:かたむ:k,け|3471
+断:だん:o,面:めん:o|4302
+指:ゆび:k,先:さき:k|4303
+離:り:o,婚:こん:o|4304
+控:ひか:k,えた|4305|2
+夫婦:めおと:j,茶:ぢゃ:or,碗:わん:o|4306
+携:たずさ:k,えて|4307|1
+元:もと:k,どおり|4308
+見:み:k,つめて|3324|1
+構:かま:k,わない|4309|3
+絞:しぼ:k,り,出:だ:k,す|4310
+乾:かわ:k,く|4311
+保:たも:k,った|4312|2
+室:むろ:k|4313
+幾:いく:k,月:つき:k|4314
+費:つい:k,やさねば|2419|5.7
+乾:かわ:k,かした|4315|2
+美:うつく:k,しく|1279
+茶:ちゃ:o|4316
+注:そそ:k,げば|4317|7
+たちまち|4318
+剥:は:k,がれて|4319|1
+翌:よく:o,年:ねん:o|4320
+受:う:k,け,取:と:k,り|4321
+傍:かたわ:k,ら|4322
+間:あいだ:k,柄:がら:k|4323
+聞:き:k,かず|2700|5
+尋:たず:k,ねなかった|3156|3.2
+都:と:o,市:し:o|4324
+地:ち:o,層:そう:o|4325
+再:さい:o,開:かい:o,発:はつ:o|4326
+先:さき:k,立:だ:k,つ|1421
+発:はっ:os,掘:くつ:o,調:ちょう:o,査:さ:o|4327
+現:げん:o,場:ば:k|4328
+向:む:k,き,合:あ:k,って|4329|1
+地:ち:o,表:ひょう:o|4330
+三:さん:o,メートル|4331
+暮:く:k,らし|4332
+折:お:k,り,重:かさ:k,なって|4333|1
+焼:や:k,け,焦:こ:k,げた|4334|2
+帯:おび:k|4335
+大:たい:o,火:か:o|4336
+空:くう:o,襲:しゅう:o|4337
+災:さい:o,禍:か:o|4338
+層:そう:o|4339
+真:ま:k,上:うえ:k|4340
+厚:あつ:k,い|4341
+かんざし|4342
+首:くび:k|4343
+足:た:k,らない|1804|3
+遺:い:o,物:ぶつ:o|4344
+出:しゅつ:o,土:ど:o|4345
+欠:か:k,けた|4346|2
+残:のこ:k,る|2069
+体:たい:o,温:おん:o|4347
+感:かん:o,じず|2313|5
+幕:ばく:o,末:まつ:o|4348
+貝:かい:k,殻:がら:k|4349
+ぎっしり|4350
+詰:つ:k,まった|4130|2
+竹:たけ:k,筒:づつ:kr|4351
+見:み:k,つかった|483|2
+遠:とお:k,く|419
+土:と:o,地:ち:o|4352
+大:たい:o,切:せつ:o|4353
+しまい,込:こ:k,んで|4354|1
+不:ふ:o,明:めい:o|4355
+記:しる:k,す|3337
+作:さ:o,業:ぎょう:o,員:いん:o|4356
+察:さっ:os,して|4357|1
+埋:う:k,め,戻:もど:k,され|4358|8
+地:ち:o,上:じょう:o|4359
+四:よん:k,十:じゅっ:os,階:かい:o|4360
+高:こう:o,層:そう:o,ビル|4361
+そびえ,立:た:k,つ|4362
+厚:あつ:k,さ|4341|15
+数:すう:o,センチ|4363
+化:か:o,す|4364
+免:まぬが:k,れまい|4191|19
+備:そな:k,えて|4365|1
+胸:むね:k,ポケット|4366
+戻:もど:k,した|2161|2
+相:そう:o,続:ぞく:o|4367
+認:にん:o,知:ち:o,症:しょう:o|4368
+逆:ぎゃく:o,転:てん:o|4369
+現:げん:o,象:しょう:o|4370
+語:かた:k,って|2336|1
+正:ただ:k,そう|3935|43
+躍:やっ:os,起:き:o|4371
+混:こん:o,乱:らん:o|4372
+おじい|4373
+ちゃん|4374
+泣:な:k,き,崩:くず:k,れた|4375|2
+介:かい:o,護:ご:o,士:し:o|4376
+感:かん:o,情:じょう:o|4377
+助:じょ:o,言:げん:o|4378
+玄:げん:o,関:かん:o|4379
+なれそめ|4380
+頬:ほお:k|4381
+染:そ:k,めて|4382|1
+異:こと:k,なり|2144
+出:で:k,会:あ:k,い|4383
+あったり|16|14
+すべ|4384
+どの|4385
+共:きょう:o,通:つう:o|4386
+差:さ:o,し,出:だ:k,す|4058
+欠:か:k,ける|4346
+手:て:k,放:ばな:kr,すまい|4387|19
+輪:りん:o,郭:かく:o|4388
+葬:そう:o,儀:ぎ:o|4389
+供:そな:k,えた|4390|2
+日:ひ:k,替:が:kr,わり|4391
+労:ろう:o,働:どう:o|4392
+渡:わた:k,し,舟:ぶね:k|4393
+船:せん:o,頭:どう:or|4394
+職:しょく:o,業:ぎょう:o|4395
+令:れい:o,和:わ:o|4396
+世:よ:k|4397
+細:ほそ:k,々:ぼそ:kr|4398
+受:う:k,け,継:つ:k,がれて|3971|8.1
+上:じょう:o,流:りゅう:o|4399
+架:か:o,かって|4400|1
+数:すう:o,人:にん:o|4401
+費:ひ:o,用:よう:o,対:たい:o,効:こう:o,果:か:o|4402
+観:かん:o,点:てん:o|4403
+とう|4404
+廃:はい:o,止:し:o|4405
+しかるべき|4406|16
+計:けい:o,上:じょう:o|4407
+取:しゅ:o,材:ざい:o|4408
+九:きゅう:o,割:わり:k|4409
+のけた|4410|2
+川:かわ:k,面:も:j|4411
+眺:なが:k,め|3510
+知:し:k,れぬ|4412|5
+舟:ふね:k|4413
+出:だ:k,せる|4414
+整:ととの:k,えて|4415|1
+至:し:o,上:じょう:o|4416
+職:しょく:o,場:ば:k|4417
+擦:す:k,り,切:き:k,れて|4418|1
+にわか|4419
+信:しん:o,じがたかった|706|22.2
+半:はん:o,日:にち:o|4420
+人:ひと:k,影:かげ:k|4421
+現:あらわ:k,れる|3620
+竿:さお:k|4422
+老:ろう:o,婦:ふ:o,人:じん:o|4423
+いて|97|1
+細:ほそ:k,めた|4424|2
+それ,自:じ:o,体:たい:o|4425
+世:よ:k,の,中:なか:k|4426
+帰:き:o,社:しゃ:o|4427
+延:の:k,ばして|4428|1
+編:へん:o,集:しゅう:o,長:ちょう:o|4429
+願:ねが:k,い,出:で:k,た|4430|2
+指:し:o,揮:き:o,者:しゃ:o|4431
+左:ひだり:k,手:て:k|4432
+名:めい:o,指:し:o,揮:き:o,者:しゃ:o|4433
+謳:うた:k,われた|4434|8.2
+晩:ばん:o,年:ねん:o|4435
+病:やまい:k|4436
+自:じ:o,由:ゆう:o|4437
+右:みぎ:k,手:て:k|4438
+拍:はく:o|4439
+刻:きざ:k,む|4440
+司:つかさど:k,る|4441
+奪:うば:k,われる|4442|8
+等:ひと:k,しい|4443
+宣:せん:o,告:こく:o|4444
+あったろう|16|2.43
+引:いん:o,退:たい:o|4445
+避:さ:k,けられまい|4446|9.19
+憶:おく:o,測:そく:o|4447
+飛:と:k,び,交:か:k,う|4448
+予:よ:o,定:てい:o,どおり|4449
+舞:ぶ:o,台:たい:o|4450
+言:い:k,い,張:は:k,った|4451|2
+稽:けい:o,古:こ:o,場:じょう:o|4452
+重:おも:k,苦:くる:k,しい|4453
+張:は:k,り,詰:つ:k,めて|4454|1
+動:うご:k,かぬ|874|5
+上:うわ:k,着:ぎ:kr|4455
+収:おさ:k,め|4456
+求:もと:k,めた|3945|2
+細:こま:k,やか|4457
+指:し:o,示:じ:o|4458
+届:とど:k,かず|929|5
+響:ひび:k,き|4459
+濁:にご:k,って|4460|1
+演:えん:o,奏:そう:o|4461
+止:と:k,め|438
+聴:き:k,き|4462
+短:みじか:k,く|2299
+告:つ:k,げた|3166|2
+頼:たよ:k,り|4463
+怠:たい:o,慢:まん:o|4464
+思:おも:k,い,知:し:k,らされた|4465|8.2
+本:ほん:o,番:ばん:o|4466
+弦:げん:o|4467
+弱:じゃく:o,音:おん:o|4468
+隅:すみ:k,々:ずみ:kr|4469
+染:し:k,み|4470
+渡:わた:k,った|412|2
+のんだ|4471|2
+導:みちび:k,いた|4472|2
+奏:そう:o,者:しゃ:o,同:どう:o,士:し:o|4473
+探:さぐ:k,り,当:あ:k,てた|4474|2
+終:しゅう:o,演:えん:o,後:ご:o|4475
+楽:がく:o,屋:や:k|4476
+余:よ:o,計:けい:o|4477
+苦:く:o,笑:しょう:o|4478
+指:し:o,揮:き:o|4479
+雪:ゆき:k,国:ぐに:kr|4480
+豪:ごう:o,雪:せつ:o,地:ち:o,帯:たい:o|4481
+携:たずさ:k,わって|4482|1
+みなす|4483
+発:はっ:os,想:そう:o|4484
+抜:ぬ:k,け,出:だ:k,せず|4485|5
+溶:と:k,かし|4486
+滑:すべ:k,り,落:お:k,とす|4487
+設:せっ:os,計:けい:o|4488
+関:かん:o,心:しん:o|4489
+一:いち:o,点:てん:o|4490
+集:しゅう:o,約:やく:o|4491
+転:てん:o,機:き:o|4492
+二:に:o,百:ひゃく:o,年:ねん:o|4493
+農:のう:o,家:か:o|4494
+解:かい:o,体:たい:o|4495
+立:た:k,ち,会:あ:k,った|4496|2
+建:た:k,てられた|2039|9.2
+一:いっ:os,本:ぽん:or,一:いっ:os,本:ぽん:or|4497
+山:やま:k,側:がわ:k|4498
+傾:かたむ:k,けられて|3471|9.1
+施:し:o,工:こう:o|4499
+拙:つたな:k,さ|4500|15
+早:はや:k|258
+合:が:j,点:てん:o|4501
+請:う:k,け,負:お:k,う|4502
+年:とし:k,老:お:k,いた|4503|2
+大:だい:o,工:く:o|4504
+重:おも:k,み|4505
+得:え:k,て|1370|1
+均:きん:o,衡:こう:o|4506
+保:たも:k,たれる|4312|8
+いわば|4507
+未:み:o,完:かん:o,成:せい:o|4508
+半:はん:o,年:とし:k,後:ご:o|4509
+待:ま:k,ち|141
+最:さい:o,新:しん:o|4510
+理:り:o,論:ろん:o|4511
+駆:く:o,使:し:o|4512
+自:じ:o,負:ふ:o|4513
+崩:くず:k,れ,去:さ:k,った|4514|2
+先:せん:o,人:じん:o|4515
+知:ち:o,恵:え:o|4516
+手:て:k,放:ばな:kr,し|4517
+賛:さん:o,美:び:o|4518
+技:ぎ:o,術:じゅつ:o,者:しゃ:o|4519
+傾:けい:o,斜:しゃ:o|4520
+測:そく:o,量:りょう:o|4521
+数:すう:o,値:ち:o|4522
+置:お:k,き,換:か:k,え|4523
+現:げん:o,代:だい:o|4524
+素:そ:o,材:ざい:o|4525
+再:さい:o,現:げん:o|4526
+取:と:k,りかかった|4527|2
+公:こう:o,民:みん:o,館:かん:o|4528
+視:し:o,察:さつ:o,団:だん:o|4529
+欠:けっ:os,陥:かん:o|4530
+疑:うたが:k,われた|3530|8.2
+初:はつ:k,雪:ゆき:k|4531
+水:すい:o,準:じゅん:o,器:き:o|4532
+気:き:o,泡:ほう:o|4533
+動:うご:k,いて|2478|1
+見:み:k,届:とど:k,けた|4534|2
+無:む:o,名:めい:o|4535
+投:とう:o,書:しょ:o,家:か:o|4536
+投:とう:o,書:しょ:o,欄:らん:o|4537
+かねて|4538
+常:じょう:o,連:れん:o|4539
+欠:か:k,かさず|4540|5
+糾:きゅう:o,弾:だん:o|4541
+正:ただ:k,しさ|198|15
+説:と:k,く|4542
+ベビーカー|4543
+運:はこ:k,ぶ|3376
+類:たぐ:k,い|4544
+末:まつ:o,尾:び:o|4545
+ご,報:ほう:o,告:こく:o|4546
+一:いち:o,文:ぶん:o|4547
+添:そ:k,えられて|3369|9.1
+論:ろん:o,争:そう:o|4548
+呼:よ:k,ぶ|440
+紙:し:o,面:めん:o|4549
+活:かっ:os,気:き:o|4550
+づける|32
+方:ほう:o,針:しん:o|4551
+見:み:k,送:おく:k,られて|4552|8.1
+途:と:o,絶:だ:kr,える|3342
+百:ひゃく:o,枚:まい:o|4553
+災:さい:o,害:がい:o|4554
+投:とう:o,書:しょ:o|4555
+怒:いか:k,り|4556
+尽:つ:k,くされた|4073|8.2
+切:せつ:o,実:じつ:o|4557
+読:よ:k,み,進:すす:k,める|4558
+息:いき:k,苦:ぐる:k,しさ|4559|15
+覚:おぼ:k,えず|2319|5
+思:おも:k,い,立:た:k,ち|4560
+まとめて|4561|1
+割:さ:k,いて|4562|1
+掲:けい:o,載:さい:o|4563
+叱:しっ:os,責:せき:o|4564
+反:はん:o,響:きょう:o|4565
+ひと,月:がつ:o|4566
+変:か:k,わらぬ|898|5
+筆:ひっ:os,跡:せき:o|4567
+知:し:k,らせ|4568
+載:の:k,って|4257|1
+ダム|4569
+行:い:k,き,交:か:k,った|4570|2
+川:かわ:k,床:どこ:kr|4571
+乾:かわ:k,いた|4311|2
+連:つら:k,なり|4572
+化:か:o,して|4573|1
+賛:さん:o,否:ぴ:or|4574
+二:に:o,分:ぶん:o|4575
+村:むら:k,人:びと:kr|4576
+完:かん:o,成:せい:o,後:ご:o|4577
+口:くち:k|4578
+きこう|4579|43
+恩:おん:o,恵:けい:o|4580
+受:う:k,けた|545|2
+言:い:k,い,分:ぶん:o|4581
+対:たい:o,立:りつ:o|4582
+仲:ちゅう:o,裁:さい:o|4583
+入:はい:k,ろう|315|43
+初:しょ:o,期:き:o|4584
+川:かわ:k,開:びら:k,き|4585
+一:いっ:os,巻:かん:o|4586
+フィルム|4587
+見:み:k,つかる|483
+上:じょう:o,映:えい:o|4588
+企:き:o,画:かく:o|4589
+教:きょう:o,員:いん:o|4590
+両:りょう:o,派:は:o|4591
+長:ちょう:o,老:ろう:o|4592
+開:かい:o,始:し:o,時:じ:o,刻:こく:o|4593
+伝:つた:k,える|3819
+策:さく:o|4594
+講:こう:o,じた|4595|2
+気:き:o,づかれまい|2343|8.19
+算:さん:o,段:だん:o|4596
+褌:ふんどし:k,姿:すがた:k|4597
+飛:と:k,び,込:こ:k,む|4598
+代:か:k,わる,代:が:k,わる|4599
+映:うつ:k,し,出:だ:k,されて|4600|8.1
+おまえ|4601
+闇:やみ:k|4602
+母:はは:k,親:おや:k|4603
+しがみついて|4604|1
+応:おう:o,じる|4605
+ばつ|4606
+悪:わる:k|233
+咳:せき:k,払:ばら:k,い|4607
+屋:や:k,台:たい:o|4608
+並:なら:k,んだ|2364|2
+校:こう:o,正:せい:o,者:しゃ:o|4609
+出:しゅっ:os,版:ぱん:or,物:ぶつ:o|4610
+誤:あやま:k,り|4611
+正:ただ:k,す|3935
+生:な:k,業:りわい:j|4612
+留:とど:k,まらない|4613|3
+誤:ご:o,植:しょく:o|4614
+残:のこ:k,れば|2069|7
+責:せ:k,められ|4262|9
+残:のこ:k,らず|2069|5
+取:と:k,り,除:のぞ:k,いた|4615|2
+褒:ほ:k,められる|1117|9
+割:わり:k|4616
+合:あ:k,わぬ|966|5
+透:とう:o,明:めい:o,さ|4617
+誇:ほこ:k,り|4618
+老:ろう:o,作:さっ:os,家:か:o|4619
+遺:い:o,作:さく:o|4620
+任:まか:k,され|3697|8
+一:いっ:os,箇:か:o,所:しょ:o|4621
+矛:む:o,盾:じゅん:o|4622
+行:い:k,き,当:あ:k,たった|4623|2
+冒:ぼう:o,頭:とう:o|4624
+死:し:o,んだ|1273|2
+終:しゅう:o,章:しょう:o|4625
+寝:ね:k,そべって|4626|1
+作:さく:o,者:しゃ:o|4627
+混:こん:o,濁:だく:o|4628
+意:い:o,図:と:o|4629
+かなわなかった|1381|3.2
+編:へん:o,集:しゅう:o,部:ぶ:o|4630
+記:き:o,憶:おく:o,違:ちが:k,い|4631
+みなし|4483
+一:いっ:os,節:せつ:o|4632
+削:さく:o,除:じょ:o|4633
+方:ほう:o,向:こう:o|4634
+筆:ひつ:o,圧:あつ:o|4635
+数:すう:o,行:ぎょう:o|4636
+限:かぎ:k,って|1299|1
+際:きわ:k,立:だ:k,って|4288|1
+見:み:k,過:す:k,ごせなかった|4637|3.2
+執:しっ:os,筆:ぴつ:or|4638
+連:つ:k,れ,添:そ:k,った|4639|2
+亡:な:k,くして|4640|1
+願:ねが:k,い|4641
+職:しょく:o,業:ぎょう:o,倫:りん:o,理:り:o|4642
+照:て:k,らせば|4643|7
+疑:ぎ:o,問:もん:o,点:てん:o|4644
+記:しる:k,し|3337
+委:ゆだ:k,ねる|4141
+散:さん:o,々:ざん:or|4645
+気:き:o,づかなかった|2343|3.2
+刊:かん:o,行:こう:o,後:ご:o|4646
+読:どく:o,者:しゃ:o|4647
+消:け:k,せ|303|44
+届:とど:k,かなかった|324|3.2
+影:かげ:k,絵:え:o,師:し:o|4648
+仕:し:o,掛:か:k,け|4649
+娯:ご:o,楽:らく:o|4650
+押:お:k,され|948|8
+芝:しば:k,居:い:k|4651
+一:いち:o,座:ざ:o|4652
+代:だい:o|4653
+運:うん:o,命:めい:o|4654
+蝋:ろう:o,燭:そく:o|4655
+炎:ほのお:k|4656
+紡:つむ:k,ぐ|4657
+芸:げい:o|4658
+時:じ:o,代:だい:o,錯:さく:o,誤:ご:o|4659
+甚:はなは:k,だしい|4660
+見:み:k,限:かぎ:k,って|4661|1
+久:ひさ:k,しかった|2428|2
+納:な:o,屋:や:k|4662
+積:つ:k,まれた|4663|8.2
+月:つき:k,明:あ:k,かり|4664
+咎:とが:k,める|4665
+一:いち:o,ミリ|4666
+動:うご:k,かす|2308
+つけない|32|3
+世:よ:k|4667
+縁:えん:o|4668
+ゆかり|4669
+電:でん:o,力:りょく:o,会:がい:or,社:しゃ:o|4670
+職:しょく:o|4671
+得:え:k,た|1370|2
+絶:た:k,やさぬ|4672|5
+務:つと:k,め|4673
+豪:ごう:o,雪:せつ:o|4674
+送:そう:o,電:でん:o,線:せん:o|4675
+寸:すん:o,断:だん:o|4676
+され|24|8
+避:ひ:o,難:なん:o,所:しょ:o|4677
+復:ふっ:os,旧:きゅう:o|4678
+見:み:k,通:とお:k,し|4679
+告:つ:k,げられぬ|3166|9.5
+怯:おび:k,えた|4680|2
+泣:な:k,き,声:ごえ:kr|4681
+体:たい:o,育:いく:o,館:かん:o|4682
+渡:わた:k,って|4683|1
+配:くば:k,られた|1180|8.2
+立:た:k,て|1670
+手:て:k,近:ぢか:kr|4684
+段:だん:o,ボール|4685
+爪:つめ:k|4686
+狐:きつね:k|4687
+ちぎった|4688|2
+かしげる|4689
+やんで|1718|1
+夜:よ:k,明:あ:k,け|4690
+落:らく:o,胆:たん:o|4691
+完:かん:o,了:りょう:o|4692
+報:ほう:o,告:こく:o|4693
+値:ね:k,切:ぎ:k,らない|4694|3
+蚤:のみ:k,の,市:いち:k|4695
+古:ふる:k,道:どう:o,具:ぐ:o|4696
+商:あきな:k,う|4697
+見:み:k,せつけられて|4698|9.1
+百:ひゃく:o,円:えん:o|4699
+五:ご:o,十:じゅう:o,円:えん:o|4700
+迫:せま:k,る|3909
+珈琲:こーひー:j|4701
+平:へい:o,然:ぜん:o|4702
+飲:の:k,み,干:ほ:k,して|4703|1
+日:にち:o,曜:よう:o|4704
+老:ろう:o,紳:しん:o,士:し:o|4705
+値:ね:k,切:ぎ:k,ろう|4694|43
+値:ね:k|4706
+安:やす:k|374
+ひそめる|4707
+買:か:k,い,求:もと:k,める|4708
+取:と:k,っ,手:て:k|4709
+急:きゅう:o,須:す:o|4710
+燭:しょく:o,台:だい:o|4711
+売:う:k,り,物:もの:k|4712
+ならぬ|53|5
+目:め:k,利:き:k,き|4713
+装:よそお:k,った|4714|2
+冷:ひ:k,やかし|4715
+さも|4716
+なくば|150|7
+変:か:k,わり,者:もの:k|4717
+仲:なか:k,間:ま:k,内:うち:k|4718
+代:だい:o,金:きん:o|4719
+多:おお:k,く|3087
+受:う:k,け,取:と:k,った|4104|2
+追:お:k,った|4720|2
+行:い:k,き,着:つ:k,いた|4721|2
+身:み:k,寄:よ:k,り|4722
+暮:く:k,らす|2211
+施:し:o,設:せつ:o|4723
+野:の:k|4724
+生:い:k,けられ|4725|9
+帽:ぼう:o,子:し:o,掛:か:k,け|4726
+使:つか:k,われて|163|8.1
+壊:こわ:k,れた|463|2
+居:い:k|4727
+伝:つた:k,わりません|2398|0.5
+返:かえ:k,すべき|540|16
+握:にぎ:k,りしめた|4062|2
+上:あ:k,げられず|2950|9.5
+片:かた:k,隅:すみ:k|4728
+募:ぼ:o,集:しゅう:o|4729
+値:ね:k,切:ぎ:k,る|4694
+絶:た:k,えない|4730|3
+尋:たず:k,ねよう|3156|43
+標:ひょう:o,本:ほん:o,室:しつ:o|4731
+蝶:ちょう:o|4732
+博:はく:o,物:ぶつ:o,館:かん:o|4733
+百:ひゃく:o,年:ねん:o|4734
+採:さい:o,集:しゅう:o|4735
+一:いっ:os,頭:とう:o|4736
+保:たも:k,って|4312|1
+種:しゅ:o|4737
+絶:ぜつ:o,滅:めつ:o|4738
+現:げん:o,存:そん:o|4739
+標:ひょう:o,本:ほん:o|4740
+添:そ:k,えられた|3369|9.2
+ラベル|4741
+採:さい:o,集:しゅう:o,者:しゃ:o|4742
+日:ひ:k,付:づけ:k|4743
+走:はし:k,り,書:が:k,き|4744
+予:よ:o,感:かん:o|4745
+網:あみ:k|4746
+収:おさ:k,めた|4456|2
+学:がく:o,芸:げい:o,員:いん:o|4747
+科:か:o,学:がく:o|4748
+暴:ぼう:o,挙:きょ:o|4749
+憤:いきどお:k,って|4750|1
+遺:い:o,族:ぞく:o|4751
+寄:き:o,贈:ぞう:o|4752
+読:よ:k,み,解:と:k,く|4753
+揺:ゆ:k,らいで|4754|1
+翌:よく:o,春:はる:k|4755
+鉱:こう:o,山:ざん:or|4756
+嘆:たん:o,願:がん:o,書:しょ:o|4757
+役:やく:o,人:にん:o|4758
+証:あかし:k|4759
+後:のち:k,の,世:よ:k|4760
+手:て:k,渡:わた:k,さねば|4761|5.7
+振:ふ:k,り,下:お:k,ろした|4762|2
+記:き:o,述:じゅつ:o|4763
+滲:にじ:k,み|4764
+判:はん:o,読:どく:o|4765
+善:ぜん:o,悪:あく:o|4766
+物:もの:k,差:さ:o,し|4767
+霧:きり:k|4768
+頼:たよ:k,りなく|4769
+揺:ゆ:k,れる|957
+解:かい:o,説:せつ:o|4770
+文:ぶん:o|4771
+書:か:k,き,直:なお:k,し|1307
+閉:へい:o,館:かん:o,後:ご:o|4772
+羽:はね:k|4773
+返:かえ:k,して|540|1
+引:ひ:k,き,継:つ:k,ぎ|4774
+町:まち:k,工:こう:o,場:ば:k|4775
+営:いとな:k,んで|4776|1
+経:けい:o,理:り:o|4777
+収:おさ:k,めて|4778|1
+手:て:k,順:じゅん:o,書:しょ:o|4779
+調:ちょう:o,整:せい:o|4780
+至:いた:k,って|4220|1
+一:いっ:os,点:てん:o,張:ば:k,り|4781
+倒:たお:k,れて|4782|1
+説:せっ:os,得:とく:o|4783
+重:かさ:k,ね|1595
+応:おう:o,じさせた|1435|11.2
+昨:さく:o,年:ねん:o|4784
+暮:く:k,れ|4785
+記:き:o,録:ろく:o,用:よう:o,紙:し:o|4786
+暗:あん:o,黙:もく:o|4787
+洗:あら:k,いざらい|4788
+言:げん:o,語:ご:o,化:か:o|4789
+意:い:o,気:き:o|4790
+込:こ:k,んで|4791|1
+語:かた:k,る|2336
+消:しょう:o,息:そく:o|4792
+仕:し:o,入:い:k,れ,先:さき:k|4793
+肝:かん:o,心:じん:or|4794
+話:はな:k,して|4795|1
+苛:いら:j,立:だ:k,つ|4796
+心:しん:o,外:がい:o|4797
+不:ふ:o,況:きょう:o|4798
+材:ざい:o,料:りょう:o|4799
+回:まわ:k,して|2929|1
+引:ひ:k,き,継:つ:k,いだ|4800|2
+写:うつ:k,し,取:と:k,れない|4801|3
+書:しょ:o,式:しき:o|4802
+閉:と:k,じ|2872
+訪:たず:k,ね,歩:ある:k,く|4225
+出:だ:k,された|241|8.2
+冷:さ:k,める|4803
+およそ|4804
+無:む:o,縁:えん:o|4805
+辞:じ:o,した|4806|2
+束:たば:k|4807
+載:の:k,せた|4808|2
+かすか|4809
+程:ほど:k,遠:とお:k,い|4810
+澄:す:k,ませるべき|3968|10.16
+雨:あま:k,宿:やど:k,り|4811
+哲:てつ:o,学:がく:o,者:しゃ:o|4812
+夕:ゆう:k,立:だち:kr|4813
+見:み:k,舞:ま:k,われ|2467|8
+山:さん:o,門:もん:o|4814
+駆:か:k,け,込:こ:k,んだ|4815|2
+先:せん:o,客:きゃく:o|4816
+濡:ぬ:k,れる|4817
+意:い:o|4818
+介:かい:o,さぬ|4819|5
+風:ふ:o,情:ぜい:or|4820
+雨:あま:k,脚:あし:k|4821
+旨:むね:k|4822
+連:れん:o,絡:らく:o|4823
+終:お:k,えた|1086|2
+上:あ:k,がる|4824
+論:ろん:o|4825
+講:こう:o,じて|4826|1
+見:けん:o,解:かい:o|4827
+伺:うかが:k,いたい|1131|6
+冗:じょう:o,談:だん:o,めかして|152|46.1
+存:ぞん:o,外:がい:o|4828
+面:おも:k,持:も:k,ち|4829
+考:かんが:k,え|2817
+申:もう:k,し,上:あ:k,げます|4830|0
+さっぱり|4831
+呆:あっ:ks,気:け:o|4832
+とられる|1263|8
+軒:のき:k,先:さき:k|4833
+雫:しずく:k|4834
+一:ひと:k,つ,二:ふた:k,つ|4835
+数:かぞ:k,え|2956
+愉:ゆ:o,快:かい:o|4836
+見:み:k,切:き:k,り|4837
+つけるべき|32|16
+悩:なや:k,んで|3231|1
+不:ふ:o,意:い:o|4838
+突:つ:k,かれた|4839|8.2
+言:こと:k,葉:ば:kr,どおり|4840
+石:いし:k,畳:だたみ:kr|4841
+湯:ゆ:k,気:げ:or|4842
+立:た:k,ちのぼった|4843|2
+述:の:k,べて|4844|1
+出:だ:k,し|241
+聞:き:k,き|2700
+そびれた|4845|2
+気:き:o,づいて|2343|1
+濡:ぬ:k,れた|4817|2
+石:いし:k,段:だん:o|4846
+おぼしき|4847|40
+凡:ぼん:o,庸:よう:o|4848
+英:えい:o,雄:ゆう:o|4849
+祖:そ:o,国:こく:o|4850
+救:すく:k,った|3394|2
+載:の:k,る|4257
+伝:でん:o,記:き:o|4851
+記:き:o,念:ねん:o,館:かん:o|4852
+膨:ぼう:o,大:だい:o|4853
+非:ひ:o,凡:ぼん:o,さ|4854
+裏:うら:k,付:づ:k,ける|4855
+幼:おさな:k,く|3553
+神:しん:o,童:どう:o|4856
+呼:よ:k,ばれ|440|8
+嵐:あらし:k|4857
+泳:およ:k,ぎ|652
+切:き:k,り|1205
+動:うご:k,かさなかった|2308|3.2
+出:で:k,来:き:k|4858
+逸:いつ:o,話:わ:o|4859
+数:かず:k,々:かず:k|4860
+違:い:o,和:わ:o,感:かん:o|4861
+抱:いだ:k,き|4862
+生:せい:o,家:か:o|4863
+運:はこ:k,ぶ|4864
+名:な:k,乗:の:k,る|4865
+困:こん:o,惑:わく:o|4866
+出:だ:k,すべき|241|16
+代:だい:o,々:だい:o|4867
+言:い:k,い,伝:つた:k,えられて|4868|9.1
+決:けっ:os,戦:せん:o|4869
+宛:あ:k,てられた|3904|9.2
+らしからぬ|f87|5
+震:ふる:k,える|3936
+逃:に:k,げ,帰:かえ:k,って|4870|1
+芋:いも:k|4871
+公:おおやけ:k|4872
+不:ふ:o,興:きょう:o|4873
+頓:とん:o,挫:ざ:o|4874
+否:いな:k,めなかった|2417|3.2
+恐:きょう:o,怖:ふ:o|4875
+知:し:k,らぬ|172|5
+前:まえ:k|4876
+進:すす:k,んだ|1548|2
+できよう|112|43
+全:ぜん:o,文:ぶん:o|4877
+いささか|4878
+脚:きゃく:o,色:しょく:o|4879
+加:くわ:k,える|1522
+掲:かか:k,げた|4880|2
+刊:かん:o,行:こう:o|4881
+倍:ばい:o,増:ぞう:o|4882
+聞:き:k,き,及:およ:k,んで|4883|1
+冠:かん:o,する|4884
+ひっそり|4885
+売:う:k,られて|2002|8.1
+なき|1589
+合:がっ:o,唱:しょう:o,団:だん:o|4886
+団:だん:o,員:いん:o|4887
+楽:がく:o,譜:ふ:o|4888
+視:し:o,線:せん:o|4889
+交:か:k,わす|3985
+手:しゅ:o,話:わ:o|4890
+紡:つむ:k,がれ|4657|8
+旋:せん:o,律:りつ:o|4891
+連:つら:k,なる|4892
+立:た:k,ち,現:あらわ:k,れる|4893
+音:おん:o,楽:がく:o,評:ひょう:o,論:ろん:o,家:か:o|4894
+評:ひょう:o,し,方:かた:k|4895|17
+分:わ:k,からず|1535|5
+途:と:o,方:ほう:o|4896
+暮:く:k,れた|4897|2
+音:おん:o,程:てい:o|4898
+音:ね:k,色:いろ:k|4899
+いかなる|4900
+尺:しゃく:o,度:ど:o|4901
+測:はか:k,れば|4902|7
+第:だい:o,一:いち:o|4903
+半:なか:k,ば|4904
+差:さ:o,しかかった|4905|2
+異:い:o,様:よう:o|4906
+感:かん:o,覚:かく:o|4907
+襲:おそ:k,われた|4908|8.2
+静:せい:o,止:し:o|4909
+刹:せつ:o,那:な:o|4910
+のむ|4471
+休:きゅう:o,符:ふ:o|4911
+疑:うたが:k,い|4912
+恥:は:k,じた|4913|2
+終:しゅう:o,演:えん:o|4914
+客:きゃく:o,席:せき:o|4915
+無:む:o,数:すう:o|4916
+ひらひら|4917
+揺:ゆ:k,れ|957
+見:み:k,まね|4918
+掲:かか:k,げ|4880
+手:て:k,首:くび:k|4919
+返:かえ:k,しながら|540|12
+不:ふ:o,覚:かく:o|4920
+こぼして|4921|1
+載:の:k,せるべき|4922|16
+批:ひ:o,評:ひょう:o|4923
+消:け:k,し|4924
+掛:か:k,け,合:あ:k,った|4925|2
+見:み:k,出:だ:k,し|4926
+寄:よ:k,せられた|3805|9.2
+押:お:k,された|948|8.2
+送:おく:k,り,返:かえ:k,されて|4927|8.1
+権:けん:o,利:り:o|4928
+過:あやま:k,ち|4929
+半:はん:o,永:えい:o,久:きゅう:o|4930
+検:けん:o,索:さく:o|4931
+特:とっ:os,権:けん:o|4932
+なりつつ|53|27
+弁:べん:o,護:ご:o,士:し:o|4933
+扱:あつか:k,う|4934
+求:もと:k,める|3945
+きわまり|4935
+訴:うった:k,え|4936
+若:わか:k,気:げ:or|4937
+絶:た:k,たない|3615|3
+盾:たて:k|4938
+改:かい:o,ざん|4939
+断:だん:o,ずる|4153
+論:ろん:o,者:しゃ:o|4940
+双:そう:o,方:ほう:o|4941
+理:り:o|4942
+安:あん:o,易:い:o|4943
+白:しろ:k,黒:くろ:k|4944
+不:ふ:o,正:せい:o|4945
+告:こく:o,発:はつ:o|4946
+追:お:k,われた|4720|8.2
+裏:うら:k,切:ぎ:k,り,者:もの:k|4947
+罵:ののし:k,る|4948
+打:う:k,ち,込:こ:k,む|4949
+てっきり|4950
+書:か:k,き,加:くわ:k,える|3988
+消:け:k,して|1712|1
+悩:なや:k,む|3231
+独:ひと:k,りぼっち|4951
+法:ほう:o|4952
+請:せい:o,求:きゅう:o|4953
+想:そう:o,定:てい:o|4954
+判:はん:o,例:れい:o|4955
+埋:うず:k,もれて|4956|1
+幾:いく:k|4957
+過:す:k,ごした|1386|2
+及:およ:k,ぶ|1777
+交:こう:o,渉:しょう:o|4958
+短:みじか:k,い|2299
+追:つい:o,記:き:o|4959
+載:の:k,せられる|4808|9
+運:はこ:k,び|4960
+ご,相:そう:o,談:だん:o|4961
+方:かた:k|4962
+下:か:o,記:き:o|4963
+できず|112|5
+削:けず:k,る|1713
+彫:ちょう:o,刻:こく:o,家:か:o|4964
+滅:ほろ:k,び|4965
+歩:あゆ:k,み|4966
+祝:しゅく:o,宴:えん:o|4967
+華:はな:k|4968
+据:す:k,えられた|4121|9.2
+乾:かん:o,杯:ぱい:or|4969
+音:おん:o,頭:ど:or|4970
+失:うしな:k,いかけて|4971|1
+残:のこ:k,らぬ|2069|5
+心:しん:o,血:けつ:o|4972
+注:そそ:k,ぐ|4317
+酔:すい:o,狂:きょう:o|4973
+程:ほど:k|4974
+親:しん:o,族:ぞく:o|4975
+呆:あき:k,れられて|4976|9.1
+零:れい:o,下:か:o|4977
+鑿:のみ:k|4978
+研:と:k,ぐ|4979
+溶:と:k,ける|4068
+捉:とら:k,えて|4980|1
+駆:か:k,け,出:だ:k,し|4981
+長:なが:k,持:も:k,ち|4982
+腐:ふ:o,心:しん:o|4983
+病:びょう:o,床:しょう:o|4984
+彫:ほ:k,って|4985|1
+枕:まくら:k,元:もと:k|4986
+日:ひ:k,差:ざ:or,し|4987
+花:はな:k,びら|4988
+縁:ふち:k|4989
+落:お:k,として|939|1
+一:いっ:os,滴:てき:o,一:いっ:os,滴:てき:o|4990
+いとおしむ|4991
+見:み:k,つめ|3324
+散:ち:k,る|4992
+散:ち:k,って|4992|1
+消:き:k,えゆく|4993
+悟:さと:k,った|4994|2
+溶:と:k,け|4068
+順:じゅん:o|4995
+崩:くず:k,れる|3855
+思:おも:k,い,描:えが:k,いて|4996|1
+入:い:k,れない|823|3
+宴:えん:o|4997
+果:は:k,てた|4998|2
+盆:ぼん:o|4999
+根:ね:k,元:もと:k|5000
+惜:お:k,しげ|2493|37
+咲:さ:k,かせる|628|10
+辺:へん:o,境:きょう:o|5001
+図:と:o,書:しょ:o,係:がかり:k|5002
+南:なん:o,極:きょく:o|5003
+観:かん:o,測:そく:o,隊:たい:o|5004
+同:どう:o,行:こう:o|5005
+正:せい:o,式:しき:o|5006
+肩:かた:k,書:がき:k|5007
+設:せつ:o,営:えい:o|5008
+兼:けん:o|5009
+越:えっ:os,冬:とう:o|5010
+三:さん:o,冊:さつ:o|5011
+百:ひゃく:o,冊:さつ:o|5012
+満:み:k,たない|4028|3
+蔵:ぞう:o,書:しょ:o|5013
+昇:のぼ:k,らぬ|5014|5
+活:かつ:o,字:じ:o|5015
+飢:う:k,えた|5016|2
+隊:たい:o,員:いん:o|5017
+奪:うば:k,い,合:あ:k,う|5018
+頁:ぺーじ:j|5019
+繰:く:k,った|5020|2
+集:しゅう:o,中:ちゅう:o|5021
+冒:ぼう:o,険:けん:o,小:しょう:o,説:せつ:o|5022
+専:せん:o,門:もん:o,書:しょ:o|5023
+千:せん:o,切:ぎ:k,り|5024
+青:あお:k,じそ|5025
+直:ちょく:o,前:ぜん:o|5026
+散:ち:k,らす|5027
+暗:あん:o,唱:しょう:o|5028
+新:しん:o,鮮:せん:o|5029
+望:のぞ:k,むべく|5030|16
+文:ぶん:o,章:しょう:o|5031
+詩:し:o|5032
+勝:まさ:k,る|5033
+帯:お:k,びて|5034|1
+極:きょく:o,夜:や:o|5035
+些:さ:o,細:さい:o|5036
+口:こう:o,論:ろん:o|5037
+隊:たい:o|5038
+険:けん:o,悪:あく:o|5039
+時:じ:o,期:き:o|5040
+権:けん:o,限:げん:o|5041
+交:こう:o,代:たい:o|5042
+朗:ろう:o,読:どく:o|5043
+渋:しぶ:k,々:しぶ:k|5044
+面:めん:o,々:めん:o|5045
+隊:たい:o,長:ちょう:o|5046
+大:おお:k,真面目:まじめ:j|5047
+茶:ちゃ:o,碗:わん:o,蒸:む:k,し|5048
+吹:ふ:k,き,出:だ:k,した|5049|2
+間:かん:o,断:だん:o|5050
+食:しょく:o,堂:どう:o|5051
+温:あたた:k,か|5052
+署:しょ:o,名:めい:o|5053
+刻:きざ:k,みながら|4440|12
+懐:なつ:k,かしく|5054
+思:おも:k,い,起:お:k,こす|5055
+正:せい:o,誤:ご:o,表:ひょう:o|5056
+半:はん:o,生:せい:o|5057
+まとめ|4561
+親:しん:o,類:るい:o,縁:えん:o,者:じゃ:or|5058
+明:あ:k,け,暮:く:k,れた|5059|2
+自:じ:o,伝:でん:o|5060
+せいぜい|5061
+自:じ:o,慢:まん:o,話:ばなし:kr|5062
+羅:ら:o,列:れつ:o|5063
+高:たか:k|5064
+くくって|5065|1
+筋:すじ:k,立:だ:k,て|5066
+聞:き:k,かされた|5067|8.2
+最:さい:o,終:しゅう:o|5068
+挟:はさ:k,み,込:こ:k,まれた|5069|8.2
+釘:くぎ:k,付:づ:k,け|5070
+交:ま:k,じって|5071|1
+似:に:k,つかわしく|5072
+文:もん:o,言:ごん:o|5073
+四:よん:k,十:じゅう:o,二:に:o,頁:ぺーじ:j|5074
+誤:ご:o|5075
+意:い:o,志:し:o|5076
+正:せい:o|5077
+追:お:k,い,出:だ:k,した|5078|2
+七:なな:k,十:じゅう:o,八:はち:o,頁:ぺーじ:j|5079
+面:めん:o|5080
+詫:わ:k,びる|5081
+人:にん:o,間:げん:or,なり|5082
+精:せい:o,一:いっ:os,杯:ぱい:or|5083
+疎:そ:o,遠:えん:o|5084
+帳:ちょう:o,消:け:k,し|5085
+破:やぶ:k,り,捨:す:k,てる|5086
+幾:いく:k,日:にち:o|5087
+悩:なや:k,み|3231
+送:おく:k,り,返:かえ:k,した|4927|2
+また|5088
+意:い:o,地:じ:o|5089
+張:は:k,って|5090|1
+数:すう:o,日:じつ:o,後:ご:o|5091
+ぎこちない|5092
+伊:い:o,能:のう:o|5093
+忠敬:ただたか:j|5094
+足:そく:o,跡:せき:o|5095
+旧:きゅう:o,家:か:o|5096
+蔵:くら:k|5097
+未:み:o,完:かん:o|5098
+海:かい:o,岸:がん:o,線:せん:o|5099
+精:せい:o,緻:ち:o|5100
+きわめて|5101|1
+内:ない:o,陸:りく:o|5102
+一:いっ:os,角:かく:o|5103
+不:ふ:o,自:し:o,然:ぜん:o|5104
+白:しろ:k,く|1934
+形:けい:o,跡:せき:o|5105
+傷:いた:k,み|5106
+見:み:k,受:う:k,けられない|4296|9.3
+当:とう:o,主:しゅ:o|5107
+先:せん:o,祖:ぞ:or|5108
+心:しん:o,酔:すい:o|5109
+独:どく:o,力:りょく:o|5110
+郷:きょう:o,里:り:o|5111
+測:はか:k,り|4902
+農:のう:o,夫:ふ:o|5112
+田:た:k,畑:はた:k|5113
+耕:たがや:k,す|5114
+縄:なわ:k|5115
+杭:くい:k|5116
+覚:おぼえ:k,書:がき:k|5117
+まつわる|5118
+見:み:k,いだされた|5119|8.2
+かの|5120
+測:はか:k,る|4902
+忍:しの:k,びず|5121|5
+子:こ:k,ら|5122
+隠:かく:k,れ,場:ば:k|5123
+なれば|f90|7
+記:しる:k,せば|3337|7
+訪:おとず:k,れ|3629
+通:とお:k,り|5124
+正:せい:o,確:かく:o,さ|5125
+捧:ささ:k,げた|5126|2
+人:にん:o,間:げん:or|5127
+記:しる:k,さぬ|3337|5
+衛:えい:o,星:せい:o|5128
+あらゆる|5129
+写:うつ:k,し,出:だ:k,す|5130
+論:ろん:o,文:ぶん:o|5131
+所:しょ:o,在:ざい:o|5132
+ついに|5133
+書:か:k,き,記:しる:k,す|5134
+査:さ:o,読:どく:o,者:しゃ:o|5135
+画:が:o,竜:りょう:o,点:てん:o,睛:せい:o|5136
+欠:か:k,く|5137
+修:しゅう:o,正:せい:o|5138
+応:おう:o,じかねる|1435|32`,
 // Each sentence, as a list of forms
 sentences: `
 0 1
@@ -11041,10 +16902,2219 @@ kp
 2vz
 2w0
 2w1
-2w2`,
+2w2
+2t7 29 2w3
+52 2l 2t7 7
+2t7 29 2n 2l 2w3 7
+2w3 2l 2w4 29 2t7 7
+52 2l 2w3 29 2w5 7
+2w6 hh 2l 2w4 29 2w7 7
+13u c9 2tj
+52 2l 13u 29 2tj 7 8
+2w8 hw 29 2tj 7 8
+40 2w9
+h7 29 2tj 7 8
+3z hh 2l h7 29 2tj 7
+gf 2wa
+2w4 2l 2wb 7
+qe 1n 30 7 8
+3z 2w4 1n 30 7
+p7 29 vw
+52 2l 2w4 29 p7 7
+52 2l hl 7
+52 2l hj 7
+2w6 qn 29 2wc 7
+ow 29 9g
+hh 2l 2wd 7
+53 2l 9g 7
+9g 2l ow 29 7
+2wd 2l 2w4 29 7
+3n 2t7
+3n 7 8
+3n l5 l6 7
+2t7 7 8
+2t7 l5 l6 7
+53 2l 23t 2we 7
+2w4 29 3c
+52 2l 3c 29 f8 7
+52 2l ow 7
+52 2l 12z 7
+52 2l 3f 7
+2wf 52 2l 13u 7 8
+2w4 7 189 29 2w4 7
+102 29 2n
+2w4 2l 2u 7
+2wg hw 2l 2wh 7
+2wi hw 2l 2wj 7
+h7 2l 23v 7
+do 2l 5z 29 102 7
+2wk
+52 2wk 7
+2m 7 8
+8r 29 2wl 7
+2n 3g 4z hl
+6d hl 2l 13u 29 hl 7 8
+2n 3g 4z 7
+2w8 hw 29 hl l5 l6 7
+2wb hw 29 hl l5 l6 7
+2w6 52 2l h3 29 hl 7
+ou sh
+52 2l sh 7
+sh 2l ou 7
+6d sh 2l cg 7
+91 2wm 2wn 7
+cg sh 2l bc 7
+ch p7
+3f 29 p7 2l ch 7
+2w4 29 p7 2l cg 7
+3f 29 p7 2l p8 7
+2w4 29 p7 2l 2wo 7
+2w4 29 p7 2l 1e5 7
+2wp kq
+82 2l 2wp 7
+xf 2l 2wq 7
+2wr 1n 2wq 7
+91 2wr 2l c7 7
+xf 2l 2ws 7
+10i 2wt
+6d 2wt 2l 10i 7
+2wu 29 2wt 7
+ck 2l x7 7
+xe 2l ch 7
+91 2w4 2l 6d 2wt 3g 5f 7
+2wv 32 2ww
+1ag 1a 3n 3g 2wx 3e
+2wy 2l 24h 3n 7
+2wz 2l 23t 3n 7
+82 2l k3 7
+4m 2wy 1n 2wz 1n 24k 3n 7
+2x0
+6d 2x0 2l 2wp 7
+2wm 2wp 7
+be 2x1
+4m 2x0 2l 2x2 7
+2x3 ff 9r
+6d 9r 2l 2x3 7
+9r 2l 118 7
+2x4 2l ch 7
+2wm 4r 9r 7
+2w6 qn 3g 2t
+4k 2x3 l5 l6 7
+c7 c8
+6d 23u cd 2l c5 7 8
+2x5 7
+6d 23t cd 2l 2x6 7
+c8 7 x 52 13 1j
+or 2x7
+6d 2t7 2l 2wm cg 7
+24b 2l 23u 7
+2rl 2l 2x8 7
+91 2x7 2l 2wm or 7
+116 7 x
+2x9 xw
+52 2l xw 7
+4r 2xa 7 x
+2x9 7 8
+40 2xb 4z 7
+2w6 2wm 2x9 7 xf 13 1j
+2xc 2l 2v
+2xc 3g j
+2xd 29 1af 1a j
+p7 29 vw 1a j
+2v 1a 5l 8
+2wu 2xe 29 1af 1a 5l 2d
+2xf 29 vw 29 2t7
+ch 2xf 3g 5l
+2xf 29 vw 1a 2xg 3g 5l 8
+hl 3g 5l 8
+40 2t7 3g 3e
+2xf 29 1af 1a 1n 2t7 3g 3e
+d4 29 dl
+d4 29 dl 1a wz 3g 5l
+wz 1a q7 3g 5l
+q7 29 t4 1a 2xh 3g 5l
+2xh 29 1af 1a 2xi 3g 3e
+2xi 29 19i 1a cg 3n 3g 3e
+20 as 2l 2v 7 8
+zv 7
+2xj 29 19i 7
+2w6 do 2l as l5 l6 7
+19i 29 a1 7
+2xk 29 vw
+2xk 29 vw 1a 2xl 3g 5l
+2xm 1n 5l
+11r 3g 5l 8
+11r 2l j
+91 qn 29 2cn 1a 2xn 3g 5l
+oy 29 1ce
+2w4 29 oy 1a 1ce 3g 5l
+1ce 2l 2xo 29 2xp 1a 5l
+2wm cg 1ce 7
+hl 2l 12l 5l
+9f 29 2xa 1n t
+2x4 29 k0
+2x4 29 k0 1a li 3g 5l
+li 29 1af 1a zn 3g 5l
+1e5 1a 1e4 3g 3e
+2wm fl 7
+2w6 2x4 1a ch 2xq 3g 3e
+2xr
+a1 29 dl 1a 12z 3g 3e
+2xr 2l 2v 7 8
+eh 29 vw 1a 1n j
+12z 29 2xs 29 vw 1a 5l
+cg 2xt
+do 1a 2xu 3g 3e
+2xv 2l 2v 7 8
+2xv 2l 2xd 29 1af 1a 3e
+2xw 2l 25b 29 t4 1a 3e
+do 2l 100 29 9r 7
+r6 2wc 7
+km 29 9k
+2xi 29 9k 2l km 29 d7 1a 5l
+9k 29 dl 1a 10i 2xx 3g 5l
+2xx 29 vw 1a xf 2l j
+zh 3g 12l 5l
+2xx 2l 4m 2xi 29 2xy 7
+2t3 3g 5f
+2w4 2l 2xz 3g 5f 7
+sh 3g 5f 7
+11n 1n 5f 7
+91 2t3 3g ki 5f 7
+100 1n 2t3 3g ki 5f 7 14q 7
+3n 3g 4r 7 8
+3n 32 2t7 32 2p 3g 5f 7 8
+1r5 2l 2t7 3g 5f 7
+ow 2l ra 3g 5f 7
+ow 29 5f ff ra 2l 2y0 7
+9g 32 rs
+9g 3g 5f 7 8
+40 np 5f l5 l6 7
+rs 2l h 7 8
+rs 2l 7x 7
+2wf rs 13 2i
+5f ff ck
+2w4 29 5f ff ck 2l s1 7
+2w4 29 2w7 2l 23u 7
+2w4 29 2tj 1n 23u 7
+2wa 29 5f ff ck 2l 2y1 7
+2wa 2l 6v 11n 13 c2
+m2 3g 5f
+2w4 2l m2 3g 5f 7
+m2 2l 2x3 7
+11v 2l 6a c2
+2t7 1n m2 3g 5f 7
+2t7 2l 6v 3g m2 7
+2y2
+qn 2l 2y2 3g 5f l5 l6 7
+2y3 2l 2y4 7
+2y5 1n 2y4 7
+91 6d 11r 2l 5f 7
+2ak 2l 2y3 29 11r 7
+k3 29 xe
+r6 k3 3g 5f l5 l6 7
+91 2w4 2l k3 3g 5f 7
+k3 29 xe 2l 2y6 7
+1g2 29 kq 2l hl 13 6g
+2x2 2wd 1n ws
+ad
+3f 2l ad 3g 7x 7
+6v 11y 13 2y7
+np 6o l5 l6 7
+91 2wm 6s 7
+19i 29 3n 1n 2y8
+59 5a 3g 5f
+59 5a 3g 5f 7 8
+2y6 5a 3g 5f 7
+2y9 5a 1n 5f 7
+9o 3g 6o ff 5a 2l h 7 8
+2ya 29 cd
+ou cd 3g 5l
+23u cd 1n 5l
+2p 3g 5f 7 8
+2w4 2l 2yb 5f 7
+91 166 2l np j
+2wf ou cd 13 1j
+2w4 29 11c
+8k r9 1a 2yc
+2yd 13 2ye
+138 a1 13 267 4r jy 7
+ow 29 11c
+ow 2l 2yf 1a 2yc
+k0 2l 4j 24e 7
+ow 2l 9g 13 ws
+12r 13 6g
+3h 29 2x3 ff 5y 3g 5f 7
+e7 c hl 13 la
+6v e7 1a 2yg
+e7 c hl 13 6g
+2wm 2yh hl 7
+2w4 29 2yi 2l 1g9 7
+2w6 do 2l km 7
+sa 29 ad
+sa 2yj 13 t
+ad 13 2yk
+2yl 1a aa
+287 13 23x
+2ym 1a 2yn 4 5
+2t7 29 2yo
+2t7 2l 11v 13 c2
+13c 2yp
+2yq 13 c2
+sa 25n
+2w4 2l 2yr
+m0 29 2ys
+m0 1a 2ys 13 t
+2x4 13 267
+10i hl 13 2yt
+91 6d hl 2l 2yh 7
+2w4 2l 8y hl 13 6g
+12z 29 gg
+12z 2l 6v 2xi 1a gg 13 t
+jy 29 167 13 t
+2yu 29 167 1n t
+9 9 2d
+2x8 gg 7 91 na 7
+11o o6
+2w4 2l ln 11o 1a 93
+2xm 32 9f 13 134
+2yv 2l 27w
+91 2yv 2l c8 7
+2yv 13 si 134
+wz 29 11c
+8k wz 13 23y
+b2 2wu 1a 23p
+2wu 1n 0 32 6h
+2n 2l nl 91 2wa 7
+100 29 2yw
+100 2l 2yx 7
+6v 2yw 13 t
+zh 1a xf 13 2yy
+3n 1a 2yu 13 28r
+138 2w4 29 2yz 13 c2
+km 1a 93
+82 2l km 1a 93
+dw c 93
+2wa 1n mi
+d4 c 2z0 13 134
+2w6 km 3g qp
+11m r8
+qn 2l 11m 1a 93
+2w7 13 2z1
+2z2 13 2z3
+p7 2l 2z4 1a 5l
+2xi 29 9k r8
+m2 1a 2xi 29 9k 1a 93
+e7 c 8y 2z5
+zh 13 134
+2xi 2l 11r 13 rg
+2w4 2l 11v 13 lx
+h3 1a 93
+hl 13 2z6 2z7
+1ag 1a 8j
+2xd 29 1af 1a 8q 29 hl 3g 2z8 5l
+82 2q 6v 6g
+sa 29 d8
+sa d8 1a 93
+pc 29 vw 2l pg 7
+2x2 2z9 13 134
+6a dq 8j
+li 29 1af 29 pc
+2za 2l li 1a 2zb
+2zc 23y
+iw 3g 2zd 7
+li 29 1af 1a cg pc 3g 5l
+do 29 2ze 2l 2zf c ki bc 7
+82 3f 3g 2zf 1a 8j
+2za 2l e8 1a 93
+5a 3g 12l 3e
+3f 2l 2v 7 8
+2w6 ch 2z2 29 5a 3g 2xs 13 2zg 2g 3f 7
+eg
+2w4 2l eg c 9j 1a 93
+1km 29 19i 13 25n
+kh 2l zh 3g fl 7
+kl 2l jz 7
+kp 2l e7 c 93
+kx 1a ao
+m0 kx 1a ug 8
+4r 7 x ao
+2xg 13 23w 8
+2zh kx 2l h 7 8
+2wf m2 1a we 1a ao
+dc 7 8 df 7 8
+su 1a 93
+du 13 23w
+dc 1a 93 df 1a 93
+53 y d4 29 dl 7
+20 su 2l 2v 7 8
+2zi a1
+a1 3g ey
+2zj ey
+67 68 2zj ey
+a1 1a cg 2zk 3g 5l 2zl
+2zm 2zn
+hj 3g 4z
+2n 13 23x
+91 hj 3g j
+19i 29 5a 1a 2yk
+20 hj 3g 5l 8
+3z 2i 2y6 5a 7
+24h 11r
+11r 13 rg
+2xm 32 2zo 13 ru
+tg 2x1
+2w6 11r 3g 24h 7
+2zp 67 68 rg
+63 29 aw
+6d aw 2l 5z 7
+6e 3g 2zq
+20 j
+2wf f8 13 23w 178 13 1j
+2zr 9x
+9x 3g 2zs
+9r 2l 24e 7
+2w4 2l 2zt 29 2zu 13 5c
+19i 29 9k 1n 24e 7 oy 1n 24e 7
+91 2zv 3g 2wm fl 7
+cg 2w7
+6d 2w7 2l 116 7
+91 2zw cg 7
+ch c9 2l 5l 8
+3z 3w 7
+2zx 7 52 13 134
+26r 1e4
+2w4 29 1e4 2l 14d
+6v 2 32 6h
+1e4 2l 2xg 1n 2zy
+82 2w4 2l q 32 181
+1e4 3g 2zz 32 181
+166 3g 1g5
+9f 13 2ya 134
+300 7
+301 29 vw 1a 302 5l
+166 3g 303
+304 1j 305 7 2f9 2l 100 1a 28o
+306
+2w4 2l 307
+xf 3g 2zh 7
+2wa 2l 2w4 29 2xs 13 308
+iw 13 309
+2w6 2wa 29 2xs 3g j 2w4 2l 3h c 25k 2g
+5z 29 i5
+5z c i5 13 23x
+30a 7
+2 9 7 8
+da 29 30b 3g 30c
+2x8 i5 1n 4r i5 7 30d
+30e 29 md
+82 30e 1a 2wa 1a 23p
+4m 30f 7
+30g 1a 9k 13 fp
+30e 7 2wa 3g 13z
+2w6 md 2l 2zp 29 30e 7
+30h 1a 30i 3g 20m 5l
+2w4 2l 2ya c2
+3f 2l si c2
+4m 5k 5l 8
+304 7 3n 3g ch 2cn 13 2f 2g
+36 2l 37
+22y 22n 7
+2w4 1n 30j 7
+85 7 8
+22y 22m 7 2w4 3g 2yo 24w 7 x
+30k
+2wa 29 30k 13 23x
+30l 20f 20h 20h
+20 67 68 2j t
+2wa 2l 6a 6h
+13c 2wa 2l 30m 2w4 3g gg t
+2x6 29 aj
+2w4 2l 2x6 k7 2g
+sh 2l b6 30n 7
+2ya 134 302 7
+zh 2l 30o 7
+sh 32 zh 13 134 301 2l 1e5 7
+f6
+84 2l 5z 29 102 3g 5l
+ux 2l 30p 13 t
+g4 2l 2wa 32 2yu 13 c2
+m0 2l 2xg 1n hn
+m0 3g ki 30q 7 2t7 3g 3e t0
+11c 29 dw
+dw 2l wa 2ks 1a mi
+4m wa dr 7
+2w4 2l 25n
+wa 30r 1a d4 1a 3e
+82 2l m2 7 dw 2l 30s 7
+30t 29 ra
+1ag 1a ra 3g 30t 3e
+1en 20n 3z 30t 7
+82 29 11c xf 3g 2f2 7
+30u 2wx 7
+2t7 3g 30v 29 1l7 c xf 13 j5 2g 30w 29 ra 2l 30x 29 2xp 1a 30y
+2xi 2l 30z
+2xi 30z 7 8
+2xi 2l 30m 310 2d
+12z 2l 311 7
+12z 1n 30m 2w4 2l 312 2d
+2w4 2l 313 7 314 2l 30a 7
+kp 29 1gt
+315 1a u1 1a 93
+fo c 2zc 7
+316 317
+zn 29 vw c 2u4 1a aa
+82 2l 1hl 7 8b 318 7
+8f 29 k3
+2w4 2l 2tj 13 k7 au 1e
+o0 5a 3g 2tj 13 131
+82 2l 4r jy 7
+2w4 2l 2tj 13 21l k7 dq 2g 13u 4f 29 jc 1a
+dw c 319
+8f dw c 319
+2wm 31a vm
+2w4 29 d4 2l 10b
+91 2x4 29 k0 1a km 3g 5e
+2wm fl 1e
+1c8 29 2y0
+8q 1c8 2y0 13 9e
+31b 1a 2xm 29 2y0 13 9e
+da 1a 31c 13 9e
+31d 29 b3 1n 9e hh 2l 31e 1e
+31f 31g
+31g 13 304 a6
+d4 c 31h j 1e
+wz c 31i j 1e
+cg q7 29 1af 1a 31g 3g 5e
+q7 3g 2xs 13 2zg vm
+2wa 29 pq
+8f 2l 2w4 29 36 1e
+2wa 3g hl 13 131
+2w4 2l lg hl 13 4k k7 2g
+91 2zy 1e
+hl 29 vw 1a 2wa 29 130 3g 5e
+ch xe
+8f 29 sa ch xe 3g u
+2w4 2l 31j
+31k 1a 8s
+31l 3g 1fj vm
+2t7 2l 2w4 l5 l6 7 32 5u 97 13 2f vm
+31m 29 kq
+8f 2l 6d 11m 29 31m 29 kq 1e
+r6 c f8 13 31n
+h7 2l 60 31o
+2w4 2l 31p 1e
+1ag 1a yr 12l 31o
+zn 29 11c
+11c oy 3g 31q 7
+zn 1e
+11m 2l 8h 1e
+2w4 32 qn 2l 31r 13 12t
+31s 31r 2l n0 1w 91 4j 31t vm
+ow 29 xw
+8f ow 3g xw 13 12t
+ow 2l 9o 13 np hn
+31k 2l 14q 1e
+91 xw 2l 2wm bd 7
+ow 2l 31u 7 qt 82 1n xw 7
+10i 130
+2wu 29 hl 29 vw 1a 130 3g 5e
+2xi 29 130 1e
+2zp d4 c 31v 2g
+2wu 2l d4 1a 8s
+31w 8w 29 xm 7
+2x4 13 a0 1z
+6d 9r 2l jz 7
+2w4 2l 2x4 13 31x
+2wq k9 3g no
+20 2x4 13 31y 1z
+pc 29 5a 3g 5z c vy
+2wm 31z 7
+20 6a 6b 1z
+pc 29 5a 2l 6a 181 2we 320
+321 3z 2j t
+f8 13 322 1z
+2x 323 29 dl 1a 3m 29 5a 3g 3e
+3z 4r 7 2d 1en 20n
+2w4 2l f8 13 ij
+2w4 29 324 29 f8 1e 67 68 325
+do 1a 326 1n 4r 7 8
+dw c 2w4 2l 326 2g
+2xi 3g 2t
+2i 326 1z
+1m 91 da 29 d4 o6 327
+2xi 2l 2w4 1a 2th 13 131
+2x3 16 2f 1z
+h3 c 2wa 32 243
+2za 2l 21b 1a 6c 243
+2y9 5q 13 1vy 2wa 2l ch mz c 328
+xf 13 1j
+10c 1a cg 329 3g 3e
+32a 1j
+pc 29 5a 2l xf 13 k7 ku
+329 2l xf 13 zh 1a 1co
+zh 3g xf 13 1j 32 181
+12z 29 ak 2l 2wm p8 7
+1r5 2l ch 2we 13 32b
+2w4 2l cg 2we 13 32b
+qn 2l 12z 29 2xs 13 32b
+163 7 gf 30 3g 3h o6 3e
+gf 30 29 2z0 2l ch 7
+52 bc 7 2d bs 1z
+2zp 1n bx 1a c2
+f8 29 4z pc
+6d pc 29 aw 1a 2l f8 3g j
+82 2l ra 7
+2wf hh 13 1j
+2wm bd 7 32c
+y 1t 1z
+82 2l ty 29 31m 29 kq 7
+32d 29 2xi 3g 32e 13 131
+3z y mi
+e7 29 2x4 2q 2a0 2xs 13 32f
+1g2 29 kq 29 we
+8f d4 29 d7 c k3 3g 32f
+2w4 2l 2tj 3g 32g bj cg we 1a no
+pc 29 vw 1a 2l 2wu 3g 3h 30y
+2wu 2l 9z 29 d7 c 10i hl 13 12s vm
+2w4 2l b7 32h 13 27i k3 29 xe 13 31h
+32i k3 3g 32j
+91 2w4 2l 67 12b 32h 13 2hy
+19i 29 5a
+2i4 19i 29 9r 1a gf 5a 3g 2t
+32k l0 29 xe 3g 2jv
+31b 2l 107 32 2iu
+91 ks lg ad 3g 5f 16 1w
+8f 29 sa 2l 2wm he 1e
+2w4 2l 2a1 1em 1e
+82 a1 29 dl c 1zw bj y 11z 1z 32 181
+12z 29 36
+2zp 2l 12z 29 36 7
+2w4 2l 11r 13 32l 7 eo 1yp 3g 30c
+ig c 1yp 13 lf
+13c 11o c bk 32 2t3 13 p0
+sa 12z 3g 170 2q he 16 12t
+11r 2l 60 n0 1w eo 4r 32m 3g u
+11c 12z 2l sa 29 31k 2l 2wm 4r 32m qy 2d 32 328
+1c8 29 32n
+82 2q 2xo c 32n 13 t
+11c 2yf 1a 26v 9v
+32o 2l ch mz c 32p 2f 1z 32 181
+2w4 2l 32q bj mz 3g 32r 7
+31b 29 32s 2l cg 32t 1e
+32t 2l ch mz c 0 1 32 181
+2w4 1n ch mz c 32p u
+d4 29 2t7
+2w4 29 d4 1a 2l 2t7 3g 3e
+2n 2l 32u 7
+8k 2xh 29 1af 1a ee 5a 13 ac 2g
+vh 1a nw 5a 2l r6 60 32v
+8q 32u 3g 13z 1e
+r6 2xh 13 ac 7d u
+82 32u 2l 32w ku cg 2t7 13 21y 32x
+2zf 29 gg
+5z c gg 13 lc c9 2l 6q 7
+82 10c 1a gg 13 u
+32y 5q 13 21b 1a 6c 32z 1bd u
+2zp 29 r9 1a 3m c 2j t
+pc 29 5a 2l 20 2zp 2l 8h 7 32 181
+lg hf 2l 21b 1a 6c 330 1e
+2w4 2l 60 331 2wf 2jm 32 181 5t
+332
+22x 29 31b 2wa 32 wz c 332 13 u
+r6 c xv 11t b4 13 k7 333
+kj 29 t4 1a ee 32e 13 9e
+k9 3g 334 ni zh 3g zn 29 17v 16 h2
+2w4 29 2wd 29 vw 1a 1n zh 3g 304 no
+2wa 2l 4r 5q 3g uf 2d 32 181
+2w4 2l lg 2wd 13 6a j3
+1bt
+8f dw 29 vw 1a p7 13 gx
+p7 29 vw 1a 2l gw 32 na ff 130 3g 5e
+d4 29 5a 1a 24h p7 7 32 181
+d4 29 5a 2l s7 13 dv 179
+dt 1a 2l 24h p7 3g 20r 1n 5e
+2w4 29 p7 1a 2l ou 335 3g gu 2g
+ds 1a 336 12z 3g 1a3 335 7
+337
+30j 1a oy c 338 3g 5e
+2w4 2l 3r 339 13 33a
+1si c9 3g gz bj 6a 33b
+33c 13 bs 33d 1n ij
+sa 33e 1a 33f 3g 33g
+1e5 3g 110 fs r6 3g 33h 32 181
+33f 3g zc 11 1n 4j 1e5 13 ac vm
+1r5 29 9r
+1r5 29 9r 1a 2l bm 2l mn
+a1 1a z5 oi 32 6c 16o
+1r5 2l 6v 9r c 2xg 13 2f ca c9 kg 8
+1on kq a1 3g 60 cz vm
+2w4 2l vw 13 ac gq
+1r5 2l cg 33i o6 33j 13 33k vm
+kp 2w4 29 36 1a lg 33j 13 pr
+h3 29 ec
+2w4 2l ln m0 1a h3 c 62 t
+12p 9z 29 1uo 29 ec 1a 33l
+dl 29 ec 1a 2l 12p b2 2vy 29 5a 3g 3e
+2za 2l 27l 5q 3g j
+82 2w4 2l wg 13 gx
+7o ca ni lg 5a 3g wg 13 2f9 1a 1ak 131
+10 2l 2w4 3g 2yv 13 2f9 28o
+gf a7
+8q c7 a7 13 p0
+2wm fl ff a7 ff bj k0 c 33m 7
+6v 9r 29 vw c 33n 33o 13 23w
+2wa 2l a7 2l 1si jc 29 b3 9i 2d 32 181
+82 lg a7 c km 89 33b
+a7 2l 33p c 33q gq
+91 4m 29 ah 3g 5f 7
+11v 29 xe
+2w4 2l 11c 31k 29 xe c 13l
+33r 12z 3g rm 13 1ak 2g
+33s ow 3g bk 13 33t 2g
+pk 29 kh 2q 2w4 2l 2x c 3h c 2w 2g
+11c 29 9r 2l 2wm he 7
+qt y5 c 33u 13 33v 158
+33r 4r 11c 29 xe 7
+2af 13 33w
+o0 oy o6 d5 1a 33x
+jo c su 1a 8u 7 32 181
+33y hw 2l du 13 dv 179
+d9 n 33z 29 db 13 dc 1a dd 1z
+2w4 2l 33z 29 db 13 dc 1a 340
+dt 1a 2l su c 2l 2gs 4c 42 ff 341 3g 5e
+ib 1a 2yq 13 nx 5q 1a u
+3n 29 an
+1ag 29 3n 2l an 3g 7x 7
+342 32 nh cb o6 a1 29 dl 1a 25n
+qt 3c 2l an 32 2zy
+53 1a nw 32 6h
+91 8q 2q 3n 2l 53 1n 343
+4m 2za 2l 63 c 344 32 69 2g
+ge 3n 2l 63 3g 6o 16 ok kg
+cg pc 29 bk
+9k 29 d7 1a 2xi 29 cg pc 3g 5l
+bk 2l 11o 10t 60 c7 7
+91 2xi 2l 12p 304 1gj 16p 345
+346 2l vc kg 32 6h
+8q 2xi 2l iq c pc 13 26c
+2w4 2l bk 29 347 13 17c k7 333
+2xi 2l 304 p2 x 32 328
+gy 29 dl 29 kq
+2zp 2l na ff gy 3g 5l
+2w4 2l 348 89 62 lc u2 1e
+91 xa 29 1af 3g 2wm 349 7
+25r xa 13 34a
+da 1a 25a 1n 34a
+34b 1a fs 9r 2l 2wm 118 16 1w
+gy 29 62 2l 4j 2if au
+2ya 29 k6
+ow 2l 12p k6 13 21l k7 2g
+21k 2l y5 29 21k 2l 54 4f 29 32 6h
+2w4 2l 60 xd 9i 32 17t vm
+82 d4 c 18a 16 k3 3g 34c
+ow 2l o0 30 1a k6 13 34d
+2d3 1n 4r 2d da 29 5a 1a hk x
+lg k6 2l 4m 2v 13 dq ca kg 8
+34e
+8q 2q 34e 1a 1o1 2g
+8f 2l 34f 13 12t
+h7 29 34f 2l b2 34g o6 2wm 118 1e
+2w4 29 34f 2l 34h 34i u
+20 25y o6 32 181
+h7 2l 2w4 29 34f 13 bs 1fp 2l b2 7 2d 32 181
+z9 1a 34f 29 34j 13 12l p0
+sa 29 gg
+sa 34k 1a 2ky 2q gg 3g 5e
+ab 3g 2zr nv 32 181
+2w4 2l gg c w7 u
+ou 154 13 34l 1z da 1a 23u 154 7
+2ky 2l 2w6 1l9 1m 32 181
+13c 8y 243
+2ky 29 ab 2l 1p 1a f2 wn c9 kg 8
+kp 29 34m
+kp 29 sa 9j 3g 14w k0 1a 13d
+2wm 34n 2xs 3g 34o 7
+d5 29 1uo 1a pg 34m 3g 5e
+b7 34p 2x0 13 p0
+ds 1a 34q 60 29 164 34r c k7 vm
+34m 2l 1m 1o 32 181
+lg kq ki 2y6 mz 1e
+op 3g c7 q7
+34s 29 zg 1a ch q7 3g 5e
+2w4 3g 34t 29 kw q7 2l 2wm 15t 34u
+34v q7 29 dl c f8 13 34w
+8f 34x 1a 11m r8 8s
+q7 2l 1cq 10t 34y 7
+h7 2l q7 2l 2ep 1w 2d qe 1n 2ep 1w 32 181
+2za 2l 67 68 f8 13 34w
+5z 29 p5
+lk c 5z 29 p5 13 34z 7
+6v b2 p5 13 350 w5 13 351 2g
+p5 2l 10p bj c6 2l 2zq
+2wa 1a 5v 13 31h
+52 2l ra 29 p5 9i 2d 32 2wa 2l 181
+2w4 2l 71 352 29 p5 9i 32 17t vm
+10 2wm 71 mz o6 ra 29 p5 13 353
+354 29 5y
+2zf c 2l 1gj 29 5a 3g 6v 354 1a aa
+2wa 29 9k 1a 355 kw 356 1a 2i 32 1c4
+2w4 2l 1j1 13 9q 357 1a no
+2wm 2hz 49 u
+91 358 1a 2l 2wm 1yt 3g 1l 7
+z7 kw 357 13 c6 359 gq
+da 1a z5 2wa 29 zf 2l he 16 328
+c7 1s8
+2w4 2l c7 1s8 3g 6t 7
+91 2wa 3g 2x 323 1a 8u 32 181
+2xj 29 vw c 2w4 2l 35a 24b 13 35b vm
+u9 2d 24b 13 a0 32 2wa 3g 181
+oy 29 35c 2l 2zv 29 17v 1e
+2w4 2l 2m1 7f 5q 13 gx
+13c 35d 3g 35e 29 143 13 35f
+ra 29 2n
+35g 29 35h 1a 6e 3g 12l 6c 16o
+c6 ra 29 2n 7
+2w4 2l 304 1n 25w 1e
+pc 29 5a 3g 304 ht mq 179
+52 2l 35i 52 2l 35j 52 2l 35k 7
+2w4 2l 35h 13 ac 35k 13 1j 32 181
+6e 13 35l ni bc 5q 3g 5l
+8h 29 kq 29 1gt
+m0 2l 11c af z2 1sg u2 1e
+35m 9t 13 2f aj 1a nw u2 1e
+91 35n 67 2ym 1e
+k0 2l k3 o6 1sg 5q 3g jr
+9t 1n jr
+2w4 2l 35o 1a 32w 11i hl 13 lf
+1gt 10t 2a0 4r 8h 1e
+35p 29 ap
+35p 1a 23t ap 3g 3e
+12p zh 29 164 c wm ca bj 66 1b9
+1on kq 2vx 29 5a 3g 23t zh 13 129 1a 2t
+sn 35q 23t zh 13 1j
+pc 29 5a 3g ky ni hh 2l ap 1e
+ap 2l 24b 13 a0 35r 32 181
+2vx 29 5a 2l 35s ou zh 13 p0
+ki 5f ff ec
+e7 29 ki 1e8 29 ec 3g 5f 7
+dt 2q r6 29 in 3g qp
+wm ca 5a hl 13 12s ca 5a k0 13 ac ca 5a 3g 3e
+8k b2 35t 3g dl 1a 33l
+82 p3 2l 1e8 13 35u 0 1 32 181
+2w4 29 5q 13 5o wn c9 7
+2zp 2l 2w4 3g ib 1a 32p t
+iq 29 kq
+11c in 3g 1w8 ip 3g 5e
+vh 1a gg 13 2f 26c
+j2 13 j5 xf 13 12l j5 1dt
+35v a1 29 dl 1a cp 3g 5e
+vw 1a 2l 2x0 32 10o 32 35w 3g bm vm
+af 9 16 fs x 32 21b 1a 6c 35x 2n 2l j 1e
+91 2zk 13 35y 54 4f 343
+ap 32 12r
+ow 2l 8k 12r 13 6g
+12r 13 35z ni ds 1a ap 3g mi
+138 12s ca qm 1a 33l
+ow 2l 2xg 1n my ap 29 360 13 6g
+8f ow 2l 361 c 12r 13 lf
+ap 2l 60 331 361 29 1af 1a 17y
+362 3g 363 ow 2l 328
+qn 29 5n
+qn 2l 364 o6 6v 12l 5n 13 t
+55 1e5 2l 23u nv
+55 ra 2l xu nv
+12z 2l 365 eo ow 2l 366 1a 350 32 6h
+82 qn 2l ow 1a 31h
+55 zf 2l 12p 366 1a 350 32 nh nv
+ow 2l or 164 331 366 1a 350 32 181
+367 29 11c
+8r 29 10i 367 1a 2gy
+9r 1a 2l 25b 3g j 1e
+sa pc 29 5a 3g 35o 13 368 179
+369 29 32m 3g 2f el 1a 36a 1w
+11c zg c 1e4 3g 2s2 vm
+11v 2l ra 32 9m 32 33u 1e
+9k 1a yr 2q 2w4 2l 25b 13 9z 29 1uo 1a 36b
+eg 29 1bd
+1py 2l 36c 1a fs eg 29 1bd 13 158
+2w4 2l 1e8 13 k7 bx 1a 10y
+zf 36d
+36d 2d
+36e 1n 36f 36g 3g 15v 1w
+zf 36d 32 1py 2l 31h
+2w4 2l 4k k7 au 1e 36d 2d 32 1fz 2q 36h
+36i
+10i h3 c hl 13 36j
+hl 29 1e8 1a 10i cn 3g bm vm
+cn 1a 2l 28z 5a 29 2n 3g 6c 16o
+ki 1af 29 2n 2l 2jb 29 2n 1e
+36k 29 36l 1a mj vm
+2w4 2l ki t4 1a y5 29 2n 13 1vy
+b2 hl 13 36m 1a 12s 2g
+m2 29 wz
+m2 29 wz 1a 2l 1u ff 5a 3g 3e
+36n 2l l2 13 2f 2g
+18p 3m 2l 36o c 2wr 13 bs 2g
+2wu lr 2l 36p 13 2f 2g
+2fx l2 2w5 3g 36p 29 2l0 29 1af 1a h2
+2wu 2l 36q 13 ac 2w6 2w4 29 36r 9i 32 181
+r6 ch mz c 328
+10i 11y
+1ag 1a 10i 11y 3g 5l
+12z 3g 329 29 kw 6v 11z vm
+4m 2l 1af 1a f8 11t zh 3g 2bu 16o
+8f ch jk 3g 5e
+f8 32 28e 13 t4 1a 2bu 2q 12z 2l 11y 13 31x
+4j xe 3g 36s 18l 32 69 60 36t
+324 2l 2ad 29 yu 13 6x vm
+ou 36u
+2w4 2l 1ww 36v 29 2wa 1a 130 13 23x
+i5 29 ah 3g 10p 7 eo 130 3g 5f 7
+fl ff 36w 13 11a ou 36u 1a ru
+130 2l 36x 2z5
+qt 82 2l k1 7 32 6c 1n of kq 2l 10m 4f 1n 4g
+8f 2wa 2q i8 3g 2t
+3w 1n k1 7 36x 8w 2l 32 6c 35x
+36y 29 ic
+2w4 29 2yq 2l 12p 36z 7
+b2 102 29 370 hw 2l 12p 32e 7
+4r oi 32 2w4 2l 17t vm
+1on kq 370 hw 3g ic hn 8 32 181
+370 hw 1n 36z 3g 4r oi 32 17t wn 42 7
+371 29 32e 2l 2wm 372 7
+91 ln g4 1a ic lc 5q 1a u
+35v 29 ck
+9j 29 z9 1a dh 29 1af c 373
+1e5 3g 374 2wm fl qy t0 7
+19i 1a eg 29 375 1n th vm
+2za 2l 2xg 1n my 1e5 13 ij
+ks 137 fs 376 1w
+zc x 32 375 3g 181
+2zp 1n uf 2d 32 2w4 2l 181
+ch du
+9r 29 1ze 1a ch 2zf 29 du 13 377
+5r qm 1a ou 378 13 2bk
+2x 8r ql 1a 378 3g 5l
+2wa 3g 1t du 13 ij
+2w4 29 oy 1a 1n 378 13 14 32 cg oy 13 379
+91 4j n wr 2d
+ge nw kg 32 2wa 2l 328
+11c 29 37a
+r5 36n 2l 11c 37b 1a wz 1a 37c
+37d 29 ad 13 350 37e 13 lc jc 7
+2w4 1n 68 n 1dx
+1j1 13 dc 1a 37f df 1a 37f 2ep 37g 13 37h
+n9 9i 32 17t vm eo 74
+19i 29 37i 29 2xi 2l 247 12i au 1e
+6v 7 2d 6v 32 69 cn 1a 37j 13 37k 179
+a0 2l 19g 24f
+2jb 29 9k 1a cg q7 29 24f 3g 5e
+a0 2l 19g 2d 32 2jb 2l 12p 181
+329 29 2w4 2l 166 3g bm ca 32 17t vm
+1hm 1a fs 2jb 1a 4k a0 1n 4r 32 31h
+2jb 2l 35s 24f 13 131
+vw 1a 2l 2w4 3g 329 29 kw 1a 37l ll 3g 5e
+37m 3g 37n 37o 32 17t x 32 2jb 2l 181
+37p 37q
+kl 2l jz bj np 14b 7
+191 kq 2ky 2l 37r 13 17c 179
+37s 24p 37p 37q 7
+37t 13 1ak xf 32 bx 1a 37q 13 37u 5q 1n 5l
+37v zb 37q 13 37w c 37x c9 7
+2w4 2l 25y o6 247 37y 1e
+2ky 2l 12p 2w4 29 dl 1a 37z 380 359 179
+2b1 29 1bz
+2b1 29 233 1a 9r c cg xe 3g u
+9x 13 2s7 ni ch 1bz 3g 1ze 1a 30y
+2w4 2l 381 382 1e
+1bz 1n 383 1e
+4e 1bz 1n 2w4 3g 384 c9 kg
+2w4 2l he 16 9z 13 31x
+1bz 2l 1m 32 nh 17v 16 6a gh 333
+2n 29 6e
+5z c 2l 385 c 23x
+2wa 3g 2w4 29 2n 13 6e c 6c 179
+386 32 387 29 2ya 7
+388 w5 32 5u 5v 9i 2d 32 181
+2w4 2l 389 1n 25y 9i 18q w5 1n 4j 2f2 7
+91 lg 21b 13 xa 29 dl 1a 377
+e7 29 38a
+2w4 29 oy 29 e7 29 38a hw 2l 2wm oo 7
+38b 3g 38c 89 e7 13 38d
+jd zb 5a 3g w1 ni 60 rq
+qt e7 2l 12p 238 mf
+91 1oh 5a 2l 13z
+r6 68 2l 4p 17e 5q 3g uf t0 7
+oy 29 5a 2l 238 i9 9k 13 fp
+h7 29 hi
+82 h7 3g 38e 1a 6e 13 1vy
+3h 29 30 3g 2xs 13 38f
+h7 t9 3g 21k 1g5 32 57
+125 2l he 16 1w
+h7 2l 6e 13 ac 1p 9i 1m 32 181
+138 2w4 1n 6v 62 2f 2g 32 328
+lg kq 2q r6 38g 5q 3g y7 pw 1w
+38h
+38i 29 sa 3c c 1uo 13 c2
+or 1uo 2l 283 38j 32 5u 5v 7
+34b 3g 38k ok ni 38l 29 38m 3g 2jv
+38m 2l 38n 38o
+2w4 2l 38p vm eo 38q c wm gq
+11c 9h ni gf 38r 1e
+pk 2l c6 38s 32 57
+38t 29 38u
+2w4 2l 5z 29 287 13 6c 2g
+38v 2l ho 29 38w 1e
+38x 2l 38y 7 hh cb 1e
+82 38t 29 38u 13 1vy
+6e 1n 1mr 30b 1n 283 1w
+38v 13 12s 60 38z 31u 7
+2zp gf 2lz 13 129 1a 93
+2fy 390
+2xk 1a 16p 28m 390 3g 11c 35n 391 wn
+392 1a 2l 393 2w4 29 2n 3g 6c 394 15d 9i
+25r 100 1a 33w ni 395 2d 32 24b 13 396 397
+ow 2l 390 1q3 ac wr 32 12r 29 1e8 2q 1cm
+12z 2l 398 13 yx 1e5 29 399 13 2k3
+399 29 1uo 1a cs 3g tc 1fj wn
+dt 1a 2l 390 39a sa 2ym 32 39b wn
+ow 2l 97 13 15v 2f 2xk 29 ki 2rz 13 39c
+dt 1a 2l gf 390 3g 21e 39d wn
+304 bs 16x t0 r6 29 39e 13 za 1fh r1 9i 32 ow 2l cg mz c 1cm
+k6 29 39f
+2w4 3g k6 13 k7 12h ni 1vd kf
+n4 16 k6 13 1f8 kq 2l 1vd k3 1a 39g
+2wa 2l 1aw eo 2w4 2l 1p 1a 7o wn
+1on kq d4 c 1zw 2xi 1a lg xm 13 4a
+2xi 2l hh 2l 4r 5q 13 39h 32 39i
+da 29 m2 2l 39j 29 39k ff c9 9i 42 9i
+lg kq k6 13 k7 v6 177 8
+2w4 2l m2 39l k6 13 k7 oy 13 1m8
+1e5 1a 2l 39m 304 32g
+84 d4 29 36o 1a 39n 29 10o 3g 2bu 394
+5z cb 29 kq
+2w4 2l ln ux 13 5z cb 29 kq 1a lc 5q 1a 4a
+lg kq 2l 39o 1n 5z c 39p 19r
+31b 29 8n 2l 39q 13 la cb c 39r 39s
+pc c ay lc kw 1n w5 3g gh 39t 324 c 39u
+39v 39w ni 60 ht 1ea b3 3g 1mr 1fh
+8q 29 ux d5 c 39x 1a 63 c 39y
+d4 2l 2v 7 8 32 39z 1ec
+2w4 2l 2mn 5z c 3a0 16x
+lc ni lg 5a 1n 5z c 1m 1 32 1cm
+p3 1n ux qy c9 4f 1n 18m
+2ky 29 3a1
+2ky 29 3a2 2l 13u 3g 17c 1n b2 1fp 1a 19r
+1yp 13 350 1n 3a3 c 4r c9 2d 32 15x 6m yf
+dt c 2ky 3g 16l qm 13 ii 1a 3a4 5q 1a 4a
+3a5 13 5h 5i 3a6 4f 29w ky u2 qy
+1cr 2ky 2l 9o 13 27j 35a 2ad 29 167 13 2f ca
+2jb 32 3r 1zw kq 29 5q 11t 12z 3g 3a7 zn 29 sa 29 5q 9i
+2w4 2l xm 1a 3a8 16 fs 3a5 13 ky c9 13 17b 16x
+9k 1a yr ii 13 ky ni 2ky 29 2xs 2l n0 15x 3a9 2ni
+91 mz 2l fl 16 2du wn
+4m c 2l lg mz 13 3aa 3a2 13 17c ca
+1hn ff 5q 1a dl 10t 60 2ky 29 1fp 1a 3ab
+14f dw
+zn 29 2a c dw 3g d4 29 164 c th 16x
+2s5 g0 1j 32 5u 3ac 3g 280 1n 3ad
+ei 3ae 1n dw 2l 2s4 42 1a 3af
+fu 1a 1iq 32 17t 2w4 2l 3ag 2f wn
+lc ni dl 1a ee wn 329 3g 9z 1a ll 13 3ah 1i6
+3ai 35e 1a 324 c 2d1 dw 13 37l c9 9i
+19i 29 5a 3g lg dw 1a 3aj 13 3ak
+da 29 5a 2l li 13 lg da 29 5a 2l 3al 13 37l
+2w4 1n 3am 29 ib 1a d4 13 37l
+lg 1lw dw 3g 6a 32 2s4 1f2
+3an 29 3ao 1tl
+2wa 3g ap 29 w5 13 3ao lc 18e 13 s8
+1ac 2l 248 eo 55 1n mk 3ap 42 9i
+3aq 1ag 29 ap 1a 279 17e
+ap 3g 2ry ni 362 1a 3ar 3g ya 32 3as
+2yu 13 168 ni m8 2l 52 l5 l6 32 3as
+3at 28q ni 12x 1af 32 3as
+2za 2l 3au 4a
+91 66 3av ni c6 18e 3g 2a5 1n 3aw 5q qy
+38t 1a ap 2l 18e 13 ac 68 cb 3ax
+362 1a 2l 107 32 39b wn
+h3 c 1zw 5a
+h3 c hl 13 3ay 32 wi 13u 4f 29 2xs 32 3az
+3b0 b2 9o 29 hl 13 3b1 32 2f wn c9 9i
+2i qr 2i 32 280 1n 3b2
+2g3 2w4 3g ib 1a mj 3b3 1a 3b4 5q 1a 180
+hl 13 yg kw 2w4 2l yb 9o 29 f8 13 3b5 28m
+lc ni da 1a 2w4 3g 28z kw o9 29 f8 3g bm wn
+lg 5a 29 yb xw 2l 2w4 29 3b6 2a0 4c 42 qy
+3b7 1a 2l 60 9g 13 3b8 32 6c 394
+2za 2l 3b9 hl 29 vw cb c 9o 13 ic 2f ca
+3ba
+vh 13 316 gc 3r 3h c 3bb 13 4a
+2d0 2l 3bc 1a 2h0 1a z6 dw 1a t6 3bd
+9z 2q 39l 3be 3g 1xg bj da 29 d4 c 3bf
+d4 1a 2l 13u 1n 3bg
+dq 1ko ni 2d1 3bh 29 dl 1a 3bi 5l 32 3bj 21b 3g ti
+pc 29 2k5 2l 32s 3g uq c9 2l 3bk 9i 32 1cm
+3bi 13 3bl 3be 29 3bm 13 3bn 17e
+o3 2jc 1a 2l 3be 3g 3bo c 3bp 1a fs wn
+mb 13 3bq 6l do 1a 2l 3br 19b
+31r 29 130
+1py 3g yb 31r 3g 11c 1a 2l 2f9 1a fs wn
+1py 2l 9z 2q hh 13 ac 18b 42 ff 2mc 13 4a
+2w4 2l 9j 1a nw dl 1a zg c 60 cb 3bs 13 4a
+31r 29 dl 1a 2d1 130 13 2bu 28m c9 9i
+10m bj 60 3bt r8 n o 8t 3bu lz
+35v 1py 2l 130 13 280 1n 3bv 1c3 32 1cm
+13c i8 13 3bw 32 1vu 1f2
+3bt 2l 59 qm 7 8 3bx 2l 3by 3bz 4r 7
+3c0 31r 2l 3c1 363 wn
+3bx cb 3g 2du wn bj 2w4 2l 94 3c2
+3c3 w5
+258 13 hp lc kq 5f ff 5a 1a 130 13 3b4 u2 qy
+130 2l f6 ot 19e b3 9i
+91 101 2l 2wa 1a 3c4 mt 3c5
+2g3 130 2l xh 1a 1ty 1a4 9k 1a 1fo
+3c6 3c7 c 101 32 f 1a 1zw
+3c8 130 29 xm 13 lc ni 101 2l 1hr
+2ak 2l 2w4 1n 3c9 130 3g ti nv
+2za 2l 2s5 2xg 1n 2nv 1a 35s wn
+lg 3ca 29 130 2l 4m b2 3cb 1a bm ca
+gf 3cc
+2w4 29 vh 1a 3cd 29 3ce 3g bm 1fh
+2n 2l 2hu hw 32 1pn 3cf 1n 11m 29 h7 13 2f wn 42 9i
+xb 3g 6t ff bj 2w4 3g 3cg 5q 1a 180
+2hu hw 2l b2 5q 13 280 1n 33w c9 13 3ch
+1of 32 2o4 c9 2l 1hm 29 3ci 7 2d 32 35s wn
+1on kq 2w4 2l 39l 1h5 13 2f gn 1a 3cj
+1vo wr 3ck 3cl 1dm 13 2f wn t0 9i
+163 2hu hw 3g 2nq 2wd 13 16p ym
+13c 2l 2w4 1n mq 1z 32 2o4 17v 16 180
+1tk 29 kq
+3cm 3cn 9k 13 2p0 5q 1a 180
+ak 13 c6 3co ni 9r 2l 1cq 10t 2i6
+3cp 1a 2l 36n 29 24s 13 19e t9 3g 2du wn
+ki t4 29 t9 1a 2l 3cq ek el 3cr 32 6c 3cs
+da 1a 1xm 5a 29 jc 1a 1vb ah 3g 4r 19b 8 32 3ct
+lg 1lw 1tn 1xm 3c 3g 32p 1a z6
+2d1 32t 3g 3cp 13 ac y5 29 op 13 3cu 1i6
+3cv 1z 32 lg 1og 29 yz 3g 1cm
+2w4 2l 32t 1a hj 13 3cw 9k 13 3cx
+ra 13 3cy 1ng
+2jb 2l 18a 16 33d 13 3cz 1i6
+2xu 2l 5f l5 l6 32 69 wn 3ck 1hn qy
+8k xf 13 3d0 5m 3d1 ca
+3d2 32 lc ni ds 1a xm 13 jx 2ko
+8q a1 29 k0 c 3d3 350 3bd
+82 2l 39j 3g uq 3d4 4r qm 13 3d5 2d
+329 29 2jc 2w4 2l 3d6 c 3d7 33d 13 el 1a 3d8 3d9 3da 4a 5q 3g uf
+2jb 2l hh 13 2a0 6x wn c9 9i
+2w4 2l 2xg 1n o0 97 13 2f fl ff 33d 9i x 32 1cm
+3db
+ln g4 29 sa o0 2xi 2q gg 3g 3dc zb
+hu 3dd 32 1vd 3de
+2w4 2l 3dd o6 2l l6 bj 2h0 2l nk 2d 32 69 1ak wn
+91 3df 1a 9 ff 3dg 7 x 32 2d4 60 27l
+13c jy 11t rm 29 1ac 1a gu 117 17v 16 180
+1on g4 gg 3g 3dh
+7d 1a fs 2w4 29 ah 2q ot 3bd
+2gt c9 2l 2vx 29 5a o6 12z 3g 12p 3di 1a fs 2g 3dd 7 32 1cm
+2xi 2l 1e8 o6 3dj wr 3dk 2d 32 35s wn
+va 1g6
+9k 29 dl 29 d5 2l 12p 1g6 13 2f ca
+kh 1a 2l 3dl 29 1g6 kl 1a 2l 3dm 29 1g6 3g 3dn
+1ih 9z 13 27p 5q 1n 1bi
+kn 1a fs 2lv he 16 ok 32 1i0 y 3do 3g 3dp
+2w4 2l 3dq 13 3dr 32 17t k0 1a 2gt
+lc ni 33 ca 5a lr 3g 3do 29 vw 13 3ds wn
+2ad 29 3dt 3g 3du 1fh r1 7 2d 32 3h 3g 1cm
+3dv dl 29 b3 4f 1n 18m 42 9i
+1g6 2l 3dw m8 2l h4 29 h7 lr 3g nb 3dx
+d5 2l 4j 3dy eo 2w4 2l 6v 9z 13 a0 ac ca
+f8 13 3dz kq
+ty 1a nw ni 2w4 2l 12p f8 159 3e0 ca
+yr 2q ky ni 2xg 13 3e1 c9 4f 3e2 5q 3g uf
+dt c 1pq 2l 3e3 13 k7 3e4 5q 1a 4a
+31b 2l 2xs 3g 3e5 3e6
+3e7 29 dl c 2l 3e8 29 5a 3g r6 il 13 3e9 wn
+2w4 2l 24b 13 35b xf 29 xe 32 32m 13 3ea 32 4a
+37p k9 3g 97 1a 3eb 60 7f 5i qy
+9k 1a yr 6x ca 5q 13 2lz 1a 19e
+3ec 1a 1n fs y5 91 1hr
+ll 3g 25y ff bj 3e7 2l 23t t9 3g 21k cb 9i
+3m 29 md
+35t 29 kw 2wa 29 3ed 32 md 13 4a
+22d 1a 196 6d q7 29 1l7 c 3ee
+35m 3ed 2l 3ef ia 1n 3eg 180
+22d 29 36 2w4 2l 1kd 29 jc sn q7 1a n 3bd
+8y 3eh eo 13u 1n wb
+329 29 md 1q3 2qq c9 3g 3ei 9i
+3ej 32 4a kw q7 29 3ek 1a 21b 3g 3el 3cs c9 1a 3em
+3en 3g 3eo 29 36 7 3b0 22d 1a fs 2q
+3ep 16 md 2l 3m 3g 22d 1a 196 qy
+2w4 2l 3eq 3er 1a 378 13 1a3
+2ao sa 1a
+3av 5q 3g 3es 2a1 2ao sa 3g uf
+3et 13 3eu ni 4r 32 1wc eo 2w4 1a 2l 3ev
+dt c 3et 1a 2n 13 14 yy 5q 1a 4a
+3ew 2l 3ex o6 1sg c9 3g 8e
+3ey 29 3ez 2l 3f0 13 3f1 c9 13 15a ca
+3ex 3g ib 1a nw 2d 32 69 25y 16 3f2
+3ez 2l 35s lg 8b 1a gu 3f2
+3f3 3g uq dl 1a 2w4 2l 12p 3f4 2ko
+qt 3f3 29 2n 2l 4j 13u 1n o0
+2d1 3f5
+3f6 1a 2d1 3f5 13 16l 5q 1a 4a
+3f7 13 za 2y5 29 3f8 13 3f9
+6v xf 13 nb 6l 3b3 1a 3fa 3g 2gt
+1cr 1hl 29 kd c 3ek 3g 3fb 16x
+4k 4s 19b 32 1cq eo 3fc 13 3bq 2l7 28m
+lc ni 3fd qm 2q gf ko 3g 3fe 1fh
+30j 29 2h6 1a 1qp ou 3ff 3g 304 9n
+3f7 32 3fg 32 3fc c 3fh 1n 39s 2y5 9i
+2w4 2l hh 13 21e 1a 1ak 3c 32 6a 3fi
+3fj
+h4 1a bm ql 3fk 29 3fl 32 2wa 1a 180
+3fl 2l 5m uf ni ds 1a 3fm 1a 32 nh
+1p 1a 32 5u 5v 9i 32 mq 17e
+3fn bj 2w4 1n 3fo 13 lc 17v 16 180
+91 6i 3g 247 n8 32 12p 3fp
+r5 1a 3fq lc ni 12z 1a 1hh 3g 2fe x 32 3fr
+3fm 1a 32 2w4 2l 397
+1mp 3fl 2l ql c 2x 29 5a pb 32 3fr 42 9i
+h 1m4 2za 2l w5 13 2f9 ht ic 4a 1ec
+1e5 13 3fs 35o
+jy 3g 1l bj 3f6 1a 35o 13 3ft
+aj 2q o3 ni 35o 3g 391 wn
+ka k9 1a 3fu 16x 17v 9i
+t4 29 3fv 29 5a 1a 39h eo o0 32 3fr
+3fw 13 ce ca ni wz 1a 36n 3g 3fx wn
+2w4 29 35o 2l 39l q7 29 3ek 1a 118 16 3dc wn
+1e5 2q z6 r1 9i 2d 32 36n 2l 3fy 2f wn
+3h 29 1og 2l 3fz 29 35o 9i 32 ns wn
+2w4 2l 2ak 2l 2w4 29 7 32 2a1 3c3
+lg sa 35o 2l q7 32 3al 29 32m 3g 4a
+3g0 aw
+2wa 1a 32x 3g1 pc 29 aw 2l 3g2 c 39b wn
+2zk 3g 3g3 29 17v 16 3g4 304 1n 3g5
+23v 29 2wa 1n 2w4 1n 3g0 32 7o wn
+4y 3g 4z bj 3a3 16 324 13 3g6 ay 4a
+gh 1fh c9 2l 3g7 32 2u2 29 9m qy
+2p 1n 2wm bd
+3g8 29 kw pc 29 5a 1a 6f 6c 3cs c9 4f 350 3bd
+pc 29 5a 2l 35s 2ak 2l 2w4 1n 3g0 r1 7 32 397
+19e c9 2l 3g9 29 2k5 c 67 3ga 1n 8w 29 5q 9i 42 9i
+qt 2xg 13 14k 1n lg kq 29 ra 3g gh zb c9 qy
+38t 29 e7
+9j 3g 3gb 38t 29 e7 1a e4 24 16x
+ea 2l c7 bj dq o3 5q 1a 4a
+9k 89 3gc 2l 3gd 15d 9i
+he ff d5 13 dq ca ni 2s1 3ge b3 3g 1kp 1fh
+10i 3gf 29 3gg 11t 13u 4f 3g na 16 3gh ca zh
+3gi b2 17v 16 dq ca 5a 13 2k3
+19i 29 3gj 29 14r 27l 5q 29 4z hv hw qy
+2za 2l vh 29 167 1n 2zv 29 167 1n 27j 1m8
+9k 1a u9 kw 67 60 3gk 4r 3ck 32 1cq
+3gl jm
+12 3g 15c ni jm 3g 391 wn
+co cb o6 pw 3c 29 f8 1n 16p 394
+jo 1a 3gm 13 1f2 eo xg 19b 32 3gn wn
+3go ji 2q 3gp 2g 2d 32 gg 3g ti
+166 2l 3gq 1n 2mi 2ni
+3gr ym 5a 2l 2n 13 3gs 1a 1fo 42 9i
+39n 3g 3gt c9 3g 2wm 48 qy
+da 29 8n 2w4 2l d4 c ou 3gu 13 3gv
+60 94 wn eo jo 89 k7 1ko 5q 1a 4a
+2n 13 3gw bj 3gx 1n 4r 7 8 32 31t 397
+2zv 13 288 pc
+3gy 29 2rz 1a 2zv 3gz 32 5u 3h0 3g gh wn
+3h1 32 3h2 1n 2w4 2l vw 1a bm 3bd
+s7 1a 2l 2d1 35e 29 3h3 3g 3h4 wn
+3h3 29 3h5 1a 2l 33p 29 17v ff b3 3g 60 cb bm ca
+52 2l u4 29 km c 3h6 2zv 29 34g 29 33p 7 32 pc 29 5a 3g w7 4a
+3h7 13 mj ky ni 1p 1a 2d1 2zv 3g 12l ti
+2ad 2l 3h8 qy c9 9i 32 350 12x 1hr
+2w4 2l 3h9 za 9z 29 1uo 1a 3ha
+sa 1a ok ni 1e5 29 2zv 32 2xs 29 vw 29 2zv 13 3hb 5q 3g gk
+3hc 29 2k5
+3hd 29 3he 1a 4m 1a 1n 3hf 42 ff 3hc 3g uf
+pc 29 vw 1a 2l 20x 1mw 29 15y 3g 39d ca eo 304 32 2f b2 3hg 13 3hh ca b3 2l 4z
+1hn 16 17t 1ng 13 3hi ni 2k5 2l os 13 vp 1uq 1i6
+52 2l c6 3hj 3g 3hk 1a wb 15y ff r1 7
+3hl 13 3hm 1a4 3hn 3ho 4a 5a 29 15y 9i 32 5u
+2k5 2l 3hp 29 15y 13 3hq 3hg 1a 3hr 3cs c9 9i 42 9i
+3hs 4f 3ht 1a z6 kw 3hu 2q 3hv 17v 16 x
+2w4 2l 3hw 2ky 1n 15y 13 3hx 1a 1f2 32 6b wn 5q 13 3hy
+1x6 32 3h2 2n 13 3hz ni 2k5 2l 2nq 2rz 29 s7 r8 3i0
+32w 1fh p3 29 2xs 1a 2l 30e 3i1 13 3i2 2d1 3i3 29 15y 3g ti
+2k5 3g 3i4 13 3i5 ni 15y 2l 1r8 1n 32g 4f 29 17v 16 3i6 1f2
+dk 29 ec 29 2ns
+3i7 2f 3s dk 29 ec 29 3i8 hw 32 2l 14r 2kp 3g 32g
+p3 2l 1ja ff 5q 15x 3i9 1rp 1n 12p 3h c wx 1a n 2ko
+3ia ca 1a 1ew 4z ni 2w4 2l 3ib wn
+1on kq 1a2 4a 159 29 fw 1a 39l hi 3g uf 5q 1a 3em
+3ic gn 29 xa 1a 3id ni fw 2l 3ie 3if wn
+3ig 1a 2l 3ih 29 uf 3ii 2zk c w7 3g 3ij ca
+3i8 hw 1a 3ik 13 nh ni 3il 24b 1a ud cb 7 32 362 2q 24b 13 3im 1a 397
+lg 2rl 3g 15v fs ca c9 13 2w4 2l 3in
+p3 2l 37p bj 2l pw 3io 3ip ff cb qy c9 9i
+3iq 2w4 2l 3c8 ax 29 1rp 29 pc 13 3ir 3bd
+lc ni p3 2l 3is 29 du 13 3it t0 7u 1fh
+h 1m4 3de c9 13 35a 4p wn 1ec
+y4 13 3iu lc
+qg dl 2q 1a0 el 1a y4 29 3iv 13 3iw 17v 16 2f ca
+2ig 29 1ag 2l 3ix 1vn 3iy 15x 3iz
+1cr 1s1 1ko 1a 1jn y4 2l 3j0 3j1 16 fs 3j2
+3iu 13 3j3 1ag 1a 1on 3j4 3g uf 5q 1a 12 3g 1l9
+5h y4 1a 1n 1vd 23u a1 3g 3du zb c9 9i
+11m 29 y4 91 km 29 3h5 29 y4 91 hh 2l he 16 dt 1a uf
+2w4 2l 68 1n lg a1 13 3j5 32 4a 5q 3g 32g
+7f 32 5u 10t a0 2ko c9 3g 3j6 12 3g 4a t0 9i
+2dd 3j7 29 10i 3j8 13 ac 3j9 mz 13 3ja
+3jb 89 2w wn 9k 29 a1 3g 3jc qy bj uf
+2qv 2l 2bp bj 2l pw 3jd ca cb ff c9 4f 1n 18m
+38t 29 3gf
+oy 1a 3je cb 2du wn 3gf 3g 3jf c 3jg 5q 1a 180
+9k 1a 3jh 3g uf 5a 3g 3ji 2l3 2l 3jj 1mo 1mp qy 32 5u
+2w4 2l 329 29 2jc ow 1a 3jk ln m2 1a 1o1 wn
+bi 3jl 3g 6t qy 2w4 1a ow 2l 20m 89 3jm gh 1n 4r 32 1cm
+2w4 2l 37z 3jn c 3jo eo ow 2l 3jp 67 26k 32 1yi
+2nc 29 3jq 34x 1a 3jr 13 3js
+1ze 1a 3jt ue 2l 3ju wn b3 29 2ad 29 1a4 qy
+3jv 1a 2l 3fw 29 5a lr 3g 3jw 42 16 3jx wn
+13u 2q 32 1n pw 3jy 13 3eu 3dg 3g 2s3 1fh
+20k 20l 20m
+109 3jz 32 2f 3jl 2q 1ai 32 2l 1ry
+67 26k 32 2w4 2l 2d1 mz c 1cm
+15b 13 2zr 33o
+3k0 c 3k1 ff 33o 13 1vp 2xs 1a 1ty
+3k2 1a 28x ni 6d 33o 2l 1ev 15b 13 2zr c9 9i 42 9i
+33o 3g 15b 13 2zr c9 2l 3k3 9i ni 2w4 2l 35s 3k4
+1cr 9k c 33o 29 dl 1a 3k5 ni 3k6 2w4 2l 31t 2ni
+3k7 cb c 3k8 3k9 29 uf 2w4 1a 33o 2l 3ka 1n1 97 13 3kb bj uf
+1nj 3g 3kc fs 3kd 13 ot 9r 29 3ke 1a 3ha
+13c 2s5 2f 2w4 2l 1ks 3kf vh 13 263 5q 13 yp
+3kg 1nb 29 3kh qy eo 1hn 32 1lh 2l 32g
+ak 13 2mv 2f wn kw 3kd 3g 1fj 33o 3g 3ki 13 3kj
+dt 1a 2l 3kk 29 1l9 3kl 3ei 29 2w4 3g 3a9 wn
+1fs m8 2l 24b 89 31t wn
+3km
+34v 3kn 1a ok ni 1km 1a 3ko 3g nb 3kp
+3kq 1n 3kr 3ks 2q 3kt 1xf zb 32 5u
+2jb 2l 3ku 13 3kv 1a lg 3jy 13 8k 2lz 1a 3iu 2f wn
+ho 10t 3kw p2 32 69 2l 3kx 42 16 3k8
+lg 2jb 3g pk 29 kl 1a x4 4a
+3ky 1a 38p 11b 32 3kz 2w4 2l 1lz 13 1i6
+ng ff qm 1e4 2l 3l0 bj 3l1 16 3eu c9 2l 4t qy
+7o 3l2 ni 2jb 2l 2ak 2l 3l3 1n 3a3 qy 32 3l4 4a
+3jy 10t 1n fh 1a nw 5q 3g na ff r1 9i 2d
+3c0 2w4 2l 2lz 1a 2lf c 2l 2d6 1e5 29 ck 13 19e
+kh 3ko 3g 3bt r8 o3 2jc 2jb 2l 9k 1a yr 1fh
+3l5 cb 29 3l6
+9t 13 lc 1bq 1a 56 4f 3l6 3g 3l5 cb 2nj
+3l7 29 3b7 1n 25b 29 t4 1n 3l8 eo 3l9 1a xg
+1zv 1a 27l qm 13u 1n 3g b2 vk 13 2f ca 5q 3g 3cl
+dt c 2za 2l 2d5 3l5 29 3l6 13 3la 5q 1a 4a
+1or 3l6 2l c6 c 3lb 1a 1n 180
+ck 1n 3lc 1n 3ld o6 3le 1j7 3lf 1n 3lg
+2h0 2l 35s wn b3 29 ks 3lh 3li 1fh
+lc ni 3lj 13 mq ca 1zv 3g 3lk 32 3ll 13 3lm
+101 29 2xs 1a 3gd ni 3l6 2l 3ln 1a 2d1 3lo r8 32 2eq 3j2
+3lp 3lo 2l d7 29 iy 29 36n 1a 3lq
+4m c 2l 3l6 3g 2nj ni 60 3lr 1b3 sc
+3ls 29 sa
+3lt 29 3gi c jy 3g 3lu 17m 3ls 1a 3lv 5q 1a 180
+9x 1n pw il 29 3lw 1n 3lx 143 qy
+3ly c9 2l 3lz 1a 2n 1n o0 3m0 29 3m1 o6 uf
+2ig 2l 3m2 2pa 3g 3m3 k3 29 xe 159 3g 3m4 wn
+2rx 3h 3g 3m5 29 2yv 13 3m6 1a 28f 3m7
+hh 13 1m9 1a 3m8 32 167 3g 1tu
+9j 13 1la 159 29 5a 1n 3m9 10 3j lc 5a 1n vn
+10g 29 3ma 13 3mb ca ni 13u 1n 3g 2s1 10t ng 16 ok 1ec
+sa 3g 3mc ni k3 2l 3c1 3md 39m 3g 3me 1a 1mf wn
+2za 2l 3mf 13 ic lc 5q pw 3hp 29 d5 13 3mg
+hh 91 sn 2yv 29 1fp 2l 3b9 nq 6x ca
+3mh 29 du
+2w4 2l 3mi 1a 3mj 3mh o6 uf
+du 1r0 13 mk 1n 1vd 32 69 4r 15r d5 13 38g
+1on 1lw 3mk 1bq 1a 2k3 b3 13 3ml 1a 6c 1ah 5q 1a 4a
+3mm 29 1af 29 2xo ap 29 3mn t3 13u 1n o0 3mo
+3mp 1n 39w ni 3ml 2l 3mq 29 3iu c 7b 16 180
+hh 13 5p 3mr 29 1zv 3g hl 1a wd 8 32 1vu 1f2
+2gb 2f 3ms 3mt 3mu 32 5u hl 3g 3mv 4a
+3mw ff 5q 1a hl 2l 3mx 29 1qs 29 164 c 3my 1a 180
+6v 3mz d5 29 ds 3b7 1a o0 fk 3g ti 32 5u c9 9i
+3n0 13 3n1 1cb 1a 3n2 2w4 2l 4d 2k1 1a 3n3 ei 12q 4a
+3n4 c 2l 1ge 3g 3n5 c 3n6 ym
+3n7 29 3n8
+8k b2 de c b2 32t 32 3n9 1a ok
+101 2l 3na 3nb 5i o6 12p 39l 3nc 13 3nd ca
+de 3g or bj 4p ca 164 1a 60 167 13 lc 17v 16 180
+82 2l 3ne 3g xw ff nv 32 4f 99 3g 3nf nv 32 4f 3ng 2l 3nh
+vh c 3ni ff 5q 3g ti 3iq 1n 101 32 117 ni 1yt 3g 3nj 180
+3nk 29 uf 11c 101 2l 2o3 2nq wn
+2zp 187 c9 32 a7 29 ib 13 3nl nh
+12 29 3nm 5q 13 3nn eo w5 3g gh 3no
+de 3g 3np 1a 3nq ni 101 2l 3nc 13 3nr jd 3j2
+138 d5 29 3ns c 3nt 2ep 2xs 13 3nu ym
+3b9 de 3g 3nv 1a ok 1bq 1a 60 cb df 13 ac 2ko
+3nw 29 3nx
+3ny c s8 1mz 1a 3nz 29 3nx 3g ti
+do 3o0 6d 5a 2l 15b 13 gu ca 11u 32 1ao 5a 29 3o1 3g 3o2 ca
+2s1 m3 33q ca 32 2mh qm 9i eo 1hn 32 3ni o6 2l zu
+1du 3o3 5a 32 3o4 13 2l1 12s ca 4f 29 17v qy
+2w4 2l 1nf 1a 3o5 10t 1n 3nx 29 ah 3g 7q 1a fs 3j2
+1cr 2h6 1a 3o6 ni 3nx 2l 3o7 32 3o8
+la c9 13 jx 16x c9 19b 8 32 2w4 2l 48 16 1cq
+38t 29 38u 13 3o9 ni dt 1a 3oa cb 3ob wn
+3hu 3g 3oc 5a 2l y5 c 3av 5q
+2w4 2l 3nz 13 3od lg t4 1a y5 29 3oe 3of 13 19e
+138 3iq lg hl 13 b2 3ny 1a 3og 1a 5r
+ow 29 3oh
+12z 3g 3oi 29 164 ow 3g 3oh 13 17c uz 5q 1a 180
+3oj 29 392 13 27p ni 23t 9m 29 1af 1a ra 3g 21d 3ok t6 wn
+1zv lr 1a 3ol 2w4 2l 3om 29 np 392 13 3on
+9k 1a yr 3dq 13 nh ni ow 2l 3oo 32 cb 1cm
+3iq 29 3oh 1a 2l 60 3op 3oq 3g 3or wn
+3os 1a 2l 3ot ff 34g 29 2ty 29 3ou 3g bm wn
+2b1 1a 31k o6 ow 3g ii 13 17k 1bd 2f ca c9 13 ac 16x
+3ov 29 3oh 2l 3ow c 97 89 3jt 1fc ff b3 qy
+2w4 2l hh 13 f8 1a 3ox 3oy br
+d qy 32 69 1e5 29 3oz 13 yg ni ow 2l 280 1n 3p0
+12z 3g 32w 2q 1n 26g 1a 68 cb ow 29 3oh 29 kq 3g uf
+3p1 29 14v 130
+3p2 29 3p3 1a 34v 3p4 13 3p5 1s1 ca
+109 i8 3g z6 5q 2l 68 1n 4z
+3p6 ca c9 19b 32 3p7 1n 3p8 1a vn
+pk 3p9 lg h7 29 3pa qy 32 5u 5a 1a 3pb
+p3 29 xm o6 2l h7 2l 3pc dl 2q 24b 3g 14r 3ge 1ec
+hh 91 w3 130 2l 3pd 1a 12s 3pe ca 32 29 5q qy
+tc cb 34v 1vd ll 3g 3pf 3cs b3 3g 1h3 hh 13 2wm 7q 1a 2f ca 42 7 2d
+2w4 2l w5 13 1la 34v 25y ff ll 13 3pg wn c9 2l 2w4 qy
+3pd 2l lg ll 13 3ph w5 c w7 2f 28q c9 9i 32 5u
+da 29 3p4 1a 2l 21b 13 1ak 3pi 324 c 3pj ll 13 yb
+38w 29 2h6 3r i8 3g w3 39l 2zk c 1xg 32 cb 39b wn
+he ff 10c
+lg pc c 2l 2l3 2l 2p8 1n 6b 2l 19g 5q 1a fs ca
+ay 2l 21b 1a 3pk 24y 32 29 3pl 1n 3pm c 3pn
+1zv 1a 3po kw ng ff qm 7i 19b 32 1cq
+ec 1a of ni 2s1 2l 12 1a 19r xe 3g 3ln 32 2cq 1a bm 1fh
+rm 13 3pp xe 3pq 29 3pr xe 13u 4f 3g 3ps 13 3pt xe
+9o 3g 3pu zb ni 1zv 2l 3pv 16 24b 13 3pw 2f 3px
+1vs 13 3py 3ck 3pz o6 3q0 3g 3q1 42 16 180
+w5 3g 4z 2kj 1aj 29 3q2 13 66 ky 17v 16 ok
+101 3g 60 12i ca 5q 1a 1n lg 1lw 3r 12 3g 1l9
+pc 13 gh 2w4 3g 3q3 1a 2cn 1a 4a c9 2l g 2c qy
+2za 2l pc 1a vn 10t 1n or 5y 1g9 c 3q4
+3q5 3q6
+2kh 3gi 29 3q7 1a 10i 3q6 3g 2du ca
+13u 1n 27b 3ck 12p 118 16 3q8 ca c9 3g 1hn qy
+1on 3q9 3qa 13 3qb 1xc 3g 3qc 13 3qd 16 3qe ca c9 13 3qf
+3qg 3qh 6d gg 1a 3qi 13 3qj c9 9i 32 5u
+3cf 8w 3qk 1a 1h5 4a p3 2l 38t 1a 100 29 mz 13 3d2 32 1cq
+3ql 2l 2kr tc 15x 2du 2ni
+1p5 cb 117 u2 3g 100 3g 2nq 30k 13 350 hz 174 ym r1 7
+3m 2l 11c 89 1uq p3 2l 67 68 3qm 5q 1a 4a
+3qn 29 167 3g z7 1bq 1a p3 2l 3qo 1a 130 13 6c 1fh 42 9i
+3qp 2w4 2l jm 1a 1vd 3ql 13 tc 16p ca
+3qq 29 3qr
+3f 2l fe ff 3qq c 3qs ff kq 1a 2l 3qt k3 3g 142
+3qu 1n 3qv 1n 3r 29 3qw 1n 1po k3 qy
+qt 3qr 3g 3qx 9i 32 39h kw 3c 1ge 3g n4 4a
+3f 2l 3qy ff 97 o6 k3 3g um 1hi o6 3qz 32 nh
+3r0 3r1 11c 2q 3r2 29 k3 3g k5 1f2
+1cr 3r3 1a 2l 3h 21k ht 3r4 ff k6 3g 3r5 1t1 wn
+k6 1a 2l 3f 32 29 fm 3g 304 ht n8 w5 c 39b ca
+2w4 29 k6 1a 2l 1g2 29 kq 1a 3r6 13 2f9 hk ym qn 32 ti
+k6 29 zh 3g 3r7 vw 13 3f 2l 3eq dq 1fh
+1ky 3g 19y ni 2e5 1a 15b 29 17v 16 k3 3g 3r8 3r9 3g 3as
+3ra x 32 3f 2l 1cm eo ki 3rb wn c9 2l 3rc qy
+3rd 3re
+3rf 1a 3rg 29 3rh 3g nb 3dx
+9r 29 34g 13 351 y5 c 331 3ri 32 5u 3rj 9i
+1cr f6 1n lc ni kq 29 3rk 3rl 2q 3rm 180
+3rn 8 32 17t 3ro eo 2v 1a 1n 3rp 2l 3rq
+3rr ky ni 3re 29 ds 3rs o6 1ag 29 3rt 3g 3f4 ca
+g 2l iw 3g 3ru 1n0 29 3rv 13 wm 1v4 17v 16 180 3n 9i
+h 1m4 3re 2l 3n 13 3rw 9i 32 2fb 2f 4p ca 3rx
+3n 3g 3ry ni 3re 1n 6a 32 2s4 2df
+138 3n 3g 3rs 1a 1q7 y lg dk c he 16 3rz c9 qy
+3s0 9i 32 3s1 mt 1n 2w4 1a 2l 3s2 ca 17v 16 1xg
+a c 35d 29 9s 2l 3s3 2w4 29 9j o6 uf
+3d6 29 3s4
+3s5 13 1ng 1a 2kz 29 3d6 2l 3s6 8w 2q 1bb 1t1 wn
+3s4 2l 3s7 29 2rz o6 3s8 13 3s9 1a4 3f4 wn
+1on kq 2f1 2q 3ef 1fh 3sa 3g hh 13 3p9 2k3
+3sb pw 3sc 3sd 29 xe 3g he ff 3se 1a 2ep 3sf 3sg
+3sh 13 2f wn 1xc lr 2l 3si 1a 2xs 13 3sj
+3h y 3h 32 3s7 29 dl 1a 5a 3g 3fx 1fh
+3sk 32 1cq 32 3sa 2l 11 1a fs 6b ca
+109 1xc 29 3h 2l 2nq 3sa 29 2xs 13 3sl 3sm 29 3sn 13 3so
+lg kq 2q 32k 3s7 1a 2l 1bd 29 xe 3g 1e9 17v 16 180
+kn 3sp 29 3d6 1a 1or c9 2l 3sq 3sr 1a 3ss
+hh 91 3s4 29 xe 2l dk 29 2kz 89 w3 32 5u
+2xk 29 3st
+3su 29 2za 3sv 2l w9 14r 97 13 3sw
+2w4 3g o3 2jc 1a 2l 3sx 2l wm mt 3sx 3g z7 2jc 1a 2l 2w4 3g wm ca
+dt c 3sy 13 3st 1a 6c 2xk 1a 3sz 5q 1a 4a
+z8 3g 3t0 2g 9w 29 kq 2l 3t1 1a 1gu 32 1pv 3t2 1vn b3 159 9i
+1cr uf kq 3sx 29 3st 29 3ke 1a 2d1 ap 29 ll 3g 3t3 wn
+2w4 2l i8 29 3ke 1a lg ap 1a ra 13 z4 ll 13 37l
+3c0 1a 2l ap 2l 3t4 c 3f4 3t5 dk 1a 3n 3g 1mr wn
+2gb 2f 3st 29 3ig c 3t6 l9 29 17v ff b3 3g 1tu
+18 1a 3m c 3j3 ni 3t7 10t 1n ll 29 ah 3g 2a0 2ep fs ca
+z8 2l 129 1f8 1a4 9i eo ap 32 3n 2l ek el 1b4 3t8 1a 19l lc
+mz 29 h3
+lg h3 1a 2l hl c 2l 2d6 mz 3g 3t9 1t1 ca
+3ta 2l 2d1 9r o6 3tb zt 3o3 5a 29 xm 1a 2rl 13 3tc
+3td 2l 11v 3r 29 1i4 11u 3te ff b3 1a 3tf ca
+2w4 2l 2ky 29 9k 32 5u s7 2q 21k 29 3tb 13 2p3
+3tg 1fh c9 2l ka 3th 29 uf 3ti 29 3tj 29 mz qy
+3tk 29 3tl qm 13 zh 29 34g 29 21b c 3tm wn 167 9i
+2w4 29 2ky 29 9k 1a 1n 1dr b2 zh 3g ti
+1zw 5q 1n 4z 5a ff 3ck b2 3tn 13 1m8 17v ff 1yt 1a 180
+3to 1a 3tp c 3tb 1a 12d wd 8 32 mz 13 3tq
+2w4 2l 60 331 2ao sa 29 xe 32 5u 3tr 13 2p3
+3hs 4f 13u 4f 3g b2 xe 13 3ts uz 5q 13 3tt
+rz 29 3tu
+3tv c 33 ca ni rz 2q 3tu 3g 2s3 zb 5q 3g uf
+3tw 3tx 8b 3ty 3tz oh
+1hn ff 5q 1a y5 13 3u0 3tu 2l 1dy 16 3u1
+1on kq 37i 13 3u2 ca 32 3u3 3u4 3g 3u5 4a
+101 3g 2p3 c9 2l 3u6 ff 3u7 qy
+rz 29 3u8 29 3u9 2q 3ua mz 3g 2s3 1fh
+3ub 3qz 6p 3uc 3dk
+3j9 35s 2ko ni 3u8 3g cz 101 1n 35s wn
+y5 c 3ud 13u 1n 69 yf kg
+lg kq 29 3ue 2w4 2l 33o 29 dl c 3uf 1a 68 cb 69 3bd
+13u 1n 13y c1 1a 60 3ug mz 3g 3uh
+1km 13 3ui dh
+2w4 29 oy 32 3uj 29 164 1a 2l or 164 dh 3g 32g
+1km 29 3uk 32 3ns c 2l 3d6 29 kq 1n 2ze 29 1fp 1n n8
+2ad 2q np 3ul 3g 3um 4z ni 1hm lr 2l 2cn 13 3un 69 wn
+dh 29 3uo 3g 3up kw 1n n4 29 mz 29 ah 3g 3uq 15r 9i
+1g6 2l 3ur 2q 2e5 1a 3us 3mp 13 ot 3ut r8 32 3uu 3j2
+329 qy 2w4 2l 3ku c 3uv 29 3uw 13 3ux c9 3g 3uy qy
+1on kq 3u9 2q 1n 3ku c 3w 13 ac ca 1og 1a 12 3g 1l9
+2xs 13 3uz ni 1aj 1n 2xs 13 3v0
+3v1 29 kq 2w4 2l dh 29 3v2 89 jd 3j2
+b2 17v 16 jd 1fh lg 1og 3g 4m 29 2w4 29 3sx o6 uf
+2ze 29 1fp 1a gu 2l 3v3 1a 1gs 3g 3v4
+3c6 29 y5 r8
+3cb 29 2rz 2q 3c6 29 y5 r8 32 3bj 3v5 3g gh 1fh
+3v6 29 ha c 19e b3 9i eo 3c1 17b wn
+3v7 a0 yy ni 5n 159 3g 39d ca
+3v8 1a fs 2g 8 4j 3v9 8 3va 32 2l 3vb u 8
+hf 2l 40 3z 40 qy
+oj 9i 4f 3pc 8w 29 y5 1a 3vc ca 17v ff 12 3g 4a
+3v8 1a 2l 3vd eo lh 5q m3 4m 2q 91 gk
+42 17t 18 2q 1d5 125 1a 3ve 5q 1a 4a
+2h0 29 ha c dk 29 3vf 2q xf 13 j5 3vg mz 3g 3vh
+2g5 ni dt 1a vn c9 2l fh 3vi 1n 4z 3va qy
+h 1m4 p3 1n b2 130 13 6c wn 17v 9i
+3vj 29 3vk
+3vl 29 3vm 29 3vj c 3vn 13 3gh ca 5a 3g w1
+3r 39h kw 2l 2f1 29 3v2 c 191 5q 3g 3vo ff c9 8 32 3vp
+p3 29 w7 1a 1da 2f1 2l 3mw 16 1n 3vn 1a 1d8 3vq 143 9i 32 5u
+wz 11t 3vr 1a 2l 3vs 13 n1 3vt ff zh 3g 3r7 t0 9i
+3vn 2l 3vu 3vv 15r 29 3vw 13 1g3 5q pw 3vx
+3vy 29 1af 1n 3vz 29 1af 1n 3w0 1a 2l 3io 29 zh r8 29 3w1 1a 3ss
+3w2 3w3 13 3w4 1bc 3w5 ni 3w6 1a 3w7 15r 1fp 3g 3w8
+kh 2l kj kl 2l 3w9 6d 3wa 1a 2x 29 du 3g bm ca r1 7
+3wb 2w4 2l 2j6 29 3wc c 3rr iw 13 3sj
+3me 29 2d1 3wd 1a 21d 29 3vn 3g 3we 1fh qm qy
+3wf 32 3j9 mz 13 ot wn
+3wg 29 24s
+3wh 3wi 2l 35v 1a ok ni 1vd k0 r8 3wj
+283 3wk y5 29 3wg 13 ky c9 3g 2xg 10t 5f ff c9 9i
+ac yz 10t ch 2d 32 l4 42 16 34r 13 3wl
+3wm 2l n0 fs 2ko 3wg 13 101 2l 3wn 2f ca 32 3wo 4a
+1on kq 3wi 2l 3wg 1a mg 3wp 16 5m 13 3wq wn
+2zp 2q 3wr qt 393 gu mu x
+2aa ff c9 2l 3wg c 2l 2d6 4d 3wi 2nu qy c9 19b
+3c0 3ws 29 dl c 3wt 3wi 2l 3me 13 3wu 17v 16 3wv
+3wg 2l 393 dt 1a vn
+3wi 2l 68 cb 2w4 13 3ww ni 3wg 32 bx 1a vw r8 jd 3j2
+lg 3wx 3g 8f 10t 3wy 16 2ep 1xg c9 2l 12 29 2a c 2l l6 32 sc
+3ao 1qf w5
+3ao 13 9j 1a 2f 3pc 1a ok eo 3v3 1a 3wz w5 3g uf
+hh 2l 3hw 2ky 3g 3x0 29 17v 16 mk wn a b c o6 uf
+6y 1a 2l qe 29 a c 32 uf eo 2ky 2l 1aj 3g 2xg 1n 2f 3x1 1n 42 1cm
+3x2 7 8 32 3x3 a b c 32 3x4
+3wh 2w4 2l 3x5 13u 29 a ff c9 8 32 3x6 5q 3g uf
+2ky 2l rm 13 3x7 2xs 13 3x8 1a 3ge b3 29 9i 2d 32 1cm
+3x9 2l 3xa 32 15x 3xb
+2i4 165 29 12n 29 3xc 13 3xd mt 3xe 17v ff 3iy 1a 3pb
+3xf 3g 3xg 16 3xh 17m 13u 1a 32 1n pw 1m 32 3xi c9 9i
+3xj 5x n9 9i eo hh c 2l 5m 3g 3xk 2ko
+3xl 3kg 1gy 2w4 2l dt 1a a b c 32 5u 3xm 13 3ha
+3wz 32 17t wn w5 3g 3xn ub 1a 3xo 2oy qy
+3xp 29 11y
+1n0 1a 3xq 15x 3xr 3g 1us 3xp 1a 3xs 29 11y 3g 3xt
+3xu 1a 180 34s 2q 3pu 1fh b3 9i 32 5u
+3xv 13 3xw 4a 3xx 1a 2l 185 5a 11u w1 15d 3g 4z 32 5u 3xy 3g 3xz
+2fr 2h0 29 26j 11y 1a 3y0 c9 2l k9 32 ap cb qy
+3y1 3g 2fe c9 2l 3h 29 3y2 3y3 3g 3xr 13 25h 3y4 1a 3y5 2if 2q o6 uf
+1ev 6o 32 2l 3c3 eo 101 2l 6v b2 yu 13 60 ht 1bd 4a
+2rx 3y6 1n 4z 3ck d4 r8 3y7 5a 3g 3y8 17v 16 180
+yu 3g ys 89 3y5 3y9 kq 3ya 1a vn 3yb 2l 3j9 3yc 3n5 4a
+hp 32 1ex 1a 101 2l oy 13 3yd d4 2l 3ye 2rm 13 3yf
+1cr 3yg m8 2l 3yh 29 3tj 3g 3v7 3yi 1a 324 13 3ha
+p3 3g 3yj 32 4a c9 2l 101 3g 12p 11z wn sn yu qy
+33w 1p7 1qe 1a 350 ca 1ag 1a 351 16x c9 9i 42 9i
+3yk 29 4z pc
+lg 3yl 29 1kw 1a 2l 3yk 32 5u b3 3g 2rs gu wr
+3g8 29 3ym 2l3 2l y5 c yp 2le 13 24f 1a 3a6 5q 1a fs ca
+3yn 3yo 2l 3gq 15x 3yp 1a 3yq tu 3g 11 13 3yr 1ec
+hh 1a 1n 1jd 2n8 2l mp 13 3ys 32 1ry
+1vp 3yt bj 2l pw lg 5a 3g 7o wn 32 3av 5q 1a 2f 2g
+vj 3yu 5q 1a 3yv 2l 3s 13 1th 1a 3yw 1i6 32 5u
+3qh 3gq c 9p 13 s8 30 3g 3yx 2f 2q 3v5 13 k7 3yy 5q 1n ti
+vw 1a 2l 9p 29 1ac 13 3yz 16 3z0 2le 3g bm wn
+2ak 29 qm 2n8 2nu 1n 3z1 ff 18u 3g c5 ff c9 4f 1of c9 9i 42 9i
+1ac 13 2s7 32 5u c9 2l 1aj 13 3z2 wd 32 5u 5q 4f 1n 4g x
+42 2d4 2w4 2l 2xs 1a 4a 3dt 29 dl c or 5q 3z3 16x
+jm 13 3z4 89 1a 52 15r 5y 3g 39s aj 2l 3r o6 uf
+2g3 c5 3z5 4f 2l do 1a 2l 3z6 1ah
+2pa 29 1bd
+3ce 29 2jc 2w4 2l 2kp 3g 3z7 5q 13 3z8 16 3z9 wn
+3za 32 29 ec c 2pa 3g 3zb 11t 1wz 11t jy 9i 29 3zc 9i 29 32 3ic 3ng 13 3l8
+191 2w4 1a 3cc 2l uf 3zd 29 15g 29 1gq r8 3h c nw 17v 3ze
+3zf ff 5q c 3zg 3a 1n 29 3zh gi 3g 3zi 13 3ja 1aj o6 uf
+3zj 15g 2l 2wd 13 3zk 19v 1aq 2xg 1n 1oc
+2w4 2l 2m1 3zl 3zm 1gy 1qp 117 5q 3g 391 16x
+2m7 2nq zg 13 3zn ca ni 3zo 29 3ek 1a zn 3g 3zp 1ko c9 3g 1xg
+58 15r 5y 3g 2kr 19b 8 15g 3g 3zq 16 3zr 13 3zs
+1nc bx 1a zg 13 ac uz 5a 3g z6
+2pa 2l 3zt 3do c 2l 2d6 3zu 5q 29 gk 143 qy c9 9i
+3zv 29 xm 3g 2gt c9 2l 13c 3df 29 3zw 29 5q o6 uf
+4m c 2l 3zx 1a 25r 3zy 1bd 13 17m 5 32 3zz 5q 1a 2f ca
+2jb 29 15b
+2jb 2l 18p 2jc 400 32 2f 401 13 3xo c9 3g 402 qy
+403 29 404 c br 11s 29 xm 11t 405 29 km c 5p 35c 29 xm 13 2w4 2l 280 1n 406
+407 29 ha c 408 10t ib 1a 2w4 2l 2jb 29 xm c 1b4 29 409 13 2jo
+2jb 3g 40a 1jb 13 2mv 2f wn qm 3mw ff 2fr 3g 40b 16 180
+2jb 2l 68 1n 165 r8 2gt 5q 3g pw 40c 409 29 3s7 c 33 wn bj uf
+40d 17v ff 1yt 1a 2kn 2s5 2l 40e 1a 1n 2a6
+191 1on kq 3s7 29 2eu qy 32 5u 1xc 2q 40f 29 2lz 13 40g
+dt 1a 2l 40h lr 2q 40i xm 3g 3ii 2zk c 40j 32 3o2 wn
+39j 1a 40k r1 9i 32 69 40l 3g of 1bq 1a jd 3j2 b3 7 2d
+43 xm 29 40m 2l 1p c 40n cb 3g 40o wn 40p 9i
+2w4 2l 4m 2jb 29 xm 1a gh 1fh 409 13 40q 1a 40r 3bb 13 2f ca
+40s 29 40t 3g 13y 5q cb 3g 48 o6 19r
+40u 29 1qf pc
+1n4 c zs 1t1 1mx dn 29 341 1a 2l 40v or 40u 3g 3u ca
+hh 1a 1db ow 29 3bh 2l 40w 91 40x 3g 40y 40z qy
+6d 1a4 c 2l pc 13 410 13 1hu ni 12z 2l 411 13 dl 1a 412 13 1l9
+2w4 2l 413 29 9o 13 414 9i 32 ow 1a 1nt 415
+ow 2l 2nq 350 wn eo 3iq 1n 416 32 417 418 13 33v 3zm
+3io 304 cb pc 29 dl 1a or 36o 13 3ha bj uf
+39d ca 5a 3g 419 o6 2l 41a 19b
+41b 1a ms 13 2lo 17v ff b3 9i ni 2w4 2l 41c 1j3 1n 3c3
+1cr 36o c 41d 2l3 3g 3h 3m 32 ow 29 pc 1a bm zb 17v 16 180
+1g2 29 kq 1a 2l ow 2l 36o 29 2l3 1a bi 2wd 89 41e wn
+2rx 41f 1a 41g 41h 32 2f 3fw 29 1qs 29 164 c 3my 3g 41i 3j2
+ow 1a 41j 29 41k 3g uf c9 4f h 4f 2w4 1a 2l 3v3 1a 2fb 3g 2zr
+wg 29 41l
+3v8 29 41m 32 2f 41n 1i6 kw 2h0 1a 41o c9 2l 41p qy
+41q 29 t9 13 41r cb 29 13u 1a 91 gk 41s ff 3uw 1a 41t
+ll 13 41u u2 c 41v 4a 2w4 1a 1d8 hh 2l 41w 1a sz b3 3g ti
+41x 3g 2xs 1a 3cx c9 19b 1on kq 41y 13 tc 41z 16x
+3sk c9 13 420 4a eo h7 2l 3tl 41y 13 35c 1a 421 1cm
+41r dl 1a 68 91 t4 29 t9 13 5p 5q 3g uf 8 422
+2d4 423 3nz 29 t9 1a 2l 280 1n 424 425 3g 426 1a 1n 2du wn
+2kr 21k 29 427 29 jc 1a 428 1n 29 t9 3g 429 wn bj uf
+13c 32 5u b3 2w4 2l 41r dl 1a 1vd 41y 13 42a 3ux 17v 16 180
+wg 13 vx 32 5u 9j 2l h7 29 42b 13 2h0 1a 1ea 42c qy c9 9i
+42d 4a 4m 2w4 29 xa 29 1af 1a 1n 32k wg 29 41l 3g 42e 29 17v 16 42f
+1tn z6 41m 2l h 1m4 lg 9j 3g 41x 1ec
+42g 29 42h
+42i 29 42j c 42g 13 42k lc c9 3g 2w4 29 9j o6 uf
+2l3 29 13y 42g 2l 3wm 32 2l 42l 42m 42n ff 42o 29 17v 16 17x
+42p 13 21k ht 42q 1ko ni 3t8 lc 3ck 42r 3xl 3gd
+42s 29 t4 1a 2l 3vt ff 1bt 3g 3ob ca 5q 3g 2mr 4z
+3gu 42t 138 1lw 1a 2l 42u 1ec 42v 89 uf
+c7 1s8 c 3dr 32 2f 2g3 3c3 c9 19b 32 1z9 2f 2ko
+42v 2l 2ke 1a 42w 42x 1a 42y eo 13j 3hj 2l 42z
+1on sa 3ih 29 uf 42v 13 3hk 1a z6 3tj 3g 42i 29 3ws 29 dl 1a 27e wn
+67 68 cb 430 3w5 40p 1a 2l 431 8
+p3 29 1e8 1a 2l 432 13 o0 433 29 3u4 3g 1hn 42 16 27e ca
+2ke c 2l 434 5q 9i eo 435 32 5u 436 m3 xm 2l o9 o6 uf
+lg sa 2w4 2l 437 3r 42k 29 1be 13 3rp 438 1fs 439 32 3iu 4a
+43a 29 2n
+43b 4a ow 2l 5y 13 43c ca 17v 16 1xg
+43d c 1u7 1fh 5a cb 1a 3p 32 43e b3 3g 2xg 1n 32g c9 9i
+7d 4a 12z 3g 43f zg 29 43g 91 2f 11b 32 1zr
+1cr ow 2l 21k 1n 43h 1ag 1a 43i 13 za yr 1fh
+2n 1n o0 b3 13 43j c9 2l 1b ff 12 3g 2f x
+1mx ow 2l 3h7 13 2xs 1a zg 1a 43k 1v4 17v 16 180
+43a 32 43l 1a 2f wn b3 1a 2l 3hp 1dw 2n 3g ti
+43m 43n 43o
+43p 13 43j 1iu 4f ow 2l 2d1 43q 13 3bq 2n 13 3pk 2df 1x2 qy
+2ig 2l 3ni ff 2mc 13 2f wn 12z 1n 3fw 29 36n 3g fh 1a uq 1a 43r 2xg 1n 43s 180
+4m 11t 3rf 29 zg 2l oy c 43t 29 43u 32 2f 43v ca
+ow 29 g9 1a 2l gf 43w 3g 43x 43y 1t1 ca
+43z 29 440
+3yx 29 441 1a 3id jc 2w4 2l 442 29 43z 1a 443
+52 89 444 1mw 1a 1fj 3t5 7z 2l 14r 2rv wn
+dk 29 ec 1a 2l 39l ak 13 445 3ti 29 3u4 3g ee wn
+446 1n 447 1a w1 ni 101 3g 448 c 441 7 8 32 3d1 1fh
+449 13 3qd 16 ot ca c9 13 ac 44a 3g 1l9 c9 9i 32 5u
+167 13 33w 1ag 1a 101 1n y 2x r8 h0 13 44b 1a nw 5q 3g 3cl
+44c 1a 2f 44d qy h4 13 44e lc c9 9i 42 9i
+ak 29 44f 2l 44g 1a 1k1 44h 1fh 44i qy
+44j y 8t 44k 4r nv m8 2l 44l 32 yp t0
+lg w5 1a 1dc 444 1fm 5i c 44m ca y5 3g 18a 16 n0 41t
+3q9 29 dx c 44n kw 2za 2l 3lz 1a 44o in 13 44p
+22x 44q r8 3id dw 29 9z 2q 44r p7 13 44s 101 29 44t 3g 1xg 12 3g 4a
+44u 29 du
+407 29 1qv o6 uf 101 29 125 1a 2l 403 3g 1af 1a 180 44v 3g 44w ca
+44x 2l 3qt h7 du 3g 44u 7 32 44y lc
+lc ni 101 2l 44z 32 159 1a 450 c9 9i
+2wf 451 2q 5p 1ib 1a 1af 11t t4 3g uf kg 8
+125 2l 452 453 13c 454 c 1gk 3g 455
+du 29 1me 3g 2v 1a 456 4f 1n 2oi 36v 1a nj 457
+2za 3g 3le 9i 32 17t ca 5q 29 1gj 2l 458 459 1a 3ss
+101 3g 6d du 13 45a 17v 16 180 c9 2l 45b c 29 vk 3g 1m9 qy
+du 29 45c 1a n0 3jt 2zf 13 ac 45d 3g 14g 16 dp c9 8 32 1cm bj uf
+lg 1lw 101 2l 3r y5 1n 13u 4f 29 du 29 45c 1a w1 c9 9i 32 3em
+3nk 1a ok ni 45e 29 3h 3g 1vd 101 1a b2 5q 13 1vu 1a uq
+h7 4k sn du 3g 44u 16 1b9
+45f 29 lq
+1mz 13 ig 1a 45g 17m 2if 3mp 3g 45h 32 2f wn
+45i 2l 45j 3o1 3g 45k 5q 1n 1dy 1a 3af
+hh 91 3pk 45l c9 2l 45m 29 1bq 1a 45n 2kr 45o 29 3o1 29 a o6 uf
+45p 32 cb 3bj lg 3o1 2l 1vd 45g 2q 8y 45q 1a w3
+45r 29 2n 2l 45s c hh 45t 1a 2l 2m 29 45u 1n 4z
+9j c 45v 3g2 13 45w 32 yp sa c 1b3 lg 45o 3g 2w4 13 xa 1a 45x
+2rx 3xc 2l 45y 29 24b 1a 45z 44d 29 460 3g 3up
+2w4 2l 3q3 1a 45s hw r8 2e 29 1yt 13 461 32 4a
+1cr 462 15d 29 i2 2l 56 4f 3j7 29 12z 29 il c 1eu
+18e 1a 463 12z 3g 464 3fw 29 h3 c 465 13 466 12s wn c9 9i
+or 3o1 13 467 468 32 17t 32 12z 2l 469 42 16 1yi
+46a 29 46b 2l 3ie 3qt ca
+kj 29 46c 1k3
+46d vh 1a 46e 2w4 2l 34v kj 29 46f 13 1k3 lc 46g 1a fs ca
+1jg 29 46h 11t 1tz 29 3iu 13 1gq 1a 1n0 46i c 46j 2f 1ko 9j 9i
+1k3 3g 46k b3 m3 367 11t 3hd 2q 3xy 29 gg 3g 46l lc
+1on 38r 2w4 29 1k3 2l 46m 1n 46n 3d9 3c1 7z 13 31f
+46o 1a kj 29 46p c 1ks q7 29 46q 13 2f ca 2q1 13 46r 3bd
+p3 2l 46s 1a 2xs 13 46t cb o6 8b 22h 32 46u 4a
+46j c 2l 46v 32 gh wn eo 1be 46w 46x c9 2l p3 29 ah qy
+46y 13 3hi ni 6v 1my 46z wq c 470 32 1aw
+2fa 13 471 40p c 2l l6 eo 2lf cb c 2l 3ge b3 3g uf 1a 1ew 4z
+3qp 2w4 2l 46j 29 472 1a vh 29 dl 29 21k 29 kj 1a 3pj 5q 1a 2f ca
+ng 16 1zb 2xg 3g 470 17v 16 180 32 5u 40p 91 4z
+3io zh 3g 473 11c 1a 4v 32 2o4 17v 16 180 cb o6 uf
+2f9 29 9k
+474 32 fs wn 475 29 9k 13 476 5q 3g 3up
+477 3g 478 1af 1a kd c 479 29 47a 3g 47b 16x t0 o6 uf
+47c 2l 47d n3 4a eo 47e 29 47f cb 2l 47g 13 47h 1a 47i
+2f9 m3 47j r1 l5 l6 8 oi
+9k 13 2f9 cb 47k 11u 39h 5q 3g 4z ni 13u 1n 3g 47l
+109 101 2l 47m 47n cb 13 3qd 16 47o 47p 13 3xl c 3ah 3e9 1fh
+47q ub 29 3cp 2l 47r ub 29 25a 11t xa 1a 47s 32 5u
+1g6 3g 2mx 1a 1jn n4 2f wn 47c 1n 3h y 3h 32 uy 1a 3yy
+3mv 4a 9k 2l 3ep 16 32r eo 47t 2q 17x li 2l 2ad 29 1a4 qy
+47u 2f9 2l 47v 29 10r zg r8 32 3ki 13 mc wn
+c6 47k 4f c6 2qc 4f 29 47w 9i 32 3ib wn x 32 47x 3g 47y
+2w4 2l hh 13 9k 45t 29 5q 1a 1n 47z w5 32 2f 350 wn
+fu 13 480 2vx
+481 482 1a 2l fu 13 480 1xr 3g w1
+483 29 484 hw 2l 52 32 1cl 40y qm 29 4z 485 ff 200 9i
+1cr p3 3g 14t 4a fu 2l 1vd mb 10t af 19y bj uf
+486 2o1 lc 40p 91 487 15y 13 12 1a lc 488 1n 489
+lg 48a 13 48b 2w4 2l p3 29 dk 1a ee 48c lc 5q 1a 4a
+1gk 3g b2 qm 13 48d 2df ni p3 2l 3qt 35h 13 48e xa 1a 3pt
+138 38t 1a 2o1 4a 5a 1a mg 6a 68 cb 48f c9 9i
+lc ni 1hn ff 5q 1a lg 5a 2l 48g 4a 17v 16 2cn 13 35b 2ko
+5a 2l 13j n4 1t1 ca t0 o6 2l 2d6 350 48h 32 48i t0 1uq 1ax 1ec
+2w4 1n 3fo 13 2f 3bd eo 35h 13 3pt xe 3g 48j 2ik 1ge 1a 48k
+484 hw 2l 3w 13 ac 6a 32 68 cb 3p0
+56 9i 4f 48l 2xg 1n nh 12 3g 48m 180
+48n 29 dm
+48n 29 2d1 dm 1a 48o 29 4z 130 3g 45n 17v 16 fs 2qg
+48p 2l 48q 32 48r 1aj 1a 48s 6c ca c9 9i 32 5u
+48t m3 48u 48v 13 48w 2l 1s5 c 3t9 lc 5q 1a 4a
+1kq 13 48x 1qs 2q 4m c 2l 48y 1a 48z 13 490 130 3g 45k
+130 2l 491 2as 5q pw 492 29 493 29 lc s7 1a he 16 3h4 ca
+494 lc tu 2l 495 29 130 o6 1h3 1n 48p 29 1ru 3g 14a la 5q 3g gk
+2w4 3g 2xs 1a 496 c9 2l 497 498 1a 499 aj 29 17w 29 17v ff 49a qy
+49b 3g 49c bj 21l p0 21k 2l dk 1a 49d
+1x9 1a gu 2l 2p8 1n 49e 49f lg 5q 3g 2oo 49g 1a 49h
+49i 48w 1a i8 3g uq 5q 2l uf c9 8 32 3ir 3bd
+p3 2l km 29 ah 1a 24b 13 1p1 6v 49j 29 xe 3g lc kg 32 cb 397
+2w4 2l 49k c 49l 13 tc 129 48o 13 49m 1a 16v 4a
+49n 1ef 29 49o
+36p 125 1a 49p 1i6 39j 1a 2jb 2l 68 1n 37z 1im 4u 5q 3g 4z
+329 1aj 1a 49q 4z 32 49r 2l 49s 49t
+109 2jb 2l 49u lc ah 3g 49v 1b 9i 32 69 49w
+qn 2l 1lu 1bq 1a 49x 13 49y hh 91 3c0 1a 2l 36q 29 dl 1a ee wn
+49z 29 3jy 2l 34s 13 hp lc 89 1a 4a0 4a1 13 4a2
+4a3 2l nh 89 1n pw 2jb 29 4a4 o6 uf
+4a5 3vs 29 kp 4a6 qn 3g 2pz 13 2bs 4a7 13 4a8
+2jb 2l 4a9 13 or 164 4aa 2rx 4ab 13 4ac lu 32 in 13 44p
+qn 2l 4ad 1iu 4f 192 32 5u 2mc o6 3io 4ae wn
+lg sa 2jb 2l 2o3 4af 13 uo b2 4ag 13 280 1n 4ah wn
+4ai 4aj 10t 82 29 4ak 29 ah 3g 4al b3 9i oi
+3c0 3m 2l 4d y 36q 13 4am 4an wn
+xe 13 4ao 5a
+p3 2l 4ap 13 3kv 1a 4aq uf xe 13 4ar 1tp 13 dq ca
+4as 29 4at 2rt 4au 4av 29 2rt 4aw 29 4ax
+4ay 4az 1a 4b0 wn xe 15r 3iu 1a 3ob wr c9 9i 32 5u
+np 16 3k3 2ik 13u 1n 4b1 32 2l 4b2 t0 o6 uf
+2dd p3 2q 4b3 29 t3 29 xe 13 4b4 11b 32 5u 4b5 ff 4b6 3g 4b7
+4b8 4b9 29 3rf 29 t3 2l 3ep 16 4ba 1a n8 4bb c 4bc
+3c 2l lg xe cb o6 13u 3g 4bd zb c9 4f 13 4be 5q 3g 9n
+3tb 29 kq 2za 2l 3h ht 40q 1a 416 2gz 1a t3 13 4bf 4a
+3mv 4a 4bg 13 39h 12z 3g 3gi c 18a 16 2rl 13 4bh
+4m 29 zf 29 4bi 1a p6 2ni
+3mp 8w 1a 3hw ow 29 4bj 13 qn 3g 4bk 29 3y4 1a 4f 4bl wn c9 9i
+xe 2l 2bp b3 9i 32 159 17t wn eo h 1m4 1eq 42 32 2l 1er
+4bm 29 6y
+3wi 3g 3cq 29 2jc 2w4 2l 101 29 1vu hi 13 304 ht 2lz 1a 4bn wn
+4bo 4bp 4bq 4br k3
+4bs 6j w5 1a 4bt 2ko c9 3g 4bu 4bv c9 9i
+2lz 2l 4bm 29 6y 32 4bw 4bx 1a 2mv zt
+34s 1a 4by ni hi 2l 4bz 4c0 6y 2l s7 29 2rz 1a 4c1
+4c2 13 4c3 3wi 32 2l 4c4 29 2kp 15x 4c5 fs wn
+3d1 1n o9 16 4f 3ei 29 4bs 4f 3g 4c6 zb cb o6 uf
+1on 1eo 4c7 1a 4c8 ni 3wi 3g lg 2lz 13 36g 1a 4c9 wn
+4ca 42 16 4cb 8 32 1x5 11t 101 2l 3nz c 2xg 1m4 4cc ca
+3c0 3d3 hd yy ni 38t 29 38u 1a gf 4cd 3g 1mr wn
+o9 16 1p 2l 2h9 5q 3g uf 132 4ce 3g 1of kw 1a 25g w5
+2w4 2l lg kq 2j6 10t 283 eu 29 ec 1a ee ca 5q 1a 4a
+38t 29 3h
+lg 404 29 2h3 13 4cf 16 ju c9 2l 4cg 4ch 29 3u4 3io 3h o6 uf
+4ci 29 2w4 2l 3iu 13 47k jc 4cj 1a 1k1 101 29 1gq r8 4ck
+6w 13 304 3hi 1bq 1a hf 1a 2l 1vd or 4cl 3g gu 1fh
+k9 13 4cm w5 cb 91 4cn 11t 32m 1a nj 4co 2il 1a 4cp ca 32 5u
+vw 1a 2l 4cq 1a 2gt 5a 3g yr zb kq 29 k9 13 3i2 b3 1b3 ti
+1uq 1aj 3g js fs 4cr 4z 8 32 2w4 2l 68 cb 350 16x
+101 2l 47g 13 4cs zg 29 4ct 1a mg 5m 13 1cm
+4ct lr 2l 3si 1a 2mc 13 4cu 3w r8 jd 1fh
+6d 1og lr 2l 404 29 2h3 15x 4cv t0 x
+3j9 35s 16x 2w4 1a 101 2l 4ct 29 4cw 13 2pj ja mq ym
+4cx 4f 29 4cy c 4cz cb 3g 4d0 42 16 3uu 1fh
+lg 2oy 4d1 2l 3m 1a 180 32 2w4 2l 2da 16 3iu 2f ca
+4d2 29 9f 4d3
+2xo 29 2yo 2l 4d4 3g 4d5 236 30f 1a 455
+2w4 3g 4d6 4a pc 29 4d7 2l 4d8 11t 4d9 13 14r 4da
+4db 1a 4dc 82 2l 4dd 3g 7m oi 32 4de 2l xf 29 1kh 13 4df
+4dg 13 4dh 2w4 1a 2l lg mp 3g h 1a 1n 4di 1bi
+dt c 4dj 16 1jg 4dk 4dl 5y 13 3ph 3iu 17m 1i6
+3vs 39e 29 2fa 13 4dm 4a 1be 2k5 29 4dn 2l 3w7 15r 3l1 9i 32 4do 4a
+4dp 2l xf 1a 2f 3sq 4dq 12b 16 1n 4dr bj uf
+l4 16 fs 1be 13 4ds ni 2k5 2l 3mw 16 1n 1ma ff 97 c 4dt
+42 4f 4du 3g 4dv wn c9 2l 4dk 32 5u b3 qy c9 8
+1mx p3 29 4dn 32 2w4 29 2lf 2l 32k 4d3 c 4dw 13 1s1 ca
+26h 1gs 3g 4dx 4a kq 29 9f 2l 4dy 4dz 32 15x 4e0 3g 4z
+1g1 2l3 1a lg 1ew 3g 470 c9 2l 48y 1a 4e1 4e2 1ec c9 9i eo
+4e3 4e4
+4e5 ni 3ni 32 3gt 1ti 29 2a c 2w4 2l 1ks 4e6 13 2f 1fh
+2m5 29 4e7 1n 4e8 1n 12 3g 4e9 1po 2w4 29 4ea 1a fs ca
+4eb 1zv 3g 4ec 125 4ed b3 13 4ee ym
+4ef 2l 4eg ki c 2l 1g 6d 125 29 9s 13 2j t 32 1cm
+4eh 2l 1ge 4ei 46w 3yc 3qa 13 4ej 2if 16x
+4m c9 3g 2h0 29 4ek 1e
+125 2l 1vs 1a 4el eo 2w4 2l 4em c 2l l6 32 4dv wn
+4e3 5q 2l 1aj 13 4en 5q c 2l 2d6 y5 29 5y 1a 2e6 13 4eo 5q 9i 32 4ef 2l nh
+4ep 29 4eq 13 1b0 2jc 1a 2l 2w4 1n 4er 16 jr 32 2o4 17v 16 fs wn
+3ov 4ef 2q 4es 4et r8 29 12d 13 3wp 16 4eu
+2w4 2l 44o jq 13 4ev 12o o6 109 4ew 32 4ex 4a
+h1 7 32 69 4ef 2l 48g 42 16 4ey 13 4ez
+2rp 29 oy
+kd 29 1oe c 4f0 3g 4f1 1a 1k1 2rp 1a 2rq
+3oj 2l 13u 1n 3g ie 29 4f2 il 13 4f3 2aa 13 4f4 wn
+2mu 3g 4f5 5q 3g 1t4 lg b3 10t 1n 3yz 16 4f6 c9 9i
+4f7 29 35v 4f8 29 2k5 3g 4f9 29 rl 3g 4fa 2ko 32 69 zg c 4fb 1i6
+32m 1a 4fc 3fw 29 1qs 3g 3ln 32 2ob 13 k7 3fx 1fh
+3pc 2w 4fd 2n 1n yk 5a 3g 2e3 vn
+36n 2l 362 29 3ky 1a 4fe c 4ff 13 17c zd ca
+3rr 4fg 5p 5q 1n 4z 15r 1gj 29 2zv 3g 1e5 13 4fh 4fi wn
+3os 29 sa 2fx 4fj 29 2s6 3g 3si 1a 4fk
+4fl 3g 4fm b3 29 35m 1a 4fn 452 3k1 ff 2pa 3g 4fo
+4fp 2q 4fq c 2l 26g 1a 68 8y cb 2s6 13 2bo 5q 1a 180
+3xw 4a c9 2l 2rp 13 1y1 15a wn dn 29 9k 29 4fr 9i 32 5u
+2qq 41k
+1zv 29 4fs 1a 2l 3ni ff 5q 13 ds 1a 2qq 32 5u 4ft 41k 3g uf
+2nw 1a 4fu kq 91 11p 29 2jc 1a 2l 4fv 32 2f ca c9 9i
+1mp 29 2w4 2l 32 1f4 34s c 29 1h5 13 4m 4fw 35o 29 vw c 1jm
+h 5x 4fx c9 8 32 2w4 2l 4fy 4fz o6 101 1a 3x6
+17b ca r1 l5 2gs 2bu zb nv 32 5u hf 3g 4g0 1fh
+101 2l vh 32 9k 29 164 1a uf dh 1a 6v 304 ht 3ni ff 5q 13 2bu zb c9 9i 32 5u
+4g1 1j7 2w4 1n lg sa dh 29 3v2 c 4g2 3bd
+4g3 dl 29 7g 2qv 13 4g4 29 1af 1a 48e 3pt 3fo 13 lc
+4g5 32 3p7 1n 4g6 1f2 iw 2l 4g7 4f 4g8
+4d 3c0 1a 1q7 2qv 2l 2xg 4g9 97 c 32w z1 wn
+9i eo y 4ga 1a sv 4r c9 9i 32 sc ni 3qh 15r 4gb 1a 2l 19r
+4gc sn dh 1a 2l 4gd 5a 3g 4b5 16 2mg 17v ff 12 3g lc
+4ge 29 3bb
+4gf mt 1n 4gg 5q 29 2f2 4gh hh 3g 4ge o6 uf
+4gi 1a 2l tc 1a 1g7 4gj 1mw 3gd 32 5u t0 4gk ff xm 9i
+2w4 2l 1on 4gl 29 u2 o6 tc 29 4ge 1a 2d1 23u 1dp 13 14 mk 3bd
+32w zb 15d 3g 4z 32 4gm 4gn 13 4go 1bq 1a 3wu 3k9 3g 1l9
+lc ni hh 89 4gp 1n 1ry 4gh 29 3q2 3g 24b 1a z5 17v 16 180
+4gq 1a 2oi 4gr 29 b3 1n 14a pk 4gs 29 4gt b3 1n uf
+3x5 3a 29 2xs 13 1tx 2w4 29 1gq r8 4gu c9 19b 8
+4gv 4gw 29 2d1 4gx c 4gy 29 1uo 1a 1fj wn 4ge 13 3gv
+4gz bt jq 3g 3dw 42 16 180 4h0 2mb 23u 1dp 3g ti c9 9i
+2w4 29 1a3 b3 9i 32 5u 1wa 2l 4d 2v 1a 1n 4z
+b2 5q 13 4h1 4h2 3g 4h3 1a 13y 32 1n 1er t0 o6 uf
+2w4 2l lg 4ge 13 4gy 1a 2ij h 4f 10r 3bb 13 32 2xs 13 4h4
+3ig 29 4h5
+4h6 29 9k 1a 1yl 2w4 2l 4h7 zg 32 5u b3 1a 1v7 13 4h8 1a vn
+30x 13 4h9 q7 13 4ha 8b 2l 4hb 1a 4hc cb 29 2pn 1a 2m 29 5v 3g uf c9 8
+4hd 13 4he 9k 13 2gt 2w4 2l 4hf 13 4fh 4hg 5q l 3g 4hh 9i 32 ns 4hi
+1sc 13 4hj 1a 4a 4hk 2l 109 1xm 5a 2q jq 3g 4hl 32 4hm 1x2 qy
+4hn 1nb 1a 4ho lc ni ow 2l 4hp 29 4hq 1a 4hr 32 4hs 13 1c2 wn
+do 1a 2l 2xg 1n 4ht c9 8 32 4hu 2w4 1a ow 2l 2xs 13 4hv 5q pw 397
+2bu 3cs 19b 2xg 1n 4z 32 5u 4hw 13 1yw 2bu 3cs r1 9i
+lg w5 29 4hx 13 1v8 lc 1a 2l 4hy 3pc 29 2q3 13 1g4 5q 32 ok
+3ig 32 2l 2xs 4hz 29 143 c 2l 2d6 ky tu 1a 4i0 143 1a 4h3 19r
+4i1 3g 4i2 4fi 4i3 1xm 5a 29 4i4 4i5 2l 4i6 bj uf
+ow 29 4i7 2w4 3g 4i8 2d1 h3 1a 2l 4i9 13 4ia 4ib 3g 4ic
+4id 29 1p8 9i 32 29 4ie 13 4if 1n lg 9r cb 2l 4ig 49w
+2em 2q 4ih dt 2l 1es 13 lc 1xc 32 48a 13 4ii 2cs 36n 29 143 32 fs ca
+4ij 29 4ik
+4il 1a 4im 4in 2l 4io 4ip ff 4iq c 4ir 29 4is 13 4it qm pw 4iu
+p3 29 2xs 1a 28x 4iv 2l 4iw 1a 4ix 4iy su 29 1ze 13 4iz 1fh 32 5u
+1pe 3g 4j0 4j1 4a lg 4j2 2l pa 13 1n 4j3 32 89 4j4 wn
+4j5 3g 4j6 4a c9 2l 4gk 16 1n 4j7 3g 4j8 t0 1a 4h3 19r
+4j9 13 4ja p3 2l 4jb 2pa 4a 4jc 4jd 29 jc c 2l l6 ni he 16 47g 13 4je
+18p 2jc 2w4 29 4jf c 37l ll 2l 2ws 29 tc 1p6 1p7 4jg 1e
+1cr b2 2xs c 495 29 4jf 13 4jh 4ji 1qs 2l 3q0 13 359 7s 4a c9 7
+4jj 1a 2l 4jk 32 1n 4jl 32 1n 4jm 3dg 3g 4jn 29 17v 16 4jo
+4jp 2l 4jq 13 4jr 2e6 2l 4js ni 4jt 4ju
+hh 1a 4jv p3 2l 4jw wn c9 2l 4jx ll 29 ah qy c9 8 32 4jy
+4jz 3g 4k0 11 3qn zt 4iv 13 4k1 32 29 4k2 3g 46l 4a 32 33w
+m8 159 2l 362 29 3ke 1a p3 29 1p 29 4jf 3g 4k3 5q 1a 180
+1g1 4k4 29 3rc 2l 4cg 4k5 b3 3g 3rq 32 4k6 ca 42 9i
+4k7 29 4k8
+4k9 1a 2fd 4ka zt 4kb 2q 4kc 29 4k7 3g 4jh 4k8 3g 2oe 16 4kd zt
+lg 3rv 2l 1sp 32 4ke 3hg 13 4kf 32 4kg b3 1a 3ss
+4kh 1j4 1v7 1a 4ki 32 2f 4kj 4kk 32 ok qm o6 ti
+1cr 3h 29 4kl 3g 1on 4km 29 3iu 1a 3k1 ff 4kn 3g uf 5q 1a 24b 13 4ko
+4gq 4kp 29 kp 3rp 1qe 29 20g 4kq cb 3g 4kr 1a 4ix 4ks wn c9 9i
+hh 3qh 29 4k7 2l 1e4 29 2il 1a 4kt 89 4ku 16 3iw 4kv ff 200 qy 32 5u
+101 2l 3x9 29 4kw 29 4kx 13 4ky 2rx 4kz 1n 4l0 4l1 1a 4gu
+4l2 4a 4l3 29 4l4 13 4k7 3g 4dj 16 4l5 wn 32 5u bj uf
+4l6 5x 2nu 2l 1sh 3c 29 3qi 1pf 4l7 1a 1ew 4z
+4l8 29 3iq 4k8 1a 2l 4l9 1a 1e4 29 4jf 3g 304 cb 3o2 wn
+3km 4cz 3bt r8 4la k9 2l 4lb 4lc
+4ld w5 29 ah 3g 1lw 32 2f 4le 16 4lf 13 4lg 5q 3g uf
+4k8 2l 4lh 4li 29 4lj 32 2f 1e4 29 43i 29 dk 1a he 16 4lk 1t1 ca
+4ll 3my
+4lm 29 4ln qy 2jc 2w4 2l 21k 29 4lo 1a nj 1on 4lp 13 4lq 1a 4lr
+4ls 29 2ed 32 4lt 4a lg 4lu 2l 4lv 13 4lw 4lx 1zx b3 qy
+3iq 1a 2l 4ly 3g 4lz b3 29 68 4m0 1kq 2l 4m1 qm 13 yk
+4m2 2l 4m3 32 4m4 4m5 4m6 3jr 13 4m7 c9 1n 5y 29 gj 32 4m8
+1p3 1a 4m9 2w4 13 2n8 2l 4ma 91 pw 3io 4mb r8 32 4mc
+236 30e 4md xf 1a 37g 13 4me p3 2l 4mf 29 re 13 2nq 4mg 3px
+52 13 6v 1ax 4h3 1a 1ag 1a 2l 4mh 29 298 3g 4z b3 o6 x
+4mi 1a ok 32 2l 4mj 3xb eo 2w4 2l 4mk dl 1a 8k pc 13 4ml 5q 1a 4a
+qg 3g 4mm 2jc 2h0 1a 32w 1fh c9 2l 1kq 13 1y1 4mn 16 4mo wn 440 qy
+101 2l 4ca 42 16 re 13 4mp 129 cl do c9 o6 4z 32 32 448 c 1cm
+w5 2l 452 1a 2f 5a 13 4mq eo 1t0 13 4mr c9 2l w5 4ms b3 ff c9 9i
+4ln 13 4mt 4f 1wz 4f 3x9 29 2w4 2l 4mu 4mv 13 4mw wn
+4m 1n 41y 13 2lo dl 1a 2l sn xf 29 4mx 13 4my 67 68 cb gg 13 vx
+4mz
+4n0 4n1 13 4n2 32 4n3 c 4n4 4n5 2l 4n6 13 4n7 1iu 4f 4n8 4n9 4na o6 uf
+2q1 o6 uf 4nb 29 4d3 1a 2l 1tp 2q 4nc 29 4n1 3g 4nd 1a 4ne
+4nf 29 1gj 2l 3hl lg b3 10t 1n 4n0 4ng 13 350 262 ca 17v 16 4nh
+4ni 29 1nb 1a 4nj 9p jk c s7 2q 4nk 4nl 29 2qh
+4nb 2l 2cn 13 4nm 5q pw 4nn 13 4no 4np 29 40m 13 4nq c 42q 1ko
+1on kw 4nr 13 4ns 3tj 3g 2ya 1a 4n0 4nt 13 4nu nb 3dx
+4nv 1a 2f 11b 32 5u p3 1a 4nb 2l 2o3 4ew 32 47g 13 3rs 1a 4je
+4nv 1a 2l 9v 4n0 5q 29 uf 4n1 1a ok cb 7
+3tj 2l 2s5 4n1 13 4nw wn eo 2rx hh c 4nx ni 4ny 17v 16 1cm
+4n2 3g 4nz 89 1a 2l 4dk 13 4o0 4o1 29 vw c 4o2 1n 29 5y 13 4o3 19r
+94 4o4 4mz 2l 5p 24b l 4o5 1p7 bi 4o6 13 4o7 4o8 4o9 2ko
+4oa 29 kh 4n1 13 4ob 1a 3yy c9 2l 3tj 32 lg 4oc 1a 3k5 3u4 o6 ti
+3m 29 4od 3g 35m h 180 c9 8 4nb 2l 4oe 2w4 1n 4n8 4of
+4og 29 4oh
+4oi 1a 4oj 4ok 29 4ol o6 2w4 2l 2x 32 5u 2rr 29 4np 32 4om ca
+4on 2q 3sq 4oo 29 164 1a 3dv 2kj 29 4op 3g 426 1a 1n 4oq ca c9 9i
+4or 24h 3f7 29 4os 2l 4ot 11t 4ou 29 2qv 13 2xg 10t 1n 4le 16 4lg
+vj 3yu 5q 1a 4ov 29 4ow 29 4ox 1a 2l 3qt 3w7 15r 4oy xx 29 4ow 3g 1mf ca
+2qh 4oz 329 29 3lo 29 4p0 32 1pv 1j0 1a 4p1 b3 159 o6 uf
+w8 1a 4jf 13 47k 200 29 4p2 3g 4p3 lc 5q 11u 25r 2ey 1qf
+109 4p4 2qh 29 3h5 1a 4p5 241 29 4n6 1a l 2w4 2l 2ps 29 4p6 13 4p7 1a 2l 1hx
+1on kq 4p8 29 4ow 2q 2d1 4p9 3g 4pa 4pb 4pc 3g 4pd
+km 2q 4pe 3kr 6d 4pf c 13u 4f 3g 4pg 16 4ph wn b3 1ec
+vb 1a 2l 4i9 4pi 32 4pj 4h3 32g eo 4pk 2l 1vg lg 5v 13 4pl wn
+2rx 6d 3do 1n 4pm 4pn 4po 29 4pp 3g 4pq 5q 1a ok
+4bs 2za 29 4op 1n 4pr 4ps 29 4ow 32 4pt kq 13 4pu
+lg kq 1a 4pv 32 5u 40p 91 4z eo 2w4 2l 4pw 29 4p9 13 304 3f7 1a 4px
+2qv 29 4py
+2ky 29 4pz 3g 2mx 1a 2n7 3rf c 2l 3k1 ff 4q0 4q1 3g 1no 1i6
+101 3g 17b 1ko fm 13 3c 3g 3ky 1a 4q2 40k 17v 16 180 bj uf
+2ig 29 1ag 2l hi 13 4q3 32 4q4 1a 2kn 2oo 2ky 13 4q5 1bc 159 vn
+4q6 4q7 2l 4k 3hw c9 2d 32 3hz 1bq 1a 101 2l 3r 29 17v 16 4q8
+4eb 4q9 3g 2fr 10t 1n 4qa 1a 3s2 2l h 8 32 4qb 2f ym
+13c 2l 2jb 29 z9 13 25h 2ky 32 1ex 1a 2za 1n 4qc 1a 38c 5q 1a 4a
+25h 164 101 2l 2jb 32 29 4qd 13 4fr 29 17v 16 4qe 13 4qf 4i2 28a
+lg 3iv 2l kq 1a nj 4qg 4qh 29 143 2l d4 o6 4qi 48n o6 4qi 4a
+2fr 3g 58 o6 ti c9 8 4m 32 fs 2l 3wu 4qj 1n 4z
+9i eo 4qk xm 1a 1n 4ql 2f 2jb 3g k6 13 4qm 3iy cb 2l 1ev 4qn 5q 3g 32g
+2qv 32 2l 3l1 ff 3iu c 2l 2d6 ys 89 4qo 32 lc 5m 29 4qp ff c9 4f 1n 18m
+4qq 29 kq 2l k3 o6 13u 3g 1vu 28a 32 1n pw 2za 2l 21k 29 k6 13 2ky 29 1uo 1a 4qr
+4m c 2l 2w4 3g 3wh 3wi 1a 3m 29 4qh 13 4qs c 4q2 3bn ca
+25h 32 5u 4qt
+4qu 29 4qv 32 5u 4qw 3g 4qx 29 4qy 1a 1n 4fw 4qz 32 4r0 ca 1km 3g uf
+4r1 1a 1fc ff dh 3g 4r2 1mx 3ta 2l 2yo 1a 4r3 13 3eu 1l3 32 180
+4r4 29 4r5 2q 5x 4r6 1a 4r7 1t1 mt 4r8 3qk o6 1q2
+1a 1n 1jd oy 2l 34v 3wy 1j7 4id 13 4r9 17m 1s1 ca
+4ra 1a 4m9 2w4 1a 4qv 2l 9j 29 4rb 2l 25h 5q 7 32 69 4rc
+4rd 13 4re k9 13 18g uq 1p7 4rf 2l3 29 jc 1a 4rg 13 37 91 4rh 17v 4ri 1ah
+1l5 13 4rj 32 lc 4rk c 4rl wn 2w4 1a 2l lg w5 3g 4rm 16 2l 4rn
+1cr 4ro 1n 39d ee ca ni 25h 5q 2l 2xg 1n wd 5q c 2l l6 32 1vo zb
+3uv 1a 4rp 3g 4rq 11t p3 2l 3ie 4rr 13 2xs 1a 2f 3yc wn
+t6 1fh c9 2l iy z9 9i 32 5u 4rs c dh 13 3ui 1a 2l iw 3g 7m c9 9i 32 5u
+6d 5a 3g 4rt uz 32 sc cb o6 3uv 3g 38k ok c9 2d 32 101 2l 24b 13 4ru
+1s3 lc 5q 4rv 3g 4ea o6 uf 17v ff 9j 3g 4rw 1a 2l 3ep 16 uf c9 9i
+4rx 4a 2w4 2l g3 13 1n0 4ry 11b 32 437 3r 4rz 1a 4s0
+4s1 29 4s2
+4s3 32 4s4 3p3 2l 4s5 4s6 1a nj 4s2 29 4s7 13 1la
+4s8 3g 4s9 13 4sa 3ck 4jv 4s2 2l ad 29 3q2 13 4sb 32 2d4 ca
+4s1 1a 1d8 hh 2l mz 13 4sc 1a 1n 4sd 4se o6 4sf
+4sg 2l 4sh 32 29 4si 3g 4sj vw p3 2l 4sk 4sl 1a 3k5 32 4sm
+4sn 1a 2l 52 89 1a 4z 4so 7c 3g 4sp wn
+4sq 4s2 13 4sr 29 xh 1a 4ss p3 2l 4s8 cb o6 he 16 2h0 29 xe 13 4st
+3le 29 5q 1j7 4su ff 4sv 2l 4sw 4sx 2l 4o8 4sy 3j2
+lc ni p3 2l 4sz 13 4t0 2w4 13 ky oi 3lz 29 xe 13 4t1 5 32 4t2 4t3
+1ks p3 29 4s2 1a 4t4 205 wn y5 lr 29 4t5 13 2za 2l 4t6
+4t7 29 sa 4t8 29 4t9 3g 3n4 29 4ta 1a 89 4tb 4tc kw 13u 1n 3g jq 13 4td
+hh 2l 4s1 3g 4te xe c 2l 2d6 4tf 3g 4tg xe 1a 4h3 4bv
+4th 29 4ti o6 p3 2l or 164 4tj ff 5q 13 17m wy 17v 9i 32 4tk 4a
+4m 4tl 2l0 1a 3k5 2w4 2l do 3d4 32 5u 3iy c l 4s2 13 he 16 4m7 5q 1a 2f ca
+4tm 29 47p
+4tn 29 4hd 1a 4to 3cf 2w4 2l zn 13 41b 32 4tp 4tq 2q 4tr 1a vn
+2p1 4ts 2p1 4tt 4f 4tu 29 4tv 2l lg 4tw 1a 4tx 1t1 wn
+4ty 32 180 c9 2l 4b8 4tz 29 4u0 13 4u1 lc 4ol 1a 4u2 5q o6 uf
+47p 1n 1qe 1a 4u3 lg 9k 2l 3cp 29 4u4 3g 3wy 16 4u5 r8 4u6 wn
+4u7 29 4u8 1x8 32 4u9 4ua 4a 2w4 13 4u1 13 4ub 4uc 4ud 3g 49t
+zn 3g 42f ni d9 16 ok r1 9i 6d 9k 2l kp 1a 3mv lc 17v 16 3u ca
+4ue 13 4en bj 2l pw 4ue 13 4uf 1c8 4ug 3g 4uh 17v 46j 1t1 wn c9 9i
+kl 29 164 29 9k 2l 4ui 4uj 29 1a4 4uk 29 zn 13 4ul 1s1 wn 5q 1a ok
+4um 29 4un 13 4uo 2f 1fh 32 5u 4up 2l 4bb 1n pw 4uq
+32 2l 1xs 4ur 29 4us 13 4ut c 4uu lc cb c 2l 4uv 29 4t5 32 5u b3 19b
+2w4 2l lg 4uw 13 4ux 17m 4uy 1a 4uz 4v0 29 4v1 c 4v2 lc 3uw 1a 4v3
+3mv 4a 4v4 2l kl 1a 4m9 4v5 2q 4v6 4hd c 2l l6 8 32 4v7 15r o6 uf
+4v8 29 11c 3cp 1a 46t 4v9 29 4va 3g 6a 32 3ut r8 4vb 1ko c9 13 2w4 2l 4vc
+4vd 29 4ve
+12r 29 4vf 13 46g 2f 2qg eo 2w4 1a 2l 4vg 3b6 12 1a 3gd 4vh 3g vn
+1ww 4vi 45n lg 49l 2l 1rc 13 4vj lc 91 4ir 29 4vk 13 4vl 91 4z
+d4 29 t3 c 3o3 3y3 3g 4vm 13 4vn c9 13 1r wn 32 1pv 4vo 29 b3 9i
+4vp 1a 2l 3qt 1mw 4vq 89 32 5u 3t2 1vn 4vr 3g 4vs ca
+4vt 13 4vu 1gs l 3g 4vv 13 4vw 4vx 32 29 4vy 2q 2o2 2l 4h7 4vz 1fh
+hh 91 4fw 49l 2l 4w0 5q pw 2w4 29 xa 29 3cb 1a 4w1 np 3g 3f4 wn
+39l 4w2 3g 2cl 8n 45k 4w3 2l 4w4 32 1ox 29 w5 c 4fh 4w5
+4bs 1n 4w6 ff b3 o6 ti eo 4w7 1ag 1a 2w4 2l 4w8 13 4w9 1a 2l 1j6
+3rr 4wa 2w4 2l 3cb 29 49l 13 4wb 4vv 29 2f9 13 4wc 4wd 4a
+2nw 29 4we 2l 420 29 1af qy eo 3iq 2q w3 4wf 2l 1z9 13 3yz 16 490 b3 qy
+2w4 1n 14g 3iy 13 ij 32 455 130 3g 4wg c 48z 13 3jo bj uf
+4k4 29 4ve 2q 2l 12p 32 4wh 4wi c kr 49l 3g tc cb w3
+12r 1a 10r 4wj 3g 4wk ca c9 13 5p 1mw 4vq 89
+xf 29 4z 1km
+1v9 29 2kz 13 37v wn 1km 2l 4r1 29 4wl 3uo 13 1th 1a 3c1 3ki 13 mc 16x
+4ay 4rg 3g 4wm 32 5u 4wn 2l 4m 11t 4wo 30x 29 4wp 32 4wq ca
+4wr 13 1gi 4ws zt 4wt lr 2l 4wu 1n 4fw 3lz 1a 4wv 13 4ww 32 1ry
+4wx 13 4wy tu 1n 4pf 13 1la tu 1n 3hp 1a 4wz 3g 1h3 29 5q o6 uf
+4x0 3g 1x3 5q 4g3 4x1 1a 4x2 32 lc tu 1xi 4cg js fs wn
+191 1n9 3xu 29 3s7 2q 4gq 4x3 29 4x4 13 29r 4a 4x5 29 4x6 3g 4x7
+4x8 1cb 13 4x9 4a 18p 4xa 2l 4xb 29 4xc 1a bv 29 4xd 13 4xe 32 5u 4xf 13 4xg
+1t4 29 vw c 13u 3g dk 1a ee ca c9 8 el 1a 2l 4xh 32 29 4xi o6 uf
+362 1a 2l 4xj c 1km 1a 4xk 3sa lr 3g 4xl 4xm 3j2
+53 2l 4xn l5 l6 8 32 4xo 29 vw c 13u 4f 3g 3j9 mz 13 3ja
+42 nh 4xn 2l 1fw 4xp 1a 4xq ca 3d4 32 o9 29 mz 3g 4xr
+2s6 3g 1l9 kw 34x 1a 24b 13 4h4 3m 2l 4xs 3g 4xt 42 16 4xu 13 4a
+1km 1a xf 3g 4fk 40p c 2l l6 eo lg kl 4wo 4wn 1a 2l 2d1 4xv 3g 4xw 32 5u
+4xx 29 2pa
+4xy 29 4xz 13 4y0 5q 13 4y1 32 lc 2w4 1a 1d8 2sp ff 9j 32 2l 13u 29 24b 1a 1n 4y2 9j o6 uf
+4y3 3g 304 91 4y4 4y5 304 4y6 4y7 qm c 4y8 5q 2l 4z
+4y9 1a 4ya 32 2rd 2eu 13 1t6 1a 2w4 2l 2q5 lg 4yb 13 4dj 16 4yc 32 2f wn
+1on kw 4yd 29 4ye 32 ok 41y 13 4yf 2w4 2l 4yg 29 40b ff 4yh 1a 4yi
+4yj c 4yk 15d 29 3n 3g 4yl c 3xf 29 3me 1a 2xg 4g9 97 c 4ym ca c9 9i
+4yn 2l 3ie 2r6 3g 4yo 2f 3t5 4yp 13 3wu 5q 2l 4yq
+4yr 2l 41s ff 4ys 32 4yt 3n 29 4yu 13 4yv lc 4yw c 1gs 3g 4dx 17m ot wn
+109 2w4 2l 41y 29 4yx 3g lg 4yy 1a 4yz 4z0 ka 5q 13 4z1
+yx yy ni 12n 2nu 1n 4z2 13 1i6 38r 1a 1ks 4z3 3n 13 4z4 wn
+4xz c 2l 2d6 4z5 qy bj 2l 4z 8 42 3av 1a 1zz 2fq 2l 109 4yx 29 4h3 1a 2xg 1n 4z
+4z6 1a 4z7 4z8 2l 3ig 1a 4z9 2fb 13 4za c9 3g 4hs 32 5u b3 o6 uf
+4zb 3ct 1gy 2w4 2l 40c c 3io 68 4zc 1dm 13 lc 5q 1a yp
+4zd 4ze 2q 29 44y 2l 3xz eo 3n 13 4zf 32 5u mz 2l 4a6 49a 1n 4zg
+4zh 32 2rp
+9x 4zi 29 4zj 1a 4zk 4ff 4zl 29 4zm 2l 2jb 29 4zn c 4w0 4zo 1a ti
+4zp 29 4zq 21k c 3o5 13 4zr 4zs 11u 4cg 4zt 1n 4zu ni ow 2l 4zv 4zw
+3wh 2w4 cb 3g 4zx 1a 4zy 21b 3lo 13 3d3 4zz 1a 421 zd wn
+2jb 2l 500 1iu 4f 3lo 29 324 13 501 502 cb c 4qa 3g 3nq 5q 13 mq ym
+3wg 2l 15b 13 503 35c 32 29 2oq 3g 2gv 1br 29 2oq 1a ok
+2rx 2jb 3g 504 13 3yd 2w4 2l 4zs 32 2l 505 1n 506 1n 4z 507 1a 508 13 509
+4gk 32 1zb 4gk 9i eo 35c 13 50a 5q 3g 2w4 29 50b 32 180 40p o6 uf
+3iu 1vn 50c 1a 2rq kp 50d 3g 50e 50f 50g 2l 3h5 4rf 4xo 1a 4el
+50h 29 50i 1pf 50j 1a4 50k 329 29 50l 3g 50m 1a 3sf 50n wn
+2w4 2l 50o 21k 29 4zp 13 35d 1a 50p 50q ff 50r 13 50s c 50t 29 34g 1a 50u
+1ze 1a 3yy 50t 3g 47g 13 50v ni 50l 3g 304 y 304 32 50w 1ko
+50x dl 2s6 3g 50h 4a 4ji 36n 2q 4fm c9 2l 4fl c 2l 2d6 50y 29 mz o6 ti
+2w4 2l 2nw 1a 50h 50z 13 510 1ie 1br 29 2v 4f c 67 60 24 1n 1l 3ck 32 17t wn
+511 2l3
+512 c 513 13 514 2w4 2l 5a 29 1uu 32 5u b3 13 3ni 32 5u 15r 515 1fh
+516 29 b3 13 517 1a 2ww 32 518 2l3 3g 2x6 1n lc 519 13 51a 32 51b 1ko c9 qt
+42 4a vw 1a 1h3 ln 51c 1a 4rq 3h 29 51d cb 2l 1ev 51e 32 1ry
+hh 1iu 4f 2w4 29 1a3 51f 13 ac 178 c 2l 51g 18y 32 427 13 51h 5q 1b3 uf
+p3 3g 51i c9 2l 51j 29 4p4 51k 11t 3l5 cb 29 51l 11u 51m 1a 1n 51n 2pu 159 9i
+51o 13 51p 51q 4f 51r 51s 458 51t o6 1q2 ni 51u c 2l 1kq 1t1 wn
+1on kq 51v 13 51w 51x 5q 1a 3em 2w4 2l 3ic p3 29 11 13 51y
+51z ib 2l 520 29 4z 36n 3g 521 522 29 47v 29 10r 4ib qy
+4p4 51k 1a 2l 523 29 zh 3g 524 51l 2l 2d1 525 32 2f 526 ca o6 2l l6 8
+527 b3 1a 1n 528 143 3g uf ni 2cn c nh cb c 2l 529 bj x
+52a 4jd 13 52b 1a4 2w4 2l 3om 1a 2s5 97 13 52c 1a vn
+1mx pc 29 52d 1a 2l 3yk 29 3ky 1a 2d0 52e 32 4jh 24f 3g 2bu 3cs
+52f 2l3 2l 4m 1n 52g eo lg 24f 29 44f 1a 4yz 2l 13u 1n 1ac 13 52h 32 wd
+52i 29 52j
+52k 29 52i 1a 2l 52l 8w 1a 52m zt 52n 29 52j 3g 4m 4fw 3j1 ff s1 13 52o ca
+52p 32 2f 2l 3ie 52q 2f 3t5 52r lc c9 2l 1b4 91 6d 52n 13 1d1 4h3 1a 4z
+52s 1a 52t 52u 1a 2l 52v 29 4jf 32 52w hh 1a 38t 29 52n 4f 32 29 52x 3g 4p5
+1c0 p3 2l 52q 13 52y 27j hh 13 52z 1a 530 32 5u 5q 1a ok
+531 o6 uf 2w4 2l lg 1wo 13 532 29 4jf 13 28z 533 9i ni 4h7 534 wn
+9i eo 535 2q 536 zt 287 13 537 1ag 2fl 2l 60 ht 538 3j2
+lg 3se 2l 539 1a 2l 53a 1ka c 2ra 1n 2nj 5q 3g 3ie 1rx 2f wn bj uf
+p3 2l 3mp 1a 4ix 53b 13 3pk 3zm eo 2rl 13 2cp 53c 2l 3h 32 2f 2ni
+43f 6d s1 3g 3ep 16 1s3 4a 32 5u 53d cb 2l 53e 1a 53f 51n
+52z 13 53g kq 29 53h 2l 4kq 3g 53i 14r 53j 1a 1yy
+53k 29 53l 2l 2n9 32 5u 53m 29 vw c 2l 52 15r 89 1a 53n 53o b3 8
+2w4 2l 4lk 29 53p 53q 13 53r 52j 29 4jf 29 dk 1a 47u 3se 29 4jf 13 2l1 4jh
+53s 29 52i c 23u 53t 2l 16k 1n 13u 1a 4hu 91 pw 35c 13 53u ca
+53v 29 kq
+53w 13 53x 3ga ow 2l 53y 2q 3zh 1a 4kt 89 1po 13 4ir 29 in 29 vw 1a 53z wn
+540 29 4vo 2l 2rs pw 18e 29 541 1a 542 2l xe c 470 29 543 o6 uf
+544 2q o6 2l 8e 32 545 13 546 1nc 53v 1a 547 c9 2l 548 29 549 qy
+2w4 2l 4ap 32 54a 13 3r5 17m 54b 29 2r9 13 54c 54d uv 32 54e 54f wn
+1cr ow 29 54g 167 32 1f4 3cf 8w 1a 1i1 2q1 29 54h 11t 54i 29 3n 29 2n 159
+54j ff 5q 13 54k 11b 32 54l 2w4 1a ow 2l 54m 9i 32 5u 2mc 13 2f 3px
+52 3g 54j ff 5q 9i 3n 29 4jf 13 6x wn t0 sn 54n 29 38r 1a 54o 13 54p 48h
+47p 11t 4uy 13 c5 54q qm c hh 13 502 5a 32 29 4od 89 2l 54r
+2w4 2l 3r5 4a 54s 13 54t 3ky 1a ow 32 3m c 3za 13 3je ht 54u 5q 1a 4a
+5h 9k 91 54v 4o6 3g 54w 89 9j 32 2l 54x 54y 29 167 3g 1x3 c9 qy
+38t 29 3je 13 54z 3wb ow 2l 52 c c6 9i 32 a5 29 550 13 2w4 29 2xs 1a 551
+lg sa 3h c 18e 13 54p yy ni 552 16 2j6 32 n8 4bb 3g lc 17v ff 12 3g 4a
+3cl 32 nh 1a 2l 4j 553 eo 2mr 1p7 2rl 13 554 1aj cb 2l 1vo ca
+555 29 556
+2fx 29 557 1a 558 2w4 2l 3o3 2au 29 559 r8 32 55a
+55b 2l 3h 55c 5q 11u 55d 1a 55e 55f c 55g 13 3zn ca 1xc 3g vn
+fu 1a 15e 55h 13 55i 17m 55j 2w4 1a p3 2l 29x k3 15r af 55k b3 7 32 3d1 1fh
+3qg h4 c 1ks 1a 4ix 5y 55l 13 55m 1fh 4sg 4a 556 9i 32 5u
+1pe 29 55n 13 55o 32 55p xf 13 2ot ni p3 2l 55q 1ma ff 55r 1a 180
+4iw 55s 1rm 1mu 13 55t ni 5y 32 2l 5m 55u 30c
+55v 1a 55w 2w4 13 1t6 1a p3 2l 55x 2q q8 55y 13 55z 32 560 2df
+1fq 4cv ni 470 89 29 4iw 2l 2a1 561 ff b3 1e 2d
+1fd 29 1ro 1k6 1a 562 13 563 4f 564 wn 2w4 2l 565 13 566 4kz qy
+2rx k3 2l p3 29 567 15b 29 17v 16 3md 568 2q 569 3g 56a
+3ik 13 56b 4g6 56c 2n 13 56d 56e 5q 1a 56f 3ww ni 559 1a 2l 4k 13u 1n 13y
+56g 56h 1a 2l p3 3g ee wn 32 56i 143 cb 3g 3pw 4wo 1a4 3ob wn
+fu 1a 2l tg 14f eo lg tg 13 2w4 2l 3v3 1a 12q 9i 32 2l 17t wr
+56j ff 56k
+56l 13 56m 56k 32 2f hb 1a 56n 200 29 56o 13 2w4 2l 4b6 1t1 4z2 lc 5q 1a 180
+56p 1a 3t9 zt 56q ff fw 2l 4bs 1n p3 29 56r 13 56s b3 159 o6 uf
+56t 2f 56u 32 56v 56w 29 km 13 56x 56y 41b 29 dl 91 427 304 56z 32 5u
+np 16 570 4mm 571 29 572 1a 2oo 2w4 2l dt 2l 8 32 4z 573 13 574 1i6
+575 29 uf 2kz 1a iw 13 576 ni 4kx 13 577 3u4 3g 578 1nj 1a 49a 29 130 13 4ez
+4d4 1a 579 o6 2l l6 ni 57a 57b 1fh b3 ff c9 7 eo
+57c 2r7 3sx 1a 57d lg 130 1a 2l 56k 57e 57f 4kq 3g 39d wn
+381 1il gk 5q m3 4m ds 57g 4xn 29 16l 57h 29 3a2 3g 11w
+57i 1a 5x 56p 29 57j 13 129 4x9 lg b3 3g 57k lc 1n7 1n 57l
+9i eo 57m 13 57n tu 3g 57o r8 57p qm c hh 13 4e4 32 4vu 5q 3g 57q 8
+2w4 2l 130 29 57r 13 57s 29 57t 1n 57u 5q pw 56o 29 4yj 1a 57v
+57w 13 1tl 1a 56p 13 3zb 329 29 3jy 2l 1mo 1iu 4f 57x 4a 32 57y ca
+49k c 2l 4gc 57h 29 3a2 3g 56k 29 4jf 13 57z 5q pw 580 32 581 ca
+mz 582 583
+lg 583 29 584 2l 3jz 32 2f 2rl c xe 13 33w 5q 3g 1qf
+585 29 3ky 1a 3w0 3g 2xs 1a lc c9 2l 4s1 32 586 13 587 jc 29 3wy ff 2rm cb 9i
+p5 2l 588 1a nj 589 58a 2l 4nq 2q 3o4 r8 32 58b 49j 32 fs 58c
+3r 1ts 1a 3n2 3ym 58d o6 uf 2w4 2l ng ff qm 58e 3g 58f 58g 1a 58h
+58i 1n 58j 1n 1s3 wd 4sl 13 58k 58l c 58m 17 32 5u c9 8
+1cr 58n yu 29 58o 1a 58p 2jc 2w4 2l 58q ff 58r 1a 58s
+3sr 29 2xs 3g 3si 1a 58t 4a 58u 3ep 16 jq 13 58v 17v ff 58w 3g 3vh bj uf
+ad 32 2l xe 29 4wp o6 uf ni 1ks 1a 4ix 58x 1n 1t3 6c 1fh y5 13 2w4 2l 58y
+58z 32 1ex 1a 590 c 2l 591 29 2xs 3g 592 32 593 hh 3g 3w0 29 3n5 o6 uf 32 2nd
+2w4 1n 17s 594 c 34r 13 595 596 13 597 598 16 1n 3q0 13 599 wn
+3c0 29 12r 1a 59a 59b 2l 6c 2l 59c 13 2qz 4a6 g3 13 4mm
+3mr 32 59d 1nb 4vv 1a 2l 59e 32 39l 3ig cb 3g 43y 2as 5q 32 ok
+3xy 1n 59f eo 583 2q 2l 3ig 7b 16 2xs 29 34g 3g 59g 4vv 3g 59h 1fh
+2rc 29 59i
+1tz 29 59j 3g 59k 46w 59l 50f 1ax 2ps 1a 4fx 5q 2l 4cg 59m 1a 59n uf
+59o 29 2w4 3g 59p c9 2l 42 4a 3iu 29 4yv 13 59q 1qs 29 4w6 59r 4z 59s 9i
+59t 29 1sf c 45g 4a 2p8 29 jc 1a 3yx 1n 3j 1n 3fc 1a 4je 32 5u 4nf 2l 11 13 59u
+1mp c 2e7 59i 13 59v 1a 58k 4yv 1n w8 29 59w 1a 4sd 32 59x 59y 1n w1
+59z 29 2f0 1a 5a0 3g uf 1mw 5a1 16 5a2 13 2s7 5q 11u 57q 15d 1n 4z
+2dd 4m9 c9 2l 4g3 8w 1a vh 29 5a3 13 5a4 17m 508 13 5a5 32 5u 3tj qy
+5a6 32 5a7 4lu 3g 4m 4fw 2n 13 5a8 cb c 3q3 1a 4rq c9 9i 32 5u
+5a9 4yv 29 4b6 32 1x5 11t p3 3g 4st c9 2l 3iu 1a 3oa 13 5aa 5q o6 ti
+5ab 4i3 b2 5q 1a 5ac 13u 4f 3g 5ad 1a fs 1uy t0
+5ae 2l lg 17v ff 5af 13 5ag 2f 49f 2w4 2l 5ah 29 li 1a 5ai 5aj 1eo 1n 5ak
+qg 1a 5al 5am 29 1nb 10i 4lu 29 t4 1a 3kl 5an 5ao 3g 5ap 5aq 32 180
+3rc 2l 1lh 2f wr 5ar 29 uf 5as 2l 5at 89
+4fx 59i 13 2e1 9j 13 27j 2w4 2l lg 3oa 13 2qq 5q 3g 5au 1a w1
+405 13 5av 11c
+405 5aw 29 3xc 2l 3mv 4a 2oy 2q 5ax r8 29 d5 13 5ay 2df
+5az 29 5b0 32 2f 5b1 3ko 1n 5b2 29 5b3 3g 55w 2jc 1a 2l 3ie 4qp 13 5b4 ca
+5b5 b3 1a 5b6 13 5b7 32 2l 5b8 16 1n 5b9 3g uf ni 5ba 2q 2l 49s 1a 4ix 5bb 1fh
+2fv lc 3ky 1a 2w4 2l 8k 234 5bc 29 4mb c 4hr 32 5bd 13 5be
+5bf 5q 13 2qs 32 5bg wn 5bh 29 2jc 2l 2p1 5bi 2b9 4f 1a 5bj 4a b3 9i
+1on kw 5bk 29 4rs 2q 2d1 371 29 3ek 13 5bl 11b 32 29 ay 3g ud
+5bm 1a 3xt 3ek 2l u6 29 5bn 13 44b 5bo 29 5bp 2q he 16 55y 13 5bq 1ko
+101 2l lg 5br 13 2nf 1iu 4f 5bs 17v 16 ys 89 5bt 3zm
+5bu zh 2l 280 1n ij eo 52 15r 6a 5bv ym c9 2l 3r 7
+2w4 3g 5bl wn c9 2l 34g c 2l 2d6 5bw 89 29 5y qy c9 9i ni lg 1lw 5bx
+1mx 2v 2q 5by 5h 5bz 1a 5c0 4f 89 13 5c1 2q o6 487 5bd 13 5c2
+5c3 3g 5c4 11 5c5 1a 47r 2ws 29 xf 13 2w4 2l zg 29 371 29 5c6 1a 5b7 5q 1a 2f ca
+lg q7 2l 34v 3fw 29 5h 371 1a 1n 1ra 5c7 1n pw zh 13 5c8 bj uf
+5c9 29 5ca
+5cb 5cc 1a 5cd 4a 2w4 29 5ce ff 5cf 2l 5cg 46g 5ch 5ca 32 5u b3 qy
+5ci 1a 4nu 3uc c9 2l 3h 3sq 5cj 3hr 1n 5ck 1a 5cl 5cm o6 uf
+3al 29 5cn 39v 29 164 5co 1a 5cp 5cq lr 2l 5cr 17v 16 2f 5cs 13 5ct
+pd 3g 5cu 4a c9 2l 3mw 16 1n 5cv 91 5cw 91 pw 40f 29 9o hl qy
+5cx 1a 4a 5cy 13 nx 5cz 1a 5d0 32 5u 4yu 13 5d1 lc tu 89 3yy
+5d2 ff rm 11u 5d3 1n 4z 1pm c lg 5d4 2l 5d5 1a 1n 5d6 q1 13 5d7 wn bj uf
+5d8 29 58o 5d9 ff 5da 13 1m9 1a 5db 29 2ns 3g 24b 1a 1kp 5dc 16 180 5dd 3g uf
+2w4 2l 5ca 29 5de 1a 1d1 32k 2m1 5df c 5dg 13 1tr 5q 13 3xw 4a
+5dh 1or 5di 1n 5dj 3g 5dk 16 5dl 29 1yp 13 2nz 1a 542 4a6 5dm
+k0 c 2l 1po 13 4en 4f 29 17v ff k9 3g 5dn pw 2ru 13 3e9 ca
+1a 1n 1jd sn p1 5do 15r 5dp ff 143 13 2w4 2l 35m 1n o0
+1uf 29 kq 13u 3g 1vu 1f2 c9 8 9o hl 29 3ig 1a 2l 1ge 29 5dq 3g 3o2 wn
+4m 31k 1a 3k5 1bq 2w4 2l 5cy 13 5dr sn 24e kp 13 5ds 5dt
+5du
+3cd 13 1tl 1a ow 2l 4ir 29 5dv 13 40f 29 hl 1a 5dw 5dx 1a 41e 3xo
+41j 1a 5dy 2vx 29 5dz 11u 5e0 5e1 29 5e2 o6 1q2 ni 2w4 2l 5e3 13 5e4 wn
+3zj 1h4 29 1nb 1a 1fg 13 530 32 5u 5e5 2l 2cq 1a 2ty 3g gk 15r 5e6 xm o6 uf
+1cr 5e7 5cs 1a 5e8 tc 29 5du 1a 2w4 29 24b 2l 5e9 1a 180
+4y3 29 4ly 1a 5ea 54x 5du 1a 2l 5eb 4z 5ec 3g 39d wn c9 9i
+5ed 5ee 1py 2l y5 29 5ef c 9k 13 2gt 5eg 2w4 3g 5eh
+5ei 5ee 3sx 2l 35s 2b ym 5eg 3sx 2l 35s 2ni
+5ej 32 mg 2l 5ek 5q 29 2um 5el 29 hh 3g 5em 29 1b6 qy c9 19b
+4g3 1a 5al 5en 29 2q3 3g 2kr tc 29 21b c 5eo 1a ok 15d 1n 4z
+32 2l 1xs hh 13 5ep 5q 1n 2um 1a4 2w4 2l 5eq 1n xa 29 1af 1a 2bu wn
+5er 1rm 1nb 2w4 2l b2 54s c 3oa cb 29 5du 13 33v ow 29 1gq r8 5es
+5ed 5eg 1py 1n 5et 5eu 13 5ev wn
+5ew 29 sa 3qc 29 3u9 2q 34x 1a 5ex 4xu 3g 2s3 1fh
+2h6 29 4z du
+5ey 5ez 29 5f0 13 yx wn 2w4 2l 1on 5f1 29 5f2 o6 3k1 ff 5f3 29 du 1a 3pb
+5f4 2l 5f5 13 5f6 ca 3ck 5f7 29 5f8 cb 3g 5f9 ff 89 1a 5fa 3ob ca
+4ux 1a 4hn 5fb 1n 487 21b 29 5fc 1a nj 47u 433 1n 5fd
+5fe 1a 1da 5ff 2l 5ez 1a 5fg 17m 5fh c 5fi 13 5fj 3zm 4jf 1n 4z 5fk qy 32 5u
+5fl 13 5fm 4oc 5fn 32 5fo cb 13 1mm 1a 2ak 1a 3cf 1n 29 2q3 13 2q2 42 o6 uf
+47r 5fp 1a 2l 4kn 16 5fq 53h 3g 3io 4yg cb 5fr
+5fs 3se 5ft 1a 5fu 5fv 29 5fw 5fx
+du 1a 5fy 13u 4f 3g 5fz d5 3g 5g0 2rx 48a 2l 48a o6 pw fs 2ko
+5g1 1a 40c 13 5g2 5g3 3g 38t 1a 2p3 c9 2l 4n8 5g4 32 5u 5g1 o6 ti
+5g5 3g 5g6 143 13 5g7 82 4kn 13 445 du 11u 4cg 5d3 1n 4z
+qt l 2w4 2l 5g8 1a lg 3se 29 5g9 13 5ga 5gb 5q 3g 1bi
+5gc 2q 2l 5gd 13 5ge 32 29 ox 44y 3g 3le 29 1oy 59f
+5gf 1a 2l 5gg 55h 13 3p1 17m 2w4 2l 82 1n 13u 1n 57n 3se r8 32 1x3 d5 13 2nq 35b 1ah`,
 // kanji|Chinese-style readings|Japanese readings|meanings
 kanji: `
 一|いち、いつ|ひと、ひと(つ)|one, one radical (no.1)
+丁|ちょう、てい、ちん|ひのと|street, ward, town
 七|しち|なな、なな(つ)、なの|seven
 万|まん、ばん|よろず|ten thousand, 10,000
 丈|じょう|たけ、だけ|length, ten shaku, measure
@@ -11058,8 +19128,10 @@ kanji: `
 並|へい、ほう|な(み)、なみ、なら(べる)、なら(ぶ)|row, and, besides
 中|ちゅう|なか、うち、あた(る)|in, inside, middle
 丸|がん|まる、まる(める)、まる(い)|round, full (month), perfection
+丹|たん|に|rust-colored, red, red lead
 主|しゅ、す、しゅう|ぬし、おも、あるじ|lord, chief, master
 久|きゅう、く|ひさ(しい)|long time, old story
+乏|ぼう|とぼ(しい)、とも(しい)|destitution, scarce, limited
 乗|じょう、しょう|の(る)、の(り)、の(せる)|ride, power, multiplication
 九|きゅう、く|ここの、ここの(つ)|nine
 乱|らん、ろん|みだ(れる)、みだ(る)、みだ(す)、みだ|riot, war, disorder
@@ -11072,6 +19144,7 @@ kanji: `
 二|に、じ|ふた、ふた(つ)、ふたたび|two, two radical (no. 7)
 互|ご|たが(い)、かたみ(に)|mutually, reciprocally, together
 五|ご|いつ、いつ(つ)|five
+些|さ、しゃ|ち(と)、ち(っと)、いささか|a little bit, sometimes
 亡|ぼう、もう|な(い)、な(き)、ほろ(びる)、ほろ(ぶ)|deceased, the late, dying
 交|こう|まじ(わる)、まじ(える)、ま(じる)、まじ(る)|mingle, mixing, association
 京|きょう、けい、きん|みやこ|capital, 10**16
@@ -11090,9 +19163,11 @@ kanji: `
 件|けん|くだん|affair, case, matter
 任|にん|まか(せる)、まか(す)|responsibility, duty, term
 企|き|くわだ(てる)、たくら(む)|undertake, scheme, design
+伊|い|かれ|Italy, that one
 休|きゅう|やす(む)、やす(まる)、やす(める)|rest, day off, retire
 会|かい、え|あ(う)、あ(わせる)、あつ(まる)|meeting, meet, party
 伝|でん、てん|つた(わる)、つた(える)、つた(う)、つだ(う)|transmit, go along, walk along
+伯|はく||chief, count, earl
 伴|はん、ばん|ともな(う)|consort, accompany, bring with
 伸|しん|の(びる)、の(ばす)、の(べる)、の(す)|expand, stretch, extend
 伺|し|うかが(う)|pay respects, visit, ask
@@ -11100,6 +19175,7 @@ kanji: `
 位|い|くらい、ぐらい|rank, grade, throne
 低|てい|ひく(い)、ひく(める)、ひく(まる)|lower, short, humble
 住|じゅう、ぢゅう、ちゅう|す(む)、す(まう)、ず(まい)|dwell, reside, live
+佐|さ||assistant, help
 体|たい、てい|からだ、かたち|body, substance, object
 何|か|なに、なん|what
 余|よ|あま(る)、あま(り)、あま(す)、あんま(り)|too much, myself, surplus
@@ -11114,17 +19190,21 @@ kanji: `
 保|ほ、ほう|たも(つ)|protect, guarantee, keep
 信|しん||faith, truth, fidelity
 修|しゅう、しゅ|おさ(める)、おさ(まる)|discipline, conduct oneself well, study
+俺|えん|おれ、われ|I, myself
+倉|そう|くら|godown, warehouse, storehouse
 個|こ、か||individual, counter for articles
 倍|ばい||double, twice, times
 倒|とう|たお(れる)、だお(れ)、たお(す)、さかさま|overthrow, fall, collapse
 候|こう|そうろう|climate, season, weather
 借|しゃく|か(りる)|borrow, rent
 値|ち|ね、あたい|price, cost, value
+倫|りん||ethics, companion
 偉|い|えら(い)|admirable, greatness, remarkable
 停|てい|と(める)、と(まる)|halt, stopping
 健|けん|すこ(やか)|healthy, health, strength
 側|そく|かわ、がわ、そば|side, lean, oppose
 偶|ぐう|たま|accidentally, even number, couple
+傍|ぼう|かたわ(ら)、わき、おか、はた|bystander, side, besides
 傘|さん|かさ|umbrella
 備|び|そな(える)、そな(わる)、つぶさ(に)|equip, provision, preparation
 催|さい|もよう(す)、もよお(す)|sponsor, hold (a meeting), give (a dinner)
@@ -11159,11 +19239,16 @@ kanji: `
 円|えん|まる(い)、まる、まど、まど(か)|circle, yen, round
 冊|さつ、さく|ふみ|tome, counter for books, volume
 再|さい、さ|ふたた(び)|again, twice, second time
+冒|ぼう|おか(す)|risk, face, defy
 冗|じょう||superfluous, uselessness
 写|しゃ、じゃ|うつ(す)、うつ(る)、うつ、うつ(し)|copy, be photographed, describe
+冠|かん|かんむり|crown, best, peerless
 冬|とう|ふゆ|winter
 冷|れい|つめ(たい)、ひ(える)、ひ(や)、ひ(ややか)|cool, cold (beer, person), chill
+凌|りょう|しの(ぐ)|endure, keep (rain)out, stave off
 凍|とう|こお(る)、こご(える)、こご(る)、い(てる)|frozen, congeal, refrigerate
+几|き|きにょう|table, table enclosure, table or windy radical (no. 16)
+凡|ぼん、はん|およ(そ)、おうよ(そ)、すべ(て)|commonplace, ordinary, mediocre
 処|しょ|ところ、こ、お(る)|dispose, manage, deal with
 出|しゅつ、すい|で(る)、で、だ(す)、い(でる)|exit, leave, go out
 函|かん|はこ、い(れる)|box (archaic)
@@ -11179,12 +19264,14 @@ kanji: `
 制|せい||system, law, rule
 刷|さつ|す(る)、ず(り)、ずり、は(く)|printing, print, brush
 券|けん||ticket
+刹|せち、せつ、さつ||temple
 刺|し|さ(す)、さ(さる)、さ(し)、さし|thorn, pierce, stab
 刻|こく|きざ(む)、きざ(み)|engrave, cut fine, chop
 則|そく|のっと(る)|rule, follow, based on
 削|さく|けず(る)、はつ(る)、そ(ぐ)|plane, sharpen, whittle
 前|ぜん|まえ|in front, before
 剣|けん|つるぎ|sabre, sword, blade
+剥|はく、ほく|へ(ぐ)、へず(る)、む(く)、む(ける)|come off, peel, fade
 副|ふく||vice-, assistant, aide
 割|かつ|わ(る)、わり、わ(り)、わ(れる)|proportion, comparatively, divide
 創|そう、しょう|つく(る)、はじ(める)、きず、けず(しける)|genesis, wound, injury
@@ -11200,18 +19287,21 @@ kanji: `
 勇|ゆう|いさ(む)|courage, cheer up, be in high spirits
 勉|べん|つと(める)|exertion, endeavour, encourage
 動|どう|うご(く)、うご(かす)|move, motion, change
+勘|かん||intuition, perception, check
 務|む|つと(める)|task, duties
 勝|しょう|か(つ)、が(ち)、まさ(る)、すぐ(れる)|victory, win, prevail
 募|ぼ|つの(る)|recruit, campaign, gather (contributions)
 勢|せい、ぜい|いきお(い)、はずみ|forces, energy, military strength
 勤|きん、ごん|つと(める)、づと(め)、つと(まる)、いそ(しむ)|diligence, become employed, serve
 勧|かん、けん|すす(める)|persuade, recommend, advise
+匂||にお(う)、にお(い)、にお(わせる)|fragrant, stink, glow
 包|ほう|つつ(む)、くる(む)|wrap, pack up, cover
 化|か、け|ば(ける)、ば(かす)、ふ(ける)、け(する)|change, take the form of, influence
 北|ほく|きた|north
 匹|ひつ|ひき|equal, head, counter for small animals
 区|く、おう、こう||ward, district
 医|い|い(やす)、い(する)、くすし|doctor, medicine
+匿|とく|かくま(う)|hide, shelter, shield
 十|じゅう、じっ、じゅっ|とお、と、そ|ten
 千|せん|ち|thousand
 午|ご|うま|noon, sign of the horse, 11AM-1PM
@@ -11221,6 +19311,7 @@ kanji: `
 協|きょう||co-, cooperation
 南|なん、な|みなみ|south
 単|たん|ひとえ|simple, one, single
+博|はく、ばく||Dr., command, esteem
 占|せん|し(める)、うらな(う)|fortune-telling, divining, forecasting
 印|いん|しるし、じるし、しる(す)|stamp, seal, mark
 危|き|あぶ(ない)、あや(うい)、あや(ぶむ)|dangerous, fear, uneasy
@@ -11242,10 +19333,12 @@ kanji: `
 受|じゅ|う(ける)、う(け)、う(かる)|accept, undergo, answer (phone)
 口|こう、く|くち|mouth
 古|こ|ふる(い)、ふる、ふる(す)|old
+句|く||phrase, clause, sentence
 叫|きょう|さけ(ぶ)|shout, exclaim, yell
 召|しょう|め(す)|seduce, call, send for
 可|か、こく|べ(き)、べ(し)|can, passable, mustn't
 台|だい、たい|うてな、われ、つかさ|pedestal, a stand, counter for machines and vehicles
+叱|しつ、しち|しか(る)|scold, reprove
 史|し||history, chronicle
 右|う、ゆう|みぎ|right
 号|ごう|さけ(ぶ)、よびな|nickname, number, item
@@ -11262,16 +19355,20 @@ kanji: `
 吸|きゅう|す(う)|suck, imbibe, inhale
 吹|すい|ふ(く)|blow, breathe, puff
 呂|ろ、りょ|せぼね|spine, backbone
+呆|ほう|ほけ(る)、ぼ(ける)、あき(れる)、おろか|be amazed, disgusted, shocked
 告|こく|つ(げる)|revelation, tell, inform
 周|しゅう|まわ(り)|circumference, circuit, lap
 味|み|あじ、あじ(わう)|flavor, taste
 呼|こ|よ(ぶ)|call, call out to, invite
 命|めい、みょう|いのち|fate, command, decree
 和|わ、お、か|やわ(らぐ)、やわ(らげる)、なご(む)、なご(やか)|harmony, Japanese style, peace
+咎|きゅう、こう|とが(める)、とが|blame, censure, reprimand
 咲|しょう|さ(く)、ざき|blossom, bloom
 咳|かい、がい|せ(く)、しわぶ(く)、せき、しわぶき|cough, clear throat
 品|ひん、ほん|しな|goods, refinement, dignity
 員|いん||employee, member, number
+哲|てつ|さとい、あきらか|philosophy, clear
+唯|ゆい、い|ただ|solely, only, merely
 唱|しょう|とな(える)|chant, recite, call upon
 唸|てん|うな(る)、うなり|groan, roar
 商|しょう|あきな(う)|make a deal, selling, dealing in
@@ -11306,6 +19403,7 @@ kanji: `
 埋|まい|う(める)、う(まる)、う(もれる)、うず(める)|bury, be filled up, embedded
 城|じょう、せい|しろ|castle
 域|いき||range, region, limits
+執|しつ、しゅう|と(る)|tenacious, take hold, grasp
 基|き|もと、もとい|fundamentals, radical (chem), counter for machines
 堂|どう||public chamber, hall
 堪|かん、たん|た(える)、たま(る)、こら(える)、こた(える)|withstand, endure, support
@@ -11316,8 +19414,10 @@ kanji: `
 塩|えん|しお|salt
 塵|ちん、じん|ちり、ごみ|dust, trash, garbage
 境|きょう、けい|さかい|boundary, border, region
+墓|ぼ|はか|grave, tomb
 増|ぞう|ま(す)、ま(し)、ふ(える)、ふ(やす)|increase, add, augment
 壁|へき|かべ|wall, lining (stomach), fence
+壇|だん、たん||podium, stage, rostrum
 壊|かい、え|こわ(す)、こわ(れる)、やぶ(る)|demolition, break, destroy
 士|し|さむらい|gentleman, scholar, samurai
 声|せい、しょう|こえ、こわ|voice
@@ -11335,7 +19435,12 @@ kanji: `
 夫|ふ、ふう、ぶ|おっと、それ|husband, man
 央|おう||center, middle
 失|しつ|うしな(う)、う(せる)|lose, error, fault
+奇|き|く(しき)、あや(しい)、くし、めずら(しい)|strange, strangeness, curiosity
+奏|そう|かな(でる)|play music, speak to a ruler, complete
+契|けい|ちぎ(る)|pledge, promise, vow
 奥|おう|おく、おく(まる)、くま|heart, interior
+奪|だつ|うば(う)|rob, take by force, snatch away
+奮|ふん|ふる(う)|stirred up, be invigorated, flourish
 女|じょ、にょ、にょう|おんな、め|woman, female
 好|こう|この(む)、す(く)、よ(い)、い(い)|fond, pleasing, like something
 如|じょ、にょ|ごと(し)|likeness, like, such as
@@ -11347,8 +19452,10 @@ kanji: `
 始|し|はじ(める)、はじ(まる)|commence, begin
 姓|せい、しょう||surname
 委|い|ゆだ(ねる)|committee, entrust to, leave to
+姿|し|すがた|figure, form, shape
 娘|じょう|むすめ、こ|daughter, girl
 娠|しん||with child, pregnancy
+娯|ご||recreation, pleasure
 婚|こん||marriage
 婦|ふ|よめ|lady, woman, wife
 嫌|けん、げん|きら(う)、きら(い)、いや|dislike, detest, hate
@@ -11365,41 +19472,59 @@ kanji: `
 安|あん|やす(い)、やす(まる)、やす、やす(らか)|relax, cheap, low
 完|かん||perfect, completion, end
 官|かん||bureaucrat, the government, organ
+宙|ちゅう||mid-air, air, space
 定|てい、じょう|さだ(める)、さだ(まる)、さだ(か)|determine, fix, establish
+宛|えん|あ(てる)、あて、づつ、あたか(も)|address, just like, fortunately
 宝|ほう|たから|treasure, wealth, valuables
 実|じつ、しつ|み、みの(る)、まこと、みの|reality, truth, seed
 客|きゃく、かく||guest, visitor, customer
+宣|せん|のたま(う)|proclaim, say, announce
 室|しつ|むろ|room, apartment, chamber
 害|がい||harm, injury
+宴|えん|うたげ|banquet, feast, party
 家|か、け|いえ、や、うち|house, home, family
 容|よう|い(れる)|contain, form, looks
 宿|しゅく|やど、やど(る)、やど(す)|inn, lodging, relay station
 寂|じゃく、せき|さび、さび(しい)、さび(れる)、さみ(しい)|loneliness, quietly, mellow
 寄|き|よ(る)、よ(り)、よ(せる)|draw near, stop in, bring near
+密|みつ|ひそ(か)|secrecy, density (pop), minuteness
 富|ふ、ふう|と(む)、とみ|wealth, enrich, abundant
 寒|かん|さむ(い)|cold
 寝|しん|ね(る)、ね(かす)、い(ぬ)、みたまや|lie down, sleep, rest
 察|さつ||guess, presume, surmise
+寧|ねい|むし(ろ)|rather, preferably, peaceful
+寸|すん||measurement, tenth of a shaku, a little
 寺|じ|てら|Buddhist temple
 対|たい、つい|あいて、こた(える)、そろ(い)、つれあ(い)|vis-a-vis, opposite, even
 寿|じゅ、す、しゅう|ことぶき、ことぶ(く)、ことほ(ぐ)|longevity, congratulations, one's natural life
 封|ふう、ほう||seal, closing
 専|せん|もっぱ(ら)|specialty, exclusive, mainly
+射|しゃ|い(る)、さ(す)、う(つ)|shoot, shine into, onto
 将|しょう、そう|まさ(に)、はた、まさ、ひきい(る)|leader, commander, general
 尊|そん|たっと(い)、とうと(い)、たっと(ぶ)、とうと(ぶ)|revered, valuable, precious
+尋|じん|たず(ねる)、ひろ|inquire, fathom, look for
 導|どう|みちび(く)|guidance, leading, conduct
 小|しょう|ちい(さい)、こ、お、さ|little, small
 少|しょう|すく(ない)、すこ(し)|few, little
+就|しゅう、じゅ|つ(く)、つ(ける)|concerning, settle, take position
+尺|しゃく||shaku, Japanese foot, measure
+尽|じん、さん|つ(きる)、つ(くす)、つ(かす)、づ(く)|exhaust, use up, run out of
+尾|び|お|tail, end, counter for fish
 局|きょく|つぼね|bureau, board, office
 居|きょ、こ|い(る)、い、お(る)|reside, to be, exist
 屈|くつ|かが(む)、かが(める)|yield, bend, flinch
 届|かい|とど(ける)、とど(け)、とど(く)|deliver, reach, arrive
 屋|おく|や|roof, house, shop
+展|てん||unfold, expand
 層|そう||stratum, social class, layer
+履|り|は(く)|perform, complete, footgear
 山|さん、せん|やま|mountain
+岡|こう|おか|mount, hill, knoll
 岩|がん|いわ|boulder, rock, cliff
 岸|がん|きし|beach
 島|とう|しま|island
+崩|ほう|くず(れる)、くず(れ)、くず(す)|crumble, die, demolish
+嵐|らん|あらし|storm, tempest
 川|せん|かわ|stream, river, river or three-stroke river radical (no. 47)
 州|しゅう、す|す|state, province
 工|こう、く、ぐ||craft, construction, katakana e radical (no. 48)
@@ -11414,13 +19539,16 @@ kanji: `
 席|せき|むしろ|seat, mat, occasion
 帯|たい|お(びる)、おび|sash, belt, obi
 帰|き|かえ(る)、かえ(す)、おく(る)、とつ(ぐ)|homecoming, arrive at, lead to
+帳|ちょう|とばり|notebook, account book, album
 常|じょう|つね、とこ|usual, ordinary, normal
 帽|ぼう、もう|ずきん、おお(う)|cap, headgear
 幅|ふく|はば|hanging scroll, width
+幕|まく、ばく|とばり|curtain, bunting, act of play
 干|かん|ほ(す)、ほ(し)、ぼ(し)、ひ(る)|dry, parch, ebb
 平|へい、びょう、ひょう|たい(ら)、たい(らげる)、ひら|even, flat, peace
 年|ねん|とし|year, counter for years
 幸|こう|さいわ(い)、さち、しあわ(せ)|happiness, blessing, fortune
+幹|かん|みき|tree trunk, main part, talent
 幼|よう|おさな(い)|infancy, childhood
 幾|き|いく、いく(つ)、いく(ら)|how many, how much, how far
 庁|ちょう、てい|やくしょ|government office
@@ -11434,26 +19562,34 @@ kanji: `
 庫|こ、く|くら|warehouse, storehouse
 庭|てい|にわ|courtyard, garden, yard
 康|こう||ease, peace
+庸|よう||commonplace, ordinary, employment
+廃|はい|すた(れる)、すた(る)|abolish, obsolete, cessation
+廊|ろう||corridor, hall, tower
 延|えん|の(びる)、の(べる)、の(べ)、の(ばす)|prolong, stretching
+廷|てい||courts, imperial court, government office
 建|けん、こん|た(てる)、た(て)、だ(て)、た(つ)|build
 弁|べん、へん|かんむり、わきま(える)、わ(ける)、はなびら|valve, petal, braid
 式|しき||style, ceremony, rite
 引|いん|ひ(く)、ひ(ける)|pull, tug, jerk
 弟|てい、だい、で|おとうと|younger brother, faithful service to elders
+弦|げん|つる|bowstring, chord, hypotenuse
 弱|じゃく|よわ(い)、よわ(る)、よわ(まる)、よわ(める)|weak, frail
 張|ちょう|は(る)、は(り)、ば(り)|lengthen, counter for bows & stringed instruments, stretch
 強|きょう、ごう|つよ(い)、つよ(まる)、つよ(める)、し(いる)|strong
 弾|だん、たん|ひ(く)、ひ(き)、はず(む)、たま|bullet, twang, flip
 当|とう|あ(たる)、あ(たり)、あ(てる)、あ(て)|hit, right, appropriate
 形|けい、ぎょう|かた、がた、かたち、なり|shape, form, style
+彫|ちょう|ほ(る)、ぼ(り)|carve, engrave, chisel
 影|えい|かげ|shadow, silhouette, phantom
 役|やく、えき||duty, war, campaign
 彼|ひ|かれ、かの、か(の)|he, that, the
 往|おう|い(く)、いにしえ、さき(に)、ゆ(く)|journey, travel, chase away
+径|けい|みち、こみち、さしわたし、ただちに|diameter, path, method
 待|たい|ま(つ)、ま(ち)|wait, depend on
 律|りつ、りち、れつ||rhythm, law, regulation
 後|ご、こう|のち、うし(ろ)、うしろ、あと|behind, back, later
 徒|と|いたずら、あだ|on foot, junior, emptiness
+従|じゅう、しょう、じゅ|したが(う)、したが(える)、より|accompany, obey, submit to
 得|とく|え(る)、う(る)|gain, get, find
 御|ぎょ、ご|おん、お、み|honorable, manipulate, govern
 復|ふく|また|restore, return to, revert
@@ -11461,9 +19597,12 @@ kanji: `
 徹|てつ||penetrate, clear, pierce
 心|しん|こころ、ごころ|heart, mind, spirit
 必|ひつ|かなら(ず)|invariably, certain, inevitable
+忍|にん|しの(ぶ)、しの(ばせる)|endure, bear, put up with
+志|し|シリング、こころざ(す)、こころざし|intention, plan, resolve
 忘|ぼう|わす(れる)|forget
 忙|ぼう、もう|いそが(しい)、せわ(しい)、おそ(れる)、うれえるさま|busy, occupied, restless
 応|おう、よう、-のう|あた(る)、まさに、こた(える)|apply, answer, yes
+忠|ちゅう||loyalty, fidelity, faithfulness
 快|かい|こころよ(い)|cheerful, pleasant, agreeable
 念|ねん||wish, sense, idea
 怒|ど、ぬ|いか(る)、おこ(る)|angry, be offended
@@ -11472,11 +19611,16 @@ kanji: `
 怠|たい|おこた(る)、なま(ける)|neglect, laziness
 急|きゅう|いそ(ぐ)、いそ(ぎ)、せ(く)|hurry, emergency, sudden
 性|せい、しょう|さが|sex, gender, nature
+怪|かい、け|あや(しい)、あや(しむ)|suspicious, mystery, apparition
+怯|きょう、こう|ひる(む)、おびえ(る)、おじる、おび(える)|cowardice, wince, flinch
 恋|れん|こ(う)、こい、こい(しい)|romance, in love, yearn for
 恐|きょう|おそ(れる)、おそ(る)、おそ(ろしい)、こわ(い)|fear, dread, awe
 恥|ち|は(じる)、はじ、は(じらう)、は(ずかしい)|shame, dishonor
+恩|おん||grace, kindness, goodness
 息|そく|いき|breath, respiration, son
+恵|けい、え|めぐ(む)、めぐ(み)|favor, blessing, grace
 悔|かい|く(いる)、く(やむ)、くや(しい)|repent, regret
+悟|ご|さと(る)|enlightenment, perceive, discern
 患|かん|わずら(う)|afflicted, disease, suffer from
 悩|のう|なや(む)、なや(ます)、なや(ましい)、なやみ|trouble, worry, in pain
 悪|あく、お|わる(い)、わる、あ(し)、にく(い)|bad, vice, rascal
@@ -11486,26 +19630,36 @@ kanji: `
 惜|せき|お(しい)、お(しむ)|pity, be sparing of, frugal
 想|そう、そ|おも(う)|concept, think, idea
 愁|しゅう|うれ(える)、うれ(い)|distress, grieve, lament
+愉|ゆ|たの(しい)、たの(しむ)|pleasure, happy, rejoice
 意|い||idea, mind, heart
 愛|あい|いと(しい)、かな(しい)、め(でる)、お(しむ)|love, affection, favourite
 感|かん||emotion, feeling, sensation
 態|たい|わざ(と)|attitude, condition, figure
+慌|こう|あわ(てる)、あわ(ただしい)|disconcerted, be confused, lose one's head
 慎|しん|つつし(む)、つつ(ましい)、つつし、つつし(み)|humility, be careful, discreet
+慢|まん||ridicule, laziness
 慣|かん|な(れる)、な(らす)|accustomed, get used to, become experienced
 慮|りょ|おもんぱく(る)、おもんぱか(る)|prudence, thought, concern
 憎|ぞう|にく(む)、にく(い)、にく(らしい)、にく(しみ)|hate, detest
+憤|ふん|いきどお(る)|aroused, resent, be indignant
 憩|けい|いこ(い)、いこ(う)|recess, rest, relax
 憶|おく||recollection, think, remember
+懐|かい、え|ふところ、なつ(かしい)、なつ(かしむ)、なつ(く)|pocket, feelings, heart
 懸|けん、け|か(ける)、か(かる)|state of suspension, hang, depend
 成|せい、じょう|な(る)、な(す)|turn into, become, get
+我|が|われ、わ、わ(が)、わが|ego, I, selfish
+戚|そく、せき|いた(む)、うれ(える)、みうち|grieve, relatives
 戦|せん|いくさ、たたか(う)、おのの(く)、そよ(ぐ)|war, battle, match
 戸|こ|と|door, counter for houses, door radical (no. 63)
 戻|れい|もど(す)、もど(る)|re-, return, revert
+房|ぼう|ふさ|tassel, tuft, fringe
 所|しょ|ところ、どころ、とこ|place, extent
 手|しゅ、ず|て、た|hand
 才|さい||genius, years old, cubic shaku
 打|だ、だーす|う(つ)、う(ち)、ぶ(つ)|strike, hit, knock
 払|ふつ、ひつ、ほつ|はら(う)、はら(い)、ばら(い)|pay, clear out, prune
+扱|そう、きゅう|あつか(い)、あつか(う)、あつか(る)、こ(く)|handle, entertain, thresh
+批|ひ||criticism, strike
 承|しょう、じょう|うけたまわ(る)、う(ける)|acquiesce, hear, listen to
 技|ぎ|わざ|skill, art, craft
 投|とう|な(げる)、な(げ)|throw, discard, abandon
@@ -11516,18 +19670,27 @@ kanji: `
 抵|てい||resist, reach, touch
 押|おう|お(す)、お(し)、お(っ)、お(さえる)|push, stop, check
 担|たん|かつ(ぐ)、にな(う)|shouldering, carry, raise
+拍|はく、ひょう||clap, beat (music)
+拒|きょ、ご|こば(む)|repel, refuse, reject
+拙|せつ|つたな(い)|bungling, clumsy, unskillful
 招|しょう|まね(く)|beckon, invite, summon
 拝|はい|おが(む)、おろが(む)|worship, adore, pray to
 拠|きょ、こ|よ(る)|foothold, based on, follow
+拭|しょく、しき|ぬぐ(う)、ふ(く)|wipe, mop, swab
 拾|しゅう、じゅう|ひろ(う)|pick up, gather, find
 持|じ|も(つ)、も(ち)、も(てる)|hold, have
 指|し|ゆび、さ(す)、さ(し)|finger, point to, indicate
+挑|ちょう|いど(む)|challenge, contend for, make love to
 挙|きょ|あ(げる)、あ(がる)、こぞ(る)|raise, plan, project
 挟|きょう、しょう|はさ(む)、はさ(まる)、わきばさ(む)、さしはさ(む)|pinch, between
+挫|ざ、さ|くじ(く)、くじ(ける)|crush, break, sprain
 振|しん|ふ(る)、ふ(れる)、ふ(るう)|shake, wave, wag
+捉|そく、さく|とら(える)|catch, capture
 捕|ほ|と(らえる)、と(らわれる)、と(る)、とら(える)|catch, capture
 捜|そう、しゅ、しゅう|さが(す)|search, look for, locate
+捧|ほう|ささ(げる)|lift up, give, offer
 捨|しゃ|す(てる)|discard, throw away, abandon
+据|きょ|す(える)、す(わる)|set, lay a foundation, install
 掃|そう、しゅ|は(く)|sweep, brush
 授|じゅ|さず(ける)、さず(かる)|impart, instruct, grant
 掘|くつ|ほ(る)|dig, delve, excavate
@@ -11536,14 +19699,21 @@ kanji: `
 探|たん|さぐ(る)、さが(す)|grope, search, look for
 接|せつ、しょう|つ(ぐ)|touch, contact, adjoin
 控|こう|ひか(える)、ひか(え)|withdraw, draw in, hold back
+掲|けい|かか(げる)|put up (a notice), put up, hoist
 描|びょう|えが(く)、か(く)|sketch, compose, write
 提|てい、ちょう、だい|さ(げる)|propose, take along, carry in hand
 換|かん|か(える)、か(わる)|interchange, period, change
+握|あく|にぎ(る)|grip, hold, mould sushi
+揮|き|ふる(う)|brandish, wave, wag
 援|えん||abet, help, save
 揺|よう|ゆ(れる)、ゆ(る)、ゆ(らぐ)、ゆ(るぐ)|swing, shake, sway
 損|そん|そこ(なう)、そこな(う)、そこ(ねる)|damage, loss, disadvantage
 携|けい|たずさ(える)、たずさ(わる)|portable, carry (in hand), armed with
+摘|てき|つ(む)|pinch, pick, pluck
+撤|てつ||remove, withdraw, disarm
 撮|さつ|と(る)、つま(む)、ど(り)|snapshot, take pictures
+操|そう、さん|みさお、あやつ(る)|maneuver, manipulate, operate
+擦|さつ|す(る)、す(れる)、ず(れ)、こす(る)|grate, rub, scratch
 支|し|ささ(える)、つか(える)、か(う)|branch, support, sustain
 改|かい|あらた(める)、あらた(まる)|reformation, change, modify
 攻|こう|せ(める)|aggression, attack, criticize
@@ -11558,16 +19728,21 @@ kanji: `
 数|すう、す、さく|かず、かぞ(える)、しばしば、せ(める)|number, strength, fate
 整|せい|ととの(える)、ととの(う)|organize, arranging, tune
 敵|てき|かたき、あだ、かな(う)|enemy, foe, opponent
+敷|ふ|し(く)、し(き)|spread, pave, sit
 文|ぶん、もん|ふみ、あや|sentence, literature, style
+斉|せい、さい|そろ(う)、ひと(しい)、ひと(しく)、あたる|adjusted, alike, equal
 料|りょう||fee, materials
+斜|しゃ|なな(め)、はす|diagonal, slanting, oblique
 断|だん|た(つ)、ことわ(る)、さだ(める)|severance, decline, refuse
 新|しん|あたら(しい)、あら(た)、あら、にい|new
 方|ほう|かた、がた|direction, person, alternative
 施|し、せ|ほどこ(す)|give, bestow, perform
 旅|りょ|たび|trip, travel
+旋|せん|め(ぐる)、いばり|rotation, go around
 族|ぞく||tribe, family
 日|にち、じつ|ひ、び、か|day, sun, Japan
 旧|きゅう|ふる(い)、もと|old times, old things, old friend
+旨|し|むね、うま(い)|delicious, relish, show a liking for
 早|そう、さっ|はや(い)、はや、はや(まる)、はや(める)|early, fast
 昇|しょう|のぼ(る)|rise up
 明|めい、みょう、みん|あ(かり)、あか(るい)、あか(るむ)、あか(らむ)|bright, light
@@ -11577,8 +19752,10 @@ kanji: `
 映|えい|うつ(る)、うつ(す)、は(える)、ば(え)|reflect, reflection, projection
 春|しゅん|はる|springtime, spring (season)
 昨|さく||yesterday, previous
+昭|しょう||shining, bright
 昼|ちゅう|ひる|daytime, noon
 時|じ|とき、どき|time, hour
+晦|かい|つごもり、くら(い)、みそか、くら(む)|dark, disappear
 晩|ばん||nightfall, night
 普|ふ|あまね(く)、あまねし|universal, wide(ly), generally
 景|けい||scenery, view
@@ -11599,6 +19776,7 @@ kanji: `
 月|げつ、がつ|つき|month, moon
 有|ゆう、う|あ(る)|possess, have, exist
 服|ふく||clothing, admit, obey
+朗|ろう|ほが(らか)、あき(らか)|melodious, clear, bright
 望|ぼう、もう|のぞ(む)、もち|ambition, full moon, hope
 朝|ちょう|あさ|morning, dynasty, regime
 期|き、ご||period, time, date
@@ -11612,16 +19790,24 @@ kanji: `
 村|そん|むら|village, town
 束|そく|たば、たば(ねる)、つか、つか(ねる)|bundle, sheaf, ream
 来|らい、たい|く(る)、きた(る)、きた(す)、き(たす)|come, due, next
+杭|こう|くい|stake, post, picket
 杯|はい|さかずき|counter for cupfuls, wine glass, glass
 東|とう|ひがし|east
+松|しょう|まつ|pine tree
 板|はん、ばん|いた|plank, board, plate
+析|せき||chop, divide, tear
+枕|ちん、しん|まくら|pillow
 林|りん|はやし|grove, forest
 枚|まい、ばい||sheet of..., counter for flat thin objects or sheets
 果|か|は(たす)、はた(す)、は(てる)、は(て)|fruit, reward, carry out
 枝|し|えだ|bough, branch, twig
 枯|こ|か(れる)、か(らす)|wither, die, dry up
+架|か|か(ける)、か(かる)|erect, frame, mount
+柄|へい|がら、え、つか|design, pattern, build
+染|せん|そ(める)、そ(まる)、し(みる)、し(み)|dye, color, paint
 柔|じゅう、にゅう|やわ(らか)、やわ(らかい)、やわ、やわ(ら)|tender, weakness, gentleness
 柱|ちゅう|はしら|pillar, post, cylinder
+柵|さく、さん|しがら(む)、しがらみ、とりで、やらい|stockade, fence, weir
 査|さ||investigate
 栄|えい、よう|さか(える)、は(え)、ば(え)、は(える)|flourish, prosperity, honor
 校|こう、きょう||exam, school, printing
@@ -11629,7 +19815,10 @@ kanji: `
 格|かく、こう、きゃく||status, rank, capacity
 案|あん|つくえ|plan, suggestion, draft
 桜|おう、よう|さくら|cherry
+梅|ばい|うめ|plum
 械|かい|かせ|contraption, fetter, machine
+棄|き|す(てる)|abandon, throw away, discard
+棋|き|ご|chess piece, Japanese chess, shogi
 棒|ぼう||rod, stick, cane
 棚|ほう|たな、だな|shelf, ledge, rack
 森|しん|もり|forest, woods
@@ -11645,13 +19834,17 @@ kanji: `
 標|ひょう|しるべ、しるし|signpost, seal, mark
 権|けん、ごん|おもり、かり、はか(る)|authority, power, rights
 横|おう|よこ|sideways, side, horizontal
+樹|じゅ|き|timber, trees, wood
 橋|きょう|はし|bridge
 機|き|はた|loom, mechanism, machine
+欄|らん|てすり|column, handrail, blank
 欠|けつ、けん|か(ける)、か(く)|lack, gap, fail
 次|じ、し|つ(ぐ)、つぎ|next, order, sequence
 欧|おう|うた(う)、は(く)|Europe
 欲|よく|ほっ(する)、ほ(しい)|longing, covetousness, greed
+欺|ぎ|あざむ(く)|deceit, cheat, delude
 歌|か|うた、うた(う)|song, sing
+歓|かん|よろこ(ぶ)|delight, joy
 止|し|と(まる)、ど(まり)、と(める)、ど(め)|stop, halt
 正|せい、しょう|ただ(しい)、ただ(す)、まさ、まさ(に)|correct, justice, righteous
 武|ぶ、む|たけ、たけ(し)|warrior, military, chivalry
@@ -11663,6 +19856,7 @@ kanji: `
 残|ざん、さん|のこ(る)、のこ(す)、そこな(う)、のこ(り)|remainder, leftover, balance
 段|だん、たん||grade, steps, stairs
 殺|さつ、さい、せつ|ころ(す)、ごろ(し)、そ(ぐ)|kill, murder, butcher
+殻|かく、こく、ばい|から、がら|husk, nut shell
 殿|でん、てん|との、どの|Mr., hall, mansion
 母|ぼ|はは、も|mother
 毎|まい|ごと、ごと(に)|every
@@ -11675,6 +19869,7 @@ kanji: `
 水|すい|みず|water
 氷|ひょう|こおり、ひ、こお(る)|icicle, ice, hail
 永|えい|なが(い)|eternity, long, lengthy
+汁|じゅう|しる、つゆ|soup, juice, broth
 求|きゅう、ぐ|もと(める)|request, want, wish for
 汗|かん|あせ|sweat, perspire
 汚|お|けが(す)、けが(れる)、けが(らわしい)、よご(す)|dirty, pollute, disgrace
@@ -11692,6 +19887,7 @@ kanji: `
 泉|せん|いずみ|spring, fountain
 泊|はく|と(まる)、と(める)|overnight stay, put up at, ride at anchor
 法|ほう、はっ、ほっ|のり|method, law, rule
+泡|ほう|あわ|bubbles, foam, suds
 波|は|なみ|waves, billows, Poland
 泣|きゅう|な(く)|cry, weep, moan
 泥|でい、ない、で|どろ、なず(む)|mud, mire, adhere to
@@ -11706,15 +19902,20 @@ kanji: `
 浮|ふ|う(く)、う(かれる)、う(かぶ)、う(かべる)|floating, float, rise to surface
 浴|よく|あ(びる)、あ(びせる)|bathe, be favored with, bask in
 海|かい|うみ|sea, ocean
+浸|しん|ひた(す)、ひた(る)、つ(かる)|immersed, soak, dip
 消|しょう|き(える)、け(す)|extinguish, blow out, turn off
 涙|るい、れい|なみだ|tears, sympathy
+涯|がい|はて|horizon, shore, limit
 液|えき||fluid, liquid, juice
 涼|りょう|すず(しい)、すず(む)、すず(やか)、うす(い)|refreshing, nice and cool
+淡|たん|あわ(い)|thin, faint, pale
 深|しん|ふか(い)、ぶか(い)、ふか(まる)、ふか(める)|deep, heighten, intensify
 混|こん|ま(じる)、ま(じり)、ま(ざる)、ま(ぜる)|mix, blend, confuse
+添|てん|そ(える)、そ(う)|annexed, accompany, marry
 清|せい、しょう、しん|きよ(い)、きよ(まる)、きよ(める)|pure, purify, cleanse
 渇|かつ|かわ(く)|thirst, dry up, parch
 済|さい、せい|す(む)、ず(み)、ずみ、す(まない)|settle (debt, etc.), relieve (burden), finish
+渉|しょう|わた(る)|ford, go cross, transit
 渋|じゅう、しゅう|しぶ、しぶ(い)、しぶ(る)|astringent, hesitate, reluctant
 減|げん|へ(る)、へ(らす)|dwindle, decrease, reduce
 渡|と|わた(る)、わた(す)|transit, ford, ferry
@@ -11726,32 +19927,48 @@ kanji: `
 湾|わん|いりえ|gulf, bay, inlet
 湿|しつ、しゅう|しめ(る)、しめ(す)、うるお(う)、うるお(す)|damp, wet, moist
 満|まん、ばん|み(ちる)、み(つ)、み(たす)|full, fullness, enough
+源|げん|みなもと|source, origin
 準|じゅん|じゅん(じる)、じゅん(ずる)、なぞら(える)、のり|semi-, correspond to, proportionate to
 溶|よう|と(ける)、と(かす)、と(く)|melt, dissolve, thaw
+滅|めつ|ほろ(びる)、ほろ(ぶ)、ほろ(ぼす)|destroy, ruin, overthrow
+滑|かつ、こつ|すべ(る)、なめ(らか)|slippery, slide, slip
+滝|ろう、そう|たき|waterfall, rapids, cascade
 滞|たい、てい|とどこお(る)|stagnate, be delayed, overdue
+滲|しん|し(みる)、にじ(む)|imbued with
 滴|てき|しずく、したた(る)|drip, drop
 漁|ぎょ、りょう|あさ(る)|fishing, fishery
+漆|しつ|うるし|lacquer, varnish, seven
 漏|ろう|も(る)、も(れる)、も(らす)|leak, escape, time
 演|えん||performance, act, play
 漢|かん||Sino-, China
 漫|まん|みだり(に)、そぞ(ろ)|cartoon, involuntarily, unrestrained
+潮|ちょう|しお、うしお|tide, salt water, opportunity
+澄|ちょう|す(む)、す(ます)|lucidity, be clear, clear
+濁|だく、じょく|にご(る)、にご(す)|voiced, uncleanness, wrong
 濃|のう|こ(い)|concentrated, thick, dark
+濡|じゅ、にゅ|ぬれ(る)、ぬら(す)、ぬ(れる)、ぬ(らす)|get wet, damp, make love
 濯|たく|すす(ぐ)、ゆす(ぐ)|laundry, wash, pour on
 火|か|ひ、び、ほ|fire
 灯|とう|ひ、ほ、ともしび、とも(す)|lamp, a light, light
 灰|かい|はい|ashes, puckery juice, cremate
+災|さい|わざわ(い)|disaster, calamity, woe
+炎|えん|ほのお|inflammation, flame, blaze
 炭|たん|すみ|charcoal, coal
 点|てん|つ(ける)、つ(く)、た(てる)、さ(す)|spot, point, mark
 為|い|ため、な(る)、な(す)、す(る)|do, change, make
 無|む、ぶ|な(い)|nothingness, none, ain't
+焦|しょう|こ(げる)、こ(がす)、こ(がれる)、あせ(る)|char, hurry, impatient
 然|ぜん、ねん|しか、しか(り)、しか(し)、さ|sort of thing, so, if so
 焼|しょう|や(く)、や(き)、や(ける)|bake, burning
 煙|えん|けむ(る)、けむり、けむ(い)|smoke
 照|しょう|て(る)、て(らす)、て(れる)|illuminate, shine, compare
+煮|しゃ|に(る)、に、に(える)、に(やす)|boil, cook
 熱|ねつ|あつ(い)|heat, temperature, fever
 燃|ねん|も(える)、も(やす)、も(す)|burn, blaze, glow
 燥|そう|はしゃ(ぐ)|parch, dry up
+燭|そく、しょく|ともしび|light, candlepower
 爆|ばく|は(ぜる)|bomb, burst open, pop
+爪|そう|つめ、つま|claw, nail, talon
 父|ふ|ちち|father
 片|へん|かた|one-sided, leaf, sheet
 版|はん||printing block, printing plate, edition
@@ -11761,21 +19978,28 @@ kanji: `
 犬|けん|いぬ|dog
 犯|はん、ぼん|おか(す)|crime, sin, offense
 状|じょう||status quo, conditions, circumstances
+狂|きょう|くる(う)、くる(おしい)、くるお(しい)|lunatic, insane, crazy
+狐|こ|きつね|fox
 独|どく、とく|ひと(り)|single, alone, spontaneously
 狭|きょう、こう|せま(い)、せば(める)、せば(まる)、さ|cramped, narrow, contract
 猫|びょう|ねこ|cat
+献|けん、こん|たてまつ(る)|offering, counter for drinks, present
 猿|えん|さる|monkey
+玄|げん|くろ、くろ(い)|mysterious, occultness, black
 率|そつ、りつ、しゅつ|ひき(いる)|ratio, rate, proportion
 玉|ぎょく|たま、だま|jewel, ball
 王|おう、-のう||king, rule, magnate
+珈|か|かみかざり|ornamental hairpin
 珍|ちん|めずら(しい)、たから|rare, curious, strange
 現|げん|あらわ(れる)、あらわ(す)、うつつ、うつ(つ)|present, existing, actual
 球|きゅう|たま|ball, sphere
 理|り|ことわり|logic, arrangement, reason
+琲|はい|つらぬく|string of many pearls
 璧|へき|たま|sphere, ball
 環|かん|わ|ring, circle, link
 瓶|びん|かめ、へい|bottle, vial, jar
 甘|かん|あま(い)、あま(える)、あま(やかす)、うま(い)|sweet, coax, pamper
+甚|じん|はなは(だ)、はなは(だしい)|tremendously, very, great
 生|せい、しょう|い(きる)、い(かす)、い(ける)、う(まれる)|life, genuine, birth
 産|さん|う(む)、う(まれる)、うぶ、む(す)|products, bear, give birth
 用|よう|もち(いる)|utilize, business, service
@@ -11786,18 +20010,22 @@ kanji: `
 町|ちょう|まち|town, village, block
 画|が、かく、え|えが(く)、かく(する)、かぎ(る)、はかりごと|brush-stroke, picture
 界|かい||world, boundary
+畑||はた、はたけ、ばたけ|farm, field, garden
 留|りゅう、る|と(める)、と(まる)、とど(める)、とど(まる)|detain, fasten, halt
 畜|ちく||livestock, domestic fowl and animals
 略|りゃく|ほぼ、はぶ(く)、おか(す)、おさ(める)|abbreviation, omission, outline
 番|ばん|つが(い)|turn, number in a series
 異|い|こと、こと(なる)、け|uncommon, different, queerness
 畳|じょう、ちょう|たた(む)、たたみ、かさ(なる)|tatami mat, counter for tatami mats, fold
+疎|そ、しょ|うと(い)、うと(む)、まば(ら)|alienate, rough, neglect
 疑|ぎ|うたが(う)|doubt, distrust, be suspicious
 疲|ひ|つか(れる)、づか(れ)、つか(らす)|exhausted, tire, weary
 病|びょう、へい|や(む)、や(み)、やまい|ill, sick
 症|しょう||symptoms, illness
 痛|つう|いた(い)、いた(む)、いた(ましい)、いた(める)|pain, hurt, damage
+痴|ち|し(れる)、おろか|stupid, foolish
 療|りょう||heal, cure
+癖|へき|くせ、くせ(に)|mannerism, habit, vice
 発|はつ、ほつ|た(つ)、あば(く)、おこ(る)、つか(わす)|departure, discharge, publish
 登|とう、と、どう|のぼ(る)、あ(がる)|ascend, climb up
 白|はく、びゃく|しろ、しら、しろ(い)|white
@@ -11806,19 +20034,26 @@ kanji: `
 皆|かい|みな、みんな|all, everything
 皮|ひ|かわ|pelt, skin, hide
 皿|べい|さら|dish, a helping, plate
+盆|ぼん||basin, lantern festival, tray
 益|えき、やく|ま(す)|benefit, gain, profit
 盗|とう|ぬす(む)、ぬす(み)|steal, rob, pilfer
+盤|ばん||tray, shallow bowl, platter
 目|もく、ぼく|め、ま|eye, class, look
 直|ちょく、じき、じか|ただ(ちに)、なお(す)、なお(る)、なお(き)|straightaway, honesty, frankness
 相|そう、しょう|あい|inter-, mutual, together
+盾|じゅん|たて|shield, escutcheon, pretext
 省|せい、しょう|かえり(みる)、はぶ(く)|focus, government ministry, conserve
+眉|び、み|まゆ|eyebrow
 看|かん|み(る)|watch over, see
 県|けん|か(ける)|prefecture
 真|しん|ま、まこと|true, reality, Buddhist sect
 眠|みん|ねむ(る)、ねむ(い)|sleep, die, sleepy
+眺|ちょう|なが(める)|stare, watch, look at
 眼|がん、げん|まなこ、め|eyeball
 着|ちゃく、じゃく|き(る)、き(せる)、つ(く)、つ(ける)|don, arrive, wear
+睛|せい、しょう|ひとみ|pupil of the eye
 瞬|しゅん|またた(く)、まじろ(ぐ)|wink, blink, twinkle
+矛|む、ぼう|ほこ|halberd, arms, festival float
 知|ち|し(る)、し(らせる)|know, wisdom
 短|たん|みじか(い)|short, brevity, fault
 石|せき、しゃく、こく|いし|stone
@@ -11838,41 +20073,57 @@ kanji: `
 神|しん、じん|かみ、かん、こう|gods, mind, soul
 祭|さい|まつ(る)、まつ(り)、まつり|ritual, offer prayers, celebrate
 禁|きん||prohibition, ban, forbid
+禍|か|わざわい|calamity, misfortune, evil
 福|ふく||blessing, fortune, luck
 秀|しゅう|ひい(でる)|excel, excellence, beauty
 私|し|わたくし、わたし|private, I, me
 秋|しゅう|あき、とき|autumn
 科|か||department, course, section
 秒|びょう||second (1/60 minute)
+秘|ひ|ひ(める)、ひそ(か)、かく(す)|secret, conceal
 移|い|うつ(る)、うつ(す)|shift, move, change
 程|てい|ほど|extent, degree, law
 税|ぜい||tax, duty
+稚|ち、じ|いとけない、おさない、おくて、おでる|immature, young
 種|しゅ|たね、ぐさ|species, kind, class
+稽|けい|かんが(える)、とど(める)|think, consider
+稿|こう|わら、したがき|draft, copy, manuscript
 積|せき|つ(む)、づ(み)、つ(もる)、つ(もり)|volume, product (x*y), acreage
+穏|おん|おだ(やか)|calm, quiet, moderation
+穴|けつ|あな|hole, aperture, slit
 究|きゅう、く|きわ(める)|research, study
 空|くう|そら、あ(く)、あ(き)、あ(ける)|empty, sky, void
 突|とつ、か|つ(く)|stab, protruding, thrust
 窓|そう、す|まど、てんまど、けむだし|window, pane
+窮|きゅう、きょう|きわ(める)、きわ(まる)、きわ(まり)、きわ(み)|hard up, destitute, suffer
 立|りつ、りゅう、りっとる|た(つ)、た(ち)、た(てる)、た(て)|stand up, rise, set up
+竜|りゅう、りょう、ろう|たつ、いせ|dragon, imperial
 章|しょう||badge, chapter, composition
 童|どう|わらべ|juvenile, child
+端|たん|はし、は、はた、ばた|edge, origin, end
 競|きょう、けい|きそ(う)、せ(る)、くら(べる)|emulate, compete with, bid
 竹|ちく|たけ|bamboo
+竿|かん|さお|pole, rod, scale beam
 笑|しょう|わら(う)、え(む)|laugh
 符|ふ||token, sign, mark
 第|だい、てい||No., residence
 筆|ひつ|ふで|writing brush, writing, painting brush
 等|とう|ひと(しい)、など、ら|etc., and so forth, class (first)
+筋|きん|すじ|muscle, sinew, tendon
 筒|とう|つつ|cylinder, pipe, tube
 答|とう|こた(える)、こた(え)|solution, answer
 策|さく||scheme, plan, policy
+箇|か、こ||counter for articles
+箋|せん|ふだ|paper, label, letter
 算|さん|そろ|calculate, divining, number
 管|かん|くだ|pipe, tube, wind instrument
 箱|そう|はこ|box, chest, case
 箸|ちょ、ちゃく|はし|chopsticks
 節|せつ、せち|ふし、ぶし、のっと|node, season, period
+範|はん||pattern, example, model
 築|ちく|きず(く)|fabricate, build, construct
 簡|かん、けん|えら(ぶ)、ふだ|simplicity, brevity
+簿|ぼ||register, record book
 籍|せき||enroll, domiciliary register, membership
 米|べい、まい、めえとる|こめ、よね|rice, USA, metre
 粉|ふん|デシメートル、こ、こな|flour, powder, dust
@@ -11880,6 +20131,8 @@ kanji: `
 粒|りゅう|つぶ|grains, drop, counter for tiny particles
 精|せい、しょう|しら(げる)、くわ(しい)|refined, ghost, fairy
 糸|し|いと|thread
+糾|きゅう|ただ(す)|twist, ask, investigate
+紀|き||chronicle, account, narrative
 約|やく|つづ(まる)、つづ(める)、つづま(やか)|promise, approximately, shrink
 紅|こう、く|べに、くれない、あか(い)|crimson, deep red
 納|のう、なっ、な|おさ(める)、おさ(まる)|settlement, obtain, reap
@@ -11887,12 +20140,16 @@ kanji: `
 紙|し|かみ|paper
 級|きゅう||class, rank, grade
 素|そ、す|もと|elementary, principle, naked
+紡|ぼう|つむ(ぐ)|spinning
+索|さく||cord, rope, searching
 細|さい|ほそ(い)、ほそ(る)、こま(か)、こま(かい)|dainty, get thin, taper
+紳|しん||sire, good belt, gentleman
 紹|しょう||introduce, inherit, help
 終|しゅう|お(わる)、おわ(る)、お(える)、つい|end, finish
 組|そ|く(む)、くみ、ぐみ|association, braid, plait
 経|けい、きょう、きん|へ(る)、た(つ)、たていと、はか(る)|sutra, longitude, pass thru
 結|けつ、けち|むす(ぶ)、ゆ(う)、ゆ(わえる)|tie, bind, contract
+絞|こう|しぼ(る)、し(める)、し(まる)|strangle, constrict, wring
 絡|らく|から(む)、から(まる)|entwine, coil around, get caught in
 給|きゅう|たま(う)、たも(う)、たま(え)|salary, wage, gift
 統|とう|す(べる)、ほび(る)|overall, relationship, ruling
@@ -11900,6 +20157,8 @@ kanji: `
 絶|ぜつ|た(える)、た(やす)、た(つ)|discontinue, sever, cut off
 継|けい|つ(ぐ)、まま|inherit, succeed, continue
 続|ぞく、しょく、こう|つづ(く)、つづ(ける)、つぐ(ない)|continue, series, sequel
+維|い||fiber, tie, rope
+網|もう|あみ|netting, network
 綿|めん|わた|cotton
 緊|きん|し(める)、し(まる)|tense, solid, hard
 総|そう|す(べて)、すべ(て)、ふさ|general, whole, all
@@ -11908,19 +20167,28 @@ kanji: `
 線|せん|すじ|line, track
 締|てい|し(まる)、し(まり)、し(める)、し(め)|tighten, tie, shut
 編|へん|あ(む)、あ(み)|compilation, knit, plait
+緯|い|よこいと、ぬき|horizontal, woof, left & right
 練|れん|ね(る)、ね(り)|practice, gloss, train
+緻|ち|こまか(い)|fine (i.e. not coarse)
+縁|えん、-ねん|ふち、ふち(どる)、ゆかり、よすが|affinity, relation, connection
 縄|じょう|なわ、ただ(す)|straw rope, cord
+縦|じゅう|たて|vertical, length, height
 績|せき||exploits, achievements, unreeling cocoons
 繰|そう|く(る)|winding, reel, spin
 缶|かん|かま|tin can, container, jar radical (no. 121)
 罪|ざい|つみ|guilt, sin, crime
 置|ち|お(く)、お(き)|placement, put, set
 署|しょ||signature, govt office, police station
+罵|ば|ののし(る)|abuse, insult
+羅|ら|うすもの|gauze, thin silk, Rome
+羊|よう|ひつじ|sheep
 美|び、み|うつく(しい)|beauty, beautiful
 群|ぐん|む(れる)、む(れ)、むら、むら(がる)|flock, group, crowd
+羨|せん、えん|うらや(む)、あまり|envious, be jealous, covet
 羽|う|は、わ、はね|feathers, counter for birds, rabbits
 翌|よく||the following, next
 習|しゅう、じゅ|なら(う)、なら(い)|learn
+翻|ほん、はん|ひるがえ(る)、ひるがえ(す)|flip, turn over, wave
 老|ろう|お(いる)、ふ(ける)|old man, old age, grow old
 考|こう|かんが(える)、かんが(え)|consider, think over
 者|しゃ|もの|someone, person
@@ -11928,17 +20196,22 @@ kanji: `
 耕|こう|たがや(す)|till, plow, cultivate
 耳|じ|みみ|ear
 聞|ぶん、もん|き(く)、き(こえる)|hear, ask, listen
+聴|ちょう、てい|き(く)、ゆる(す)|listen, headstrong, naughty
 職|しょく、そく||post, employment, work
 肉|にく|しし|meat
 肌|き|はだ|texture, skin, body
+肝|かん|きも|liver, pluck, nerve
+肥|ひ|こ(える)、こえ、こ(やす)、こ(やし)|fertilizer, get fat, fertile
 肩|けん|かた|shoulder
 肯|こう|がえんじ(る)|agreement, consent, comply with
 育|いく|そだ(つ)、そだ(ち)、そだ(てる)、はぐく(む)|bring up, grow up, raise
 胃|い||stomach, paunch, crop
+胆|たん|きも|gall bladder, courage, pluck
 背|はい|せ、せい、そむ(く)、そむ(ける)|stature, height, back
 胸|きょう|むね、むな|bosom, breast, chest
 能|のう|よ(く)、あた(う)|ability, talent, skill
 脂|し|あぶら|fat, grease, tallow
+脚|きゃく、きゃ、かく|あし|skids, leg, undercarriage
 脱|だつ|ぬ(ぐ)、ぬ(げる)|undress, removing, escape from
 脳|のう、どう|のうずる|brain, memory
 腐|ふ|くさ(る)、くさ(れる)、くさ(れ)、くさ(らす)|rot, decay, sour
@@ -11946,13 +20219,17 @@ kanji: `
 腰|よう|こし|loins, hips, waist
 腹|ふく|はら|abdomen, belly, stomach
 膚|ふ|はだ|skin, body, grain
+膝|しつ|ひざ|knee, lap
+膨|ぼう|ふく(らむ)、ふく(れる)|swell, get fat, thick
 臓|ぞう|はらわた|entrails, viscera, bowels
 臣|しん、じん||retainer, subject
 自|じ、し|みずか(ら)、おの(ずから)、おの(ずと)|oneself
 至|し|いた(る)|climax, arrive, proceed
+致|ち|いた(す)|doth, do, send
 興|こう、きょう|おこ(る)、おこ(す)|entertain, revive, retrieve
 舌|ぜつ|した|tongue, reed, clapper
 舎|しゃ、せき|やど(る)|cottage, inn, hut
+舗|ほ||shop, store, pave
 舞|ぶ|ま(う)、まい|dance, flit, circle
 舟|しゅう|ふね、ふな、ぶね|boat, ship
 航|こう||navigate, sail, cruise
@@ -11960,9 +20237,13 @@ kanji: `
 船|せん|ふね、ふな|ship, boat
 良|りょう|よ(い)、い(い)|good, pleasing, skilled
 色|しょく、しき|いろ|color
+芋|う|いも|potato
 芝|し|しば|turf, lawn
 花|か、け|はな|flower
 芸|げい、うん|う(える)、のり、わざ|technique, art, craft
+芽|が|め|bud, sprout, spear
+苔|たい|こけ、こけら|moss, lichen
+苛|か|いじ(める)、さいな(む)、いらだ(つ)、からい|torment, scold, chastise
 若|じゃく、にゃく、にゃ|わか(い)、わか、も(しくわ)、も(し)|young, if, perhaps
 苦|く|くる(しい)、ぐる(しい)、くる(しむ)、くる(しめる)|suffering, trial, worry
 英|えい|はなぶさ|England, English, hero
@@ -11972,19 +20253,32 @@ kanji: `
 荷|か|に|baggage, shoulder-pole load, bear (a burden)
 菓|か||candy, cakes, fruit
 菜|さい|な|vegetable, side dish, greens
+菩|ぼ||kind of grass, sacred tree
+華|か、け|はな|splendor, flower, petal
 落|らく|お(ちる)、お(ち)、お(とす)|fall, drop, come down
 葉|よう|は|leaf, plane, lobe
 著|ちょ、ちゃく|あらわ(す)、いちじる(しい)|renowned, publish, write
+董|とう|ただ(す)|correct
+葬|そう|ほうむ(る)|interment, bury, shelve
 蒸|じょう、せい|む(す)、む(れる)、む(らす)|steam, heat, sultry
 蔵|ぞう、そう|くら、おさ(める)、かく(れる)|storehouse, hide, own
 薄|はく|うす(い)、うす、うす(める)、うす(まる)|dilute, thin, weak (tea)
 薬|やく|くすり|medicine, chemical, enamel
 藤|とう、どう|ふじ|wisteria
 虫|ちゅう、き|むし|insect, bug, temper
+虹|こう|にじ|rainbow
+蚤|そう|のみ、はやい|flea
+蜂|ほう|はち|bee, wasp, hornet
+蜜|みつ、びつ||honey, nectar, molasses
+蝋|ろう|みつろう、ろうそく|wax
+蝶|ちょう||butterfly
 血|けつ|ち|blood
+衆|しゅう、しゅ|おお(い)|masses, great numbers, multitude
 行|こう、ぎょう、あん|い(く)、ゆ(く)、ゆ(き)、ゆき|going, journey, carry out
 術|じゅつ|すべ|art, technique, skill
 街|がい、かい|まち|boulevard, street, town
+衛|えい、え||defense, protection
+衡|こう||equilibrium, measuring rod, scale
 衣|い、え|ころも、きぬ、ぎ|garment, clothes, dressing
 表|ひょう|おもて、あらわ(す)、あらわ(れる)、あら(わす)|surface, table, chart
 袋|たい、だい|ふくろ|sack, bag, pouch
@@ -11995,11 +20289,14 @@ kanji: `
 補|ほ|おぎな(う)|supplement, supply, make good
 製|せい||made in..., manufacture
 複|ふく||duplicate, double, compound
+褌|こん|ふんどし|loincloth
 褒|ほう|ほ(める)|praise, extol
+襲|しゅう|おそ(う)、かさ(ね)|attack, advance on, succeed to
 西|せい、さい、す|にし|west, Spain
 要|よう|い(る)、かなめ|need, main point, essence
 見|けん|み(る)、み(える)、み(せる)|see, hopes, chances
 規|き||standard, measure
+視|し|み(る)|inspection, regard as, see
 覚|かく|おぼ(える)、さ(ます)、さ(める)、さと(る)|memorize, learn, remember
 覧|らん|み(る)|perusal, see
 親|しん|おや、した(しい)、した(しむ)|parent, intimacy, relative
@@ -12008,21 +20305,28 @@ kanji: `
 解|かい、げ|と(く)、と(かす)、と(ける)、ほど(く)|unravel, notes, key
 触|しょく|ふ(れる)、さわ(る)、さわ|contact, touch, feel
 言|げん、ごん|い(う)、こと|say, word
+訂|てい|ただ(す)|revise, correct, decide
 計|けい|はか(る)、はか(らう)|plot, plan, scheme
 討|とう|う(つ)|chastise, attack, defeat
 訓|くん、きん|おし(える)、よ(む)、くん(ずる)|instruction, Japanese character reading, explanation
 記|き|しる(す)|scribe, account, narrative
+訣|けつ|わかれ、わかれ(る)|separation, part, secret
 訪|ほう|おとず(れる)、たず(ねる)、と(う)|call on, visit, look up
 設|せつ|もう(ける)|establishment, provision, prepare
 許|きょ|ゆる(す)、もと|permit, approve
 訳|やく|わけ|translate, reason, circumstance
+訴|そ|うった(える)|accusation, sue, complain of pain
 診|しん|み(る)|checkup, seeing, diagnose
 証|しょう|あかし|evidence, proof, certificate
+評|ひょう||evaluate, criticism, comment
 詞|し|ことば|part of speech, words, poetry
 試|し|こころ(みる)、ため(す)|test, try, attempt
+詩|し|うた|poem, poetry
+詫|た|わび、わび(しい)、かこつ、わ(びる)|apologize
 詰|きつ、きち|つ(める)、つ(め)、づ(め)、つ(まる)|packed, close, pressed
 話|わ|はな(す)、はなし|tale, talk
 詳|しょう|くわ(しい)、つまび(らか)|detailed, full, minute
+誇|こ|ほこ(る)|boast, be proud, pride
 誌|し||document, records
 認|にん|みと(める)、したた(める)|acknowledge, witness, discern
 誕|たん||nativity, be born, declension
@@ -12036,19 +20340,24 @@ kanji: `
 課|か||chapter, lesson, section
 調|ちょう|しら(べる)、しら(べ)、ととの(う)、ととの(える)|tune, tone, meter
 談|だん||discuss, talk
+請|せい、しん、しょう|こ(う)、う(ける)|solicit, invite, ask
 論|ろん|あげつら(う)|argument, discourse
 諦|てい、たい|あきら(める)、つまびらか、まこと|truth, clarity, abandon
 諸|しょ|もろ|various, many, several
 講|こう||lecture, club, association
 謝|しゃ|あやま(る)|apologize, thank, refuse
+謳|おう、う|うた(う)|extol, declare, express
 識|しき|し(る)、しる(す)|discriminating, know, write
+譜|ふ||musical score, music, note
 警|けい|いまし(める)|admonish, commandment
 議|ぎ||deliberation, consultation, debate
+譲|じょう|ゆず(る)|defer, turnover, transfer
 護|ご|まも(る)|safeguard, protect
 谷|こく|たに、きわ(まる)|valley
 豆|とう、ず|まめ|beans, pea, midget
 豊|ほう、ぶ|ゆた(か)、とよ|bountiful, excellent, rich
 象|しょう、ぞう|かたど(る)|elephant, pattern after, imitate
+豪|ごう|えら(い)|overpowering, great, powerful
 貝|ばい|かい|shellfish
 負|ふ|ま(ける)、ま(かす)、お(う)|defeat, negative, -
 財|ざい、さい、ぞく|たから|property, money, wealth
@@ -12060,14 +20369,18 @@ kanji: `
 買|ばい|か(う)|buy
 貸|たい|か(す)、か(し)、かし|lend
 費|ひ|つい(やす)、つい(える)|expense, cost, spend
+貼|てん、ちょう|は(る)、つ(く)|stick, paste, apply
 貿|ぼう||trade, exchange
+賀|が||congratulations, joy
 資|し||assets, resources, capital
 賛|さん|たす(ける)、たた(える)|approve, praise, title or inscription on picture
 賞|しょう|ほ(める)|prize, reward, praise
 賢|けん|かしこ(い)|intelligent, wise, wisdom
 質|しつ、しち、ち|たち、ただ(す)、もと、わりふ|substance, quality, matter
+賽|さい||dice, temple visit
 贅|せい|いぼ|luxury
 贈|ぞう、そう|おく(る)|presents, send, give to
+贋|がん|にせ|counterfeit, forgery
 赤|せき、しゃく|あか、あか(い)、あか(らむ)、あか(らめる)|red
 走|そう|はし(る)|run
 起|き|お(きる)、お(こる)、お(こす)、おこ(す)|rouse, wake up, get up
@@ -12078,8 +20391,10 @@ kanji: `
 距|きょ|へだ(たる)、けづめ|long-distance, spur, fetlock
 跡|せき|あと|tracks, mark, print
 路|ろ、る|じ、みち|path, route, road
+跳|ちょう|は(ねる)、と(ぶ)、と(び)|hop, leap up, spring
 踊|よう|おど(る)|jump, dance, leap
 踏|とう|ふ(む)、ふ(まえる)|step, trample, carry through
+躍|やく|おど(る)|leap, dance, skip
 身|しん|み|somebody, person, one's station in life
 車|しゃ|くるま|car
 軍|ぐん|いくさ|army, force, troops
@@ -12087,17 +20402,21 @@ kanji: `
 軟|なん|やわ(らか)、やわ(らかい)|soft
 転|てん|ころ(がる)、ころ(げる)、ころ(がす)、ころ(ぶ)|revolve, turn around, change
 軽|けい、きょう、きん|かる(い)、かろ(やか)、かろ(んじる)|lightly, trifling, unimportant
+載|さい|の(せる)、の(る)|ride, board, get on
 輝|き|かがや(く)|radiance, shine, sparkle
+輩|はい|ばら、やから、やかい、ともがら|comrade, fellow, people
 輪|りん|わ|wheel, ring, circle
 輸|ゆ、しゅ||transport, send, be inferior
 辛|しん|から(い)、つら(い)、づら(い)、かのと|spicy, bitter, hot
 辞|じ|や(める)、いな(む)|resign, word, term
+辱|じょく|はずかし(める)|embarrass, humiliate, shame
 農|のう||agriculture, farmers
 辺|へん|あた(り)、ほと(り)、べ|environs, boundary, border
 込||こ(む)、こ(み)、こ(める)|crowded, mixture, in bulk
 迎|げい|むか(える)|welcome, meet, greet
 近|きん、こん|ちか(い)|near, early, akin
 返|へん|かえ(す)、かえ(る)|return, answer, fade
+迫|はく|せま(る)|urge, force, imminent
 述|じゅつ|の(べる)|mention, state, speak
 迷|めい|まよ(う)|astray, be perplexed, in doubt
 追|つい|お(う)|chase, drive away, follow
@@ -12105,6 +20424,7 @@ kanji: `
 送|そう|おく(る)|escort, send
 逃|とう|に(げる)、に(がす)、のが(す)、のが(れる)|escape, flee, shirk
 逆|ぎゃく、げき|さか、さか(さ)、さか(らう)|inverted, reverse, opposite
+透|とう|す(く)、す(かす)、す(ける)、とう(る)|transparent, permeate, filter
 途|と|みち|route, way, road
 通|つう、つ|とお(る)、とお(り)、どお(り)、とお(す)|traffic, pass through, avenue
 速|そく|はや(い)、はや、はや(める)、すみ(やか)|quick, fast
@@ -12113,6 +20433,7 @@ kanji: `
 逮|たい||apprehend, chase
 週|しゅう||week
 進|しん|すす(む)、すす(める)|advance, proceed, progress
+逸|いつ|そ(れる)、そ(らす)、はぐ(れる)|deviate, idleness, leisure
 遅|ち|おく(れる)、おく(らす)、おそ(い)|slow, late, back
 遊|ゆう、ゆ|あそ(ぶ)、あそ(ばす)|play
 運|うん|はこ(ぶ)|carry, luck, destiny
@@ -12121,33 +20442,49 @@ kanji: `
 達|たつ、だ|たち|accomplished, reach, arrive
 違|い|ちが(う)、ちが(い)、ちが(える)、たが(う)|difference, differ
 遠|えん、おん|とお(い)|distant, far
+遥|よう|はる(か)|far off, distant, long ago
 適|てき|かな(う)|suitable, occasional, rare
 選|せん|えら(ぶ)、え(る)、よ(る)|elect, select, choose
+遺|い、ゆい|のこ(す)|bequeath, leave behind, reserve
+避|ひ|さ(ける)、よ(ける)|evade, avoid, avert
+那|な、だ|なに、なんぞ、いかん|what?
 邪|じゃ|よこし(ま)|wicked, injustice, wrong
 郊|こう||outskirts, suburbs, rural area
 部|ぶ|べ|section, bureau, dept
+郭|かく|くるわ|enclosure, quarters, fortification
 郵|ゆう||mail, stagecoach stop
 郷|きょう、ごう|さと|home town, village, native place
 都|と、つ|みやこ|metropolis, capital, all
 配|はい|くば(る)|distribute, spouse, exile
 酒|しゅ|さけ、さか|sake, alcohol
+酔|すい|よ(う)、よ(い)、よ|drunk, feel sick, poisoned
+酵|こう||fermentation
 釈|しゃく、せき|とく、す(てる)、ゆる(す)|explanation
+里|り|さと|ri, village, parent's home
 重|じゅう、ちょう|え、おも(い)、おも(り)、おも(なう)|heavy, important, esteem
 野|や、しょ|の|plains, field, rustic
 量|りょう|はか(る)|quantity, measure, weight
 金|きん、こん、ごん|かね、かな、がね|gold
+釘|てい、ちょう|くぎ|nail, tack, peg
 針|しん|はり|needle, pin, staple
+釣|ちょう|つ(る)、つ(り)|angling, fish, catch
 鈍|どん|にぶ(い)、にぶ(る)、にぶ、なま(る)|dull, slow, foolish
 鈴|れい、りん|すず|small bell, buzzer
 鉄|てつ|くろがね|iron
+鉛|えん|なまり|lead
 鉱|こう|あらがね|mineral, ore
 銀|ぎん|しろがね|silver
 銅|どう|あかがね|copper
+銭|せん、ぜん|ぜに、すき|coin, .01 yen, money
 鋭|えい|するど(い)|pointed, sharpness, edge
+錯|さく、しゃく||confused, mix, be in disorder
 録|ろく|しる(す)、と(る)|record
 鍵|けん|かぎ|key
+鎖|さ|くさり、とざ(す)|chain, irons, connection
 鏡|きょう、けい|かがみ|mirror, speculum, barrel-head
+鐘|しょう|かね|bell, gong, chimes
 鑑|かん|かんが(みる)、かがみ|specimen, take warning from, learn from
+鑿|さく|のみ、うが(つ)|chisel
 長|ちょう|なが(い)、おさ|long, leader, superior
 門|もん|かど、と|gate, counter for cannons
 閉|へい|と(じる)、と(ざす)、し(める)、し(まる)|closed, shut
@@ -12161,15 +20498,20 @@ kanji: `
 限|げん|かぎ(る)、かぎ(り)|limit, restrict, to best of ability
 院|いん||Inst., institution, temple
 除|じょ、じ|のぞ(く)、よ(け)|exclude, division (x/3), remove
+陥|かん|おちい(る)、おとしい(れる)|collapse, fall into, cave in
 陶|とう|すえ|pottery, porcelain
 陸|りく、ろく|おか|land, six
 険|けん|けわ(しい)|precipitous, inaccessible place, impregnable position
 陽|よう|ひ|sunshine, yang principle, positive
 隅|ぐう|すみ|corner, nook
+隊|たい||regiment, party, company
 階|かい|きざはし|storey, stair, counter for storeys of a building
 際|さい|きわ、ぎわ|occasion, side, edge
+障|しょう|さわ(る)|hinder, hurt, harm
+隠|いん、おん|かく(す)、かく(し)、かく(れる)、かか(す)|conceal, hide, cover
 隣|りん|とな(る)、となり|neighboring
 隻|せき||vessels, counter for ships, fish
+雄|ゆう|お、おす、おん|masculine, male, hero
 集|しゅう|あつ(まる)、あつ(める)、つど(う)|gather, meet, congregate
 雇|こ|やと(う)|employ, hire
 雑|ざつ、ぞう|まじ(える)、まじ(る)|miscellaneous
@@ -12177,11 +20519,14 @@ kanji: `
 難|なん|かた(い)、がた(い)、むずか(しい)、むづか(しい)|difficult, impossible, trouble
 雨|う|あめ、あま、さめ|rain
 雪|せつ|ゆき|snow
+雫|だ|しずく|drop, trickle, dripping
 雰|ふん||atmosphere, fog
 雲|うん|くも、ぐも|cloud
 零|れい|ぜろ、こぼ(す)、こぼ(れる)|zero, spill, overflow
 電|でん||electricity
 震|しん|ふる(う)、ふる(える)|quake, shake, tremble
+霧|む、ぼう、ぶ|きり|fog, mist
+露|ろ、ろう|つゆ|dew, tears, expose
 青|せい、しょう|あお、あお(い)|blue, green
 静|せい、じょう|しず、しず(か)、しず(まる)、しず(める)|quiet
 非|ひ|あら(ず)|un-, mistake, negative
@@ -12192,12 +20537,17 @@ kanji: `
 韓|かん|から、いげた|Korea
 音|おん、いん、-のん|おと、ね|sound, noise
 響|きょう|ひび(く)|echo, sound, resound
+頁|けつ|ぺえじ、おおがい、かしら|page, leaf
 頂|ちょう|いただ(く)、いただき|place on the head, receive, top of head
 頃|けい、きょう|ころ、ごろ、しばら(く)|time, about, toward
+項|こう|うなじ|paragraph, nape of neck, clause
 順|じゅん||obey, order, turn
+須|す、しゅ|すべから(く)、すべし、ひげ、まつ|ought, by all means, necessarily
 預|よ|あず(ける)、あず(かる)|deposit, custody, leave with
 頑|がん|かたく|stubborn, foolish, firmly
+頓|とん、とつ|にわか(に)、とん(と)、つまず(く)、とみ(に)|suddenly, immediately, in a hurry
 領|りょう|えり|jurisdiction, dominion, territory
+頬|きょう|ほお、ほほ|cheeks, jaw
 頭|とう、ず、と|あたま、かしら、がしら、かぶり|head, counter for large animals
 頼|らい|たの(む)、たの(もしい)、たよ(る)|trust, request
 題|だい||topic, subject
@@ -12208,9 +20558,13 @@ kanji: `
 風|ふう、ふ|かぜ、かざ|wind, air, style
 飛|ひ|と(ぶ)、と(ばす)|fly, skip (pages), scatter
 食|しょく、じき|く(う)、く(らう)、た(べる)、は(む)|eat, food
+飢|き|う(える)|hungry, starve
 飯|はん|めし|meal, boiled rice
 飲|いん、おん|の(む)、の(み)|drink, smoke, take
 飼|し|か(う)|domesticate, raise, keep
+飾|しょく|かざ(る)、かざ(り)|decorate, ornament, adorn
+餃|ぎょう、きょう、こう||gyoza
+養|よう、りょう|やしな(う)|foster, bring up, rear
 館|かん|やかた、たて|building, mansion, large building
 首|しゅ|くび|neck, counter for songs and poems
 香|こう、きょう|か、かお(り)、かお(る)|incense, smell, perfume
@@ -12228,12 +20582,19 @@ kanji: `
 魅|み||fascination, charm, bewitch
 魔|ま||witch, demon, evil spirit
 魚|ぎょ|うお、さかな、ざかな|fish
+鮪|き、ゆう、い|まぐろ、しび|tuna
+鮭|かい、けい|さけ、しゃけ、ふぐ|salmon
+鮮|せん|あざ(やか)|fresh, vivid, clear
+鯛|ちょう|たい|sea bream, red snapper
 鳥|ちょう|とり|bird, chicken
 鳴|めい|な(く)、な(る)、な(らす)|chirp, cry, bark
+鶏|けい|にわとり、とり|chicken
 麦|ばく|むぎ|barley, wheat
+麺|めん、べん|むぎこ|noodles, wheat flour
 黄|こう、おう|き、こ|yellow
 黒|こく|くろ、くろ(ずむ)、くろ(い)|black
 黙|もく、ぼく|だま(る)、もだ(す)|silence, become silent, stop speaking
+鼓|こ|つづみ|drum, beat, rouse
 鼻|び|はな|nose, snout
 齢|れい|よわい、とし|age`,
 };
